@@ -1,0 +1,495 @@
+require("dotenv").config();
+
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
+const axios = require("axios");
+const jwt = require("jsonwebtoken");
+
+const app = express();
+
+/* CORS CONFIGURATION */
+
+const allowedOrigins = [
+  "https://woodora-living.netlify.app",
+  "https://warm-parfait-9d78f4.netlify.app",
+  "http://127.0.0.1:5500",
+  "http://localhost:5500",
+];
+
+/* CORS CONFIGURATION */
+
+app.use(
+  cors({
+    origin: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
+
+// app.options(/.*/, cors());
+
+app.get("/", (req, res) => {
+  res.status(200).send("TechGlow Solutions backend is running");
+});
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+mongoose
+  .connect(process.env.MONGO_URI, {
+    serverSelectionTimeoutMS: 30000,
+  })
+  .then(() => console.log("MongoDB Connected"))
+  .catch((err) => console.log("MongoDB connection error:", err.message));
+
+const ContactSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  phone: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  email: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  message: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  source: {
+    type: String,
+    default: "TechGlow Solutions Website",
+  },
+  status: {
+    type: String,
+    enum: ["New", "Contacted", "Closed"],
+    default: "New",
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+const Contact = mongoose.model("Contact", ContactSchema);
+
+const ChatLeadSchema = new mongoose.Schema({
+  whatsapp: {
+    type: String,
+    required: true,
+  },
+  question: {
+    type: String,
+    default: "",
+  },
+  source: {
+    type: String,
+    default: "Chatbot",
+  },
+  status: {
+    type: String,
+    enum: ["New", "Contacted", "Closed"],
+    default: "New",
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+const ChatLead = mongoose.model("ChatLead", ChatLeadSchema);
+
+/* BREVO EMAIL API */
+
+const sendBrevoEmail = async ({ to, subject, html }) => {
+  return axios.post(
+    "https://api.brevo.com/v3/smtp/email",
+    {
+      sender: {
+        name: "TechGlow Solutions",
+        // email: process.env.RECEIVER_EMAIL,
+        email: process.env.SENDER_EMAIL,
+      },
+      to: [{ email: to }],
+      subject,
+      htmlContent: html,
+    },
+    {
+      headers: {
+        accept: "application/json",
+        "api-key": process.env.BREVO_API_KEY,
+        "content-type": "application/json",
+      },
+      timeout: 10000,
+    },
+  );
+};
+
+/* ADMIN AUTH */
+
+const verifyAdmin = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader) {
+    return res.status(401).json({
+      success: false,
+      message: "No token provided",
+    });
+  }
+
+  const token = authHeader.split(" ")[1];
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.admin = decoded;
+    next();
+  } catch (error) {
+    res.status(401).json({
+      success: false,
+      message: "Invalid or expired token",
+    });
+  }
+};
+
+/* ADMIN LOGIN */
+
+app.post("/api/admin/login", (req, res) => {
+  const { username, password } = req.body;
+
+  if (
+    username === process.env.ADMIN_USERNAME &&
+    password === process.env.ADMIN_PASSWORD
+  ) {
+    const token = jwt.sign({ role: "admin" }, process.env.JWT_SECRET, {
+      expiresIn: "1d",
+    });
+
+    return res.json({
+      success: true,
+      message: "Login successful",
+      token,
+    });
+  }
+
+  res.status(401).json({
+    success: false,
+    message: "Invalid username or password",
+  });
+});
+
+/* CONTACT FORM */
+
+app.post("/api/contact", async (req, res) => {
+  try {
+    const { name, phone, email, message, source } = req.body;
+
+    if (!name || !phone || !email || !message) {
+      return res.status(400).json({
+        success: false,
+        message: "Please fill all required fields",
+      });
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid 10-digit phone number",
+      });
+    }
+
+    const enquiry = new Contact({
+      name,
+      phone,
+      email,
+      message,
+      source: source || "TechGlow Solutions Website",
+    });
+
+    await enquiry.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Message submitted successfully",
+    });
+
+    if (process.env.BREVO_API_KEY && process.env.RECEIVER_EMAIL) {
+      /* Email to owner */
+      sendBrevoEmail({
+        to: process.env.RECEIVER_EMAIL,
+        subject: `TechGlow Solutions | New Project Inquiry from ${name}`,
+        html: `
+          <div style="max-width:650px;margin:auto;font-family:Arial,sans-serif;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;">
+            <div style="background:#071f3f;color:#ffffff;padding:24px;">
+              <h2 style="margin:0;font-size:24px;">New Project Inquiry</h2>
+              <p style="margin:8px 0 0;color:#dbeafe;">Received from TechGlow Solutions website</p>
+            </div>
+
+            <div style="padding:26px;background:#ffffff;color:#0f172a;">
+              <p><b>Name:</b> ${name}</p>
+<p><b>Phone:</b> ${phone}</p>
+<p><b>Email:</b> ${email}</p>
+<p><b>Source:</b> ${source || "TechGlow Solutions Website"}</p>
+<p><b>Date:</b> ${new Date().toLocaleString("en-IN")}</p>
+<p><b>Message:</b></p>
+<div style="background:#f8f8f8;padding:12px;border-radius:8px;">
+  ${message}
+</div>
+            </div>
+
+            <div style="background:#f8fafc;padding:16px;text-align:center;color:#64748b;font-size:13px;">
+              TechGlow Solutions - Project Inquiry Notification
+            </div>
+          </div>
+        `,
+      }).catch((error) => {
+        console.error(
+          "Owner email failed:",
+          error.response?.data || error.message,
+        );
+      });
+
+      /* Confirmation email to customer */
+      sendBrevoEmail({
+        to: email,
+        subject: "Thank You for Contacting TechGlow Solutions",
+        html: `
+          <div style="max-width:650px;margin:auto;font-family:Arial,sans-serif;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;">
+            <div style="background:#071f3f;color:#ffffff;padding:26px;">
+              <h2 style="margin:0;font-size:24px;">Thank You for Contacting TechGlow Solutions</h2>
+              <p style="margin:8px 0 0;color:#dbeafe;">We have received your message successfully.</p>
+            </div>
+
+            <div style="padding:30px;background:#ffffff;color:#0f172a;line-height:1.7;">
+              <p>Hi <b>${name}</b>,</p>
+
+              <p>
+                Thank you for contacting <b>TechGlow Solutions</b>.
+                We have received your project inquiry and our team will review it shortly.
+              </p>
+
+              <p><b>Your Phone Number:</b> ${phone}</p>
+
+              <div style="background:#f8fafc;border-left:4px solid #ff7a1a;padding:14px 16px;margin:20px 0;">
+                ${message}
+              </div>
+
+              <p>
+                We will get back to you soon to understand your goals and discuss how we can help you build a professional website for your business.
+              </p>
+
+              <br>
+
+              <p>
+                Regards,<br>
+                <b>TechGlow Solutions Team</b>
+              </p>
+            </div>
+
+            <div style="background:#f8fafc;padding:16px;text-align:center;color:#64748b;font-size:13px;">
+              Premium Web Design & Development Services
+            </div>
+          </div>
+        `,
+      }).catch((error) => {
+        console.error(
+          "Customer email failed:",
+          error.response?.data || error.message,
+        );
+      });
+    }
+  } catch (error) {
+    console.log(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to submit message",
+    });
+  }
+});
+
+/* SAVE CHATBOT LEAD */
+
+app.post("/api/chat-leads", async (req, res) => {
+  try {
+    const { whatsapp, question } = req.body;
+
+    if (!whatsapp) {
+      return res.status(400).json({
+        success: false,
+        message: "WhatsApp number is required",
+      });
+    }
+
+    const chatLead = new ChatLead({
+      whatsapp,
+      question: question || "Question not available",
+    });
+
+    await chatLead.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Chat lead saved successfully",
+    });
+
+    if (process.env.BREVO_API_KEY && process.env.RECEIVER_EMAIL) {
+      sendBrevoEmail({
+        to: process.env.RECEIVER_EMAIL,
+        subject: "Woodora Living | New Chatbot Lead",
+        html: `
+          <div style="max-width:600px;margin:auto;font-family:Arial,sans-serif;">
+            <div style="background:#7a5a39;color:white;padding:20px;">
+              <h2 style="margin:0;">New Chatbot Lead</h2>
+            </div>
+            <div style="padding:20px;border:1px solid #eee;">
+              <p><b>WhatsApp:</b> ${whatsapp}</p>
+              <p><b>Customer Question:</b></p>
+              <div style="background:#f8f8f8;padding:12px;margin-bottom:15px;">
+                ${question || "Question not available"}
+              </div>
+              <p><b>Status:</b> New</p>
+              <p><b>Source:</b> Chatbot</p>
+              <p><b>Date:</b> ${new Date().toLocaleString("en-IN")}</p>
+            </div>
+          </div>
+        `,
+      }).catch((error) => {
+        console.error(
+          "Chatbot email failed:",
+          error.response?.data || error.message,
+        );
+      });
+    }
+  } catch (error) {
+    console.log(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to save chat lead",
+    });
+  }
+});
+
+/* GET ENQUIRIES */
+
+app.get("/api/enquiries", verifyAdmin, async (req, res) => {
+  try {
+    const enquiries = await Contact.find().sort({ createdAt: -1 });
+
+    res.json({
+      success: true,
+      enquiries,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+    });
+  }
+});
+
+/* GET CHATBOT LEADS */
+
+app.get("/api/chat-leads", verifyAdmin, async (req, res) => {
+  try {
+    const chatLeads = await ChatLead.find().sort({ createdAt: -1 });
+
+    res.json({
+      success: true,
+      chatLeads,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+    });
+  }
+});
+
+/* UPDATE ENQUIRY STATUS */
+
+app.put("/api/enquiries/:id/status", verifyAdmin, async (req, res) => {
+  try {
+    const { status } = req.body;
+
+    const updated = await Contact.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { returnDocument: "after" },
+    );
+
+    res.json({
+      success: true,
+      updated,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+    });
+  }
+});
+
+/* UPDATE CHAT LEAD STATUS */
+
+app.put("/api/chat-leads/:id/status", verifyAdmin, async (req, res) => {
+  try {
+    const { status } = req.body;
+
+    const updated = await ChatLead.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { returnDocument: "after" },
+    );
+
+    res.json({
+      success: true,
+      updated,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+    });
+  }
+});
+
+/* DELETE CHATBOT LEAD */
+
+app.delete("/api/chat-leads/:id", verifyAdmin, async (req, res) => {
+  try {
+    const deletedLead = await ChatLead.findByIdAndDelete(req.params.id);
+
+    if (!deletedLead) {
+      return res.status(404).json({
+        success: false,
+        message: "Chat lead not found",
+      });
+    }
+
+    res.json({
+      success: true,
+      message: "Chat lead deleted successfully",
+    });
+  } catch (error) {
+    console.log("Delete chat lead error:", error.message);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to delete chat lead",
+    });
+  }
+});
+
+/* START */
+
+app.listen(process.env.PORT, () => {
+  console.log(`Server running on port ${process.env.PORT}`);
+});

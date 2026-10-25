@@ -448,10 +448,14 @@ body {
   width: 100%;
 }
 
-@media (min-width: 992px) {
-  .header .nav-open-btn,
-  .header .nav-close-btn,
-  .header .overlay {
+/* ==================================================
+   DESKTOP NAVBAR RESPONSIVE FIX STARTED
+================================================== */
+
+@media (min-width: 1200px) {
+  .nav-open-btn,
+  .nav-close-btn,
+  .overlay {
     display: none;
   }
 
@@ -485,7 +489,11 @@ body {
   }
 }
 
-@media (max-width: 991px) {
+/* ==================================================
+   DESKTOP NAVBAR RESPONSIVE FIX ENDED
+================================================== */
+
+@media (max-width: 1199px) {
   .dropdown-toggle {
     width: 100%;
     justify-content: space-between;
@@ -550,9 +558,10 @@ body {
     display: block;
   }
 
-  .hero-title-line {
+.hero-title-line {
   display: block;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: normal;
   margin-bottom: 8px;
 }
 
@@ -604,10 +613,10 @@ body {
   /* Increasing the size of hero image */
 
 .hero-image {
-  width: 115%;
-  max-width: 900px;
-  margin-inline: 0;
-  transform: translateX(10px);
+  width: 100%;
+  max-width: 580px;
+  margin-inline: auto;
+  transform: none;
 }
 
 .hero-image img {
@@ -2003,26 +2012,33 @@ transform: translateY(-84.3px);
 /* Desktop: 3 project cards */
 @media (min-width: 992px) {
   #projects .project-slide {
-    flex: 0 0 calc((100% - 60px) / 3) !important;
-    max-width: calc((100% - 60px) / 3) !important;
+    flex: 0 0 calc((100% - 48px) / 3) !important;
+    max-width: calc((100% - 48px) / 3) !important;
   }
 }
 
 /* Tablet: 2 project cards */
-@media (max-width: 991px) {
+@media (min-width: 576px) and (max-width: 991px) {
   #projects .project-slide {
-    flex: 0 0 calc((100% - 30px) / 2) !important;
-    max-width: calc((100% - 30px) / 2) !important;
+    flex: 0 0 calc((100% - 24px) / 2) !important;
+    max-width: calc((100% - 24px) / 2) !important;
   }
 }
 
-/* Mobile: 1 project card */
+/* ==================================================
+   FEATURED PROJECTS MOBILE SLIDER WIDTH STARTED
+================================================== */
+
 @media (max-width: 575px) {
   #projects .project-slide {
-    flex: 0 0 88% !important;
-    max-width: 88% !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
   }
 }
+
+/* ==================================================
+   FEATURED PROJECTS MOBILE SLIDER WIDTH ENDED
+================================================== */
 
 /* Keep project card full inside slide */
 #projects .project-card {
@@ -2130,9 +2146,63 @@ transform: translateY(-84.3px);
   margin-bottom: 18px !important;
 }
 
+/* ==================================================
+   FEATURED PROJECT VIEW BUTTON STARTED
+================================================== */
+
 #projects .project-link {
-  margin-top: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 10px;
+
+  width: fit-content;
+  min-height: 40px;
+  padding: 9px 18px;
+  margin-top: auto !important;
+
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.16);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
 }
+
+#projects .project-link ion-icon {
+  color: #ff9a22;
+  font-size: 1.7rem;
+  transition: transform 0.3s ease;
+}
+
+#projects .project-link:is(:hover, :focus-visible) {
+  background: #f97316;
+  border-color: #f97316;
+  color: #ffffff;
+  gap: 10px;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(249, 115, 22, 0.25);
+}
+
+#projects .project-link:is(:hover, :focus-visible) ion-icon {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* ==================================================
+   FEATURED PROJECT VIEW BUTTON ENDED
+================================================== */
 
 /*-----------------------------------*\
   #PROJECTS DOTS SLIGHTLY UP
@@ -4766,11 +4836,13 @@ min-width: 220px !important;
   #BLOG CARD ONLY BOTTOM EMPTY SPACE FIX
 \*-----------------------------------*/
 
+/* BLOG CARD HEIGHT ADJUSTMENT STARTED */
 .blog-slider-track .blog-card {
-  height: auto !important;
-  min-height: auto !important;
+  height: 315px !important;
+  min-height: 0 !important;
   align-self: flex-start !important;
 }
+/* BLOG CARD HEIGHT ADJUSTMENT ENDED */
 
 .blog-slider-track .blog-card-content {
   min-height: auto !important;
@@ -4861,11 +4933,22 @@ min-width: 220px !important;
   padding-bottom: 18px !important;
 }
 
-/* Keep card natural height */
+/* BLOG CARD HEIGHT FIX STARTED */
 .blog-slider-track .blog-card {
-  height: auto !important;
-  min-height: auto !important;
+  height: 380px !important;
+  min-height: 0 !important;
+  align-self: flex-start !important;
 }
+
+.blog-slider-track .blog-card-image {
+  height: 175px !important;
+}
+
+.blog-slider-track .blog-card-image img {
+  height: 100% !important;
+  object-fit: cover !important;
+}
+/* BLOG CARD HEIGHT FIX ENDED */
 
 /*-----------------------------------*\
   #BLOG DOTS GAP REDUCE
@@ -8919,12 +9002,12 @@ html {
     top: -40px !important;
   }
 
-  .hero-banner::after {
-    width: 470px !important;
-    height: 470px !important;
-    right: 125px !important;
-    top: 35px !important;
-  }
+.hero-banner::after {
+  width: 470px !important;
+  height: 470px !important;
+  right: 55px !important;
+  top: -76px !important;
+}
 
   .card-one {
     top: 25% !important;
@@ -8943,7 +9026,7 @@ html {
 }
 
 /* ==================================================
-   HERO IMAGE - MOVE SLIGHTLY MORE LEFT
+   HERO IMAGE DESKTOP ALIGNMENT STARTED
 ================================================== */
 
 @media (min-width: 992px) {
@@ -8954,9 +9037,7 @@ html {
 
   .hero-banner {
     position: relative !important;
-
-    transform: translateX(-190px) scale(0.9) !important;
-
+    transform: translateX(-70px) scale(0.82) !important;
     transform-origin: center center;
     z-index: 3;
   }
@@ -8966,6 +9047,10 @@ html {
     z-index: 4;
   }
 }
+
+/* ==================================================
+   HERO IMAGE DESKTOP ALIGNMENT ENDED
+================================================== */
 
 /* Move Fast Loading card towards right */
 @media (min-width: 992px) {
@@ -9863,9 +9948,18 @@ gap:32px;
     max-width: 1250px;
   }
 
-  .hero .container {
-    gap: 100px;
-  }
+/* ==================================================
+   HERO DESKTOP GRID LAYOUT FIX STARTED
+================================================== */
+.hero .container {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  max-width: 1250px;
+  margin-inline: auto;
+}
+/* ==================================================
+   HERO DESKTOP GRID LAYOUT FIX ENDED
+================================================== */
 
   .hero-scroll-window {
     max-width: 720px;
@@ -11248,3 +11342,462 @@ body.package-modal-open {
 #blog .blog-dots {
   transform: translateY(14px) !important;
 }
+
+/* ==================================================
+   FEATURED PROJECT BADGES AND BUTTON SPACING STARTED
+================================================== */
+
+/* Project image container */
+.project-banner {
+  position: relative;
+}
+
+/* Automatic project number badge */
+.project-banner::before {
+  content: counter(project-number, decimal-leading-zero);
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 34px;
+
+  background: rgba(12, 35, 60, 0.88);
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* Number each project automatically */
+.projects-list {
+  counter-reset: project-number;
+}
+
+.project-slide {
+  counter-increment: project-number;
+}
+
+/* Add spacing above View Project button */
+.project-link {
+ margin-top: 28px;
+}
+
+/* ==================================================
+   FEATURED PROJECT BADGES AND BUTTON SPACING ENDED
+================================================== */
+
+/* ==================================================
+   FEATURED PROJECT BUTTON GAP STARTED
+================================================== */
+
+.projects .project-card .project-content .project-built-for {
+  margin-bottom: 10px !important;
+}
+
+.projects .project-card .project-content .project-link {
+  margin-top: 0 !important;
+}
+
+/* ==================================================
+   FEATURED PROJECT BUTTON GAP ENDED
+================================================== */
+
+/* ==================================================
+   FEATURED PROJECT IMAGE BADGES STARTED
+================================================== */
+
+.projects .project-banner {
+  position: relative;
+}
+
+.projects .project-banner .project-built-for {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 0 !important;
+  padding: 8px 12px;
+
+background: rgba(52, 58, 64, 0.92);
+color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.projects .project-banner .project-built-for strong {
+  color: #ffffff;
+}
+
+/* ==================================================
+   FEATURED PROJECT IMAGE BADGES ENDED
+================================================== */
+
+/* ==================================================
+   FEATURED PROJECTS CONTENT POSITION STARTED
+================================================== */
+
+#projects {
+  padding-top: 115px !important;
+}
+
+/* ==================================================
+   FEATURED PROJECTS CONTENT POSITION ENDED
+================================================== */
+
+
+/* ==================================================
+   BLOG CARD NUMBER BADGES STARTED
+================================================== */
+
+.blog-slider-track {
+  counter-reset: blog-number;
+}
+
+.blog-card {
+  counter-increment: blog-number;
+}
+
+.blog-card-image {
+  position: relative;
+}
+
+.blog-card-image::before {
+  content: counter(blog-number, decimal-leading-zero);
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+
+  background: #102a43;
+  color: #ffffff;
+
+  padding: 8px 13px;
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+/* ==================================================
+   BLOG CARD NUMBER BADGES ENDED
+================================================== */
+
+/* ==================================================
+   BLOG CARD FOOTER AND READ MORE BUTTON STARTED
+================================================== */
+
+.blog .blog-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+}
+
+/* BLOG CARD FOOTER SPACING STARTED */
+.blog .blog-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+  padding-top: 0;
+}
+/* BLOG CARD FOOTER SPACING ENDED */
+
+.blog .blog-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.blog .blog-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 16px;
+  margin: 0;
+  border-radius: 8px;
+  background: #2049e5;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.3s ease, transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.blog .blog-link:hover {
+  background: #102eaa;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(32, 73, 229, 0.22);
+}
+
+.blog .blog-link ion-icon {
+  color: #ff8216;
+  font-size: 17px;
+  transition: transform 0.3s ease;
+}
+
+.blog .blog-link:hover ion-icon {
+  transform: translateX(4px);
+}
+
+@media (max-width: 375px) {
+  .blog .blog-card-footer {
+    gap: 8px;
+  }
+
+  .blog .blog-link {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+
+/* ==================================================
+   BLOG CARD FOOTER AND READ MORE BUTTON ENDED
+================================================== */
+
+
+/* ==================================================
+   HERO TABLET RESPONSIVE FIX STARTED
+================================================== */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+
+  .hero {
+    min-height: 100vh;
+    height: auto;
+    padding-block-start: 125px;
+    padding-block-end: 60px;
+    overflow: visible;
+  }
+
+  .hero .container {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 30px !important;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: clamp(3.6rem, 5.5vw, 4.6rem);
+    max-width: 100%;
+  }
+
+  .hero .section-text {
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-banner {
+    width: 100%;
+    max-width: 650px;
+    margin-inline: auto;
+    transform: none !important;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-width: 580px;
+    margin-inline: auto;
+    transform: none !important;
+  }
+
+  .hero-banner .hero-img {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+}
+
+/* ==================================================
+   HERO TABLET RESPONSIVE FIX ENDED
+================================================== */
+
+/* ==================================================
+   TABLET NAVBAR HAMBURGER FIX STARTED
+================================================== */
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .header .container {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .header .nav-open-btn,
+  .header .nav-close-btn {
+    display: block !important;
+  }
+
+  .header .navbar {
+    position: fixed;
+    top: 0;
+    left: -350px;
+    width: min(350px, 85vw);
+    height: 100vh;
+    padding: 22px;
+    background-color: #102a43;
+    visibility: hidden;
+    z-index: 2;
+    transition: transform 0.35s ease, visibility 0.35s ease;
+  }
+
+  .header .navbar.active {
+    visibility: visible;
+    transform: translateX(350px);
+  }
+
+  .header .navbar-list {
+    display: grid;
+    gap: 4px;
+    align-items: stretch;
+  }
+
+  .header .overlay {
+    display: block;
+  }
+}
+
+/* ==================================================
+   TABLET NAVBAR HAMBURGER FIX ENDED
+================================================== */
+
+/* ==================================================
+   HERO IMAGE DESKTOP OVERFLOW FIX STARTED
+================================================== */
+
+@media (min-width: 1200px) {
+  .hero .container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .hero-banner {
+    width: 100%;
+    max-width: 100%;
+    transform: none !important;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-width: 500px;
+    margin-inline: auto;
+    transform: none !important;
+  }
+
+  .hero-img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto;
+  }
+}
+
+/* ==================================================
+   HERO IMAGE DESKTOP OVERFLOW FIX ENDED
+================================================== */
+
+/* ==================================================
+   TABLET AND MOBILE HAMBURGER VISIBILITY FIX STARTED
+================================================== */
+
+@media (max-width: 1199px) {
+
+  .header .container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header .nav-open-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #ffffff !important;
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  .header .nav-open-btn ion-icon {
+    display: block;
+    color: inherit;
+    font-size: inherit;
+  }
+
+}
+
+/* ==================================================
+   TABLET AND MOBILE HAMBURGER VISIBILITY FIX ENDED
+================================================== */
+
+/* ==================================================
+   HERO DECORATIVE CIRCLES FINAL FIX STARTED
+================================================== */
+
+@media (min-width: 992px) {
+
+  /* Left circle: smaller, positioned behind upper heading */
+  .hero::before {
+    inset: auto !important;
+    width: 320px !important;
+    height: 320px !important;
+    left: 240px !important;
+    top: 150px !important;
+    right: auto !important;
+    bottom: auto !important;
+    background: none !important;
+  }
+
+  /* Right circle: smaller and slightly higher */
+  .hero-banner::before {
+    width: 460px !important;
+    height: 460px !important;
+    right: 65px !important;
+    top: -70px !important;
+  }
+
+}
+
+/* ==================================================
+   HERO DECORATIVE CIRCLES FINAL FIX ENDED
+================================================== */

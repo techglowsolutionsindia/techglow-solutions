@@ -1,56 +1,46 @@
-/*-----------------------------------*\
-  #PROJECTS SLIDER
-\*-----------------------------------*/
+/* ==================================================
+   MOBILE AND TABLET NAVBAR STARTED
+================================================== */
 
-const projectsList = document.querySelector(".projects-list");
-const projectSlides = document.querySelectorAll(".project-slide");
-const prevProjectBtn = document.querySelector(".projects-arrow-left");
-const nextProjectBtn = document.querySelector(".projects-arrow-right");
+document.addEventListener("DOMContentLoaded", () => {
+  const navbar = document.querySelector("[data-navbar]");
+  const navOpenBtn = document.querySelector("[data-nav-open-btn]");
+  const navCloseBtn = document.querySelector("[data-nav-close-btn]");
+  const overlay = document.querySelector("[data-overlay]");
 
-let projectIndex = 0;
+  if (!navbar || !navOpenBtn || !navCloseBtn || !overlay) return;
 
-function getVisibleProjects() {
-  if (window.innerWidth <= 575) return 1;
-  if (window.innerWidth <= 991) return 2;
-  if (window.innerWidth <= 1199) return 3;
-  return 4;
-}
+  const closeNavbar = () => {
+    navbar.classList.remove("active");
+    overlay.classList.remove("active");
+    navOpenBtn.setAttribute("aria-expanded", "false");
+  };
 
-function updateProjectsSlider() {
-  if (!projectsList || !projectSlides.length) return;
-
-  const visibleProjects = getVisibleProjects();
-  const maxIndex = Math.max(projectSlides.length - visibleProjects, 0);
-  const slideWidth = projectSlides[0].offsetWidth + 24;
-
-  if (projectIndex > maxIndex) projectIndex = maxIndex;
-  if (projectIndex < 0) projectIndex = 0;
-
-  projectsList.style.transform = `translateX(-${projectIndex * slideWidth}px)`;
-
-  if (prevProjectBtn) {
-    prevProjectBtn.disabled = projectIndex === 0;
-  }
-
-  if (nextProjectBtn) {
-    nextProjectBtn.disabled = projectIndex >= maxIndex;
-  }
-}
-
-if (nextProjectBtn && prevProjectBtn) {
-  nextProjectBtn.addEventListener("click", () => {
-    projectIndex++;
-    updateProjectsSlider();
+  navOpenBtn.addEventListener("click", () => {
+    navbar.classList.add("active");
+    overlay.classList.add("active");
+    navOpenBtn.setAttribute("aria-expanded", "true");
   });
 
-  prevProjectBtn.addEventListener("click", () => {
-    projectIndex--;
-    updateProjectsSlider();
+  navCloseBtn.addEventListener("click", closeNavbar);
+  overlay.addEventListener("click", closeNavbar);
+
+  navbar.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeNavbar);
   });
 
-  window.addEventListener("resize", updateProjectsSlider);
-  window.addEventListener("load", updateProjectsSlider);
-}
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeNavbar();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 1200) closeNavbar();
+  });
+});
+
+/* ==================================================
+   MOBILE AND TABLET NAVBAR ENDED
+================================================== */
 
 /*-----------------------------------*\
   #NAVBAR ACTIVE LINK ON SCROLL
@@ -277,54 +267,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 /*-----------------------------------*\
-  #BLOG SLIDER ARROWS
-\*-----------------------------------*/
-
-const blogSliderTrack = document.querySelector(".blog-slider-track");
-const blogArrowLeft = document.querySelector(".blog-arrow-left");
-const blogArrowRight = document.querySelector(".blog-arrow-right");
-
-if (blogSliderTrack && blogArrowLeft && blogArrowRight) {
-  const updateBlogArrows = () => {
-    const maxScrollLeft =
-      blogSliderTrack.scrollWidth - blogSliderTrack.clientWidth;
-
-    blogArrowLeft.disabled = blogSliderTrack.scrollLeft <= 5;
-    blogArrowRight.disabled = blogSliderTrack.scrollLeft >= maxScrollLeft - 5;
-  };
-
-  const getBlogScrollAmount = () => {
-    const blogCard = blogSliderTrack.querySelector(".blog-card");
-
-    if (!blogCard) return 320;
-
-    const cardWidth = blogCard.offsetWidth;
-    const gap = 30;
-
-    return cardWidth + gap;
-  };
-
-  blogArrowRight.addEventListener("click", () => {
-    blogSliderTrack.scrollBy({
-      left: getBlogScrollAmount(),
-      behavior: "smooth",
-    });
-  });
-
-  blogArrowLeft.addEventListener("click", () => {
-    blogSliderTrack.scrollBy({
-      left: -getBlogScrollAmount(),
-      behavior: "smooth",
-    });
-  });
-
-  blogSliderTrack.addEventListener("scroll", updateBlogArrows);
-  window.addEventListener("resize", updateBlogArrows);
-
-  updateBlogArrows();
-}
-
-/*-----------------------------------*\
   #PROJECTS SLIDER WITH DOTS - SAFE FINAL
 \*-----------------------------------*/
 
@@ -435,26 +377,23 @@ if (blogSliderTrack && blogArrowLeft && blogArrowRight) {
     updateDots();
   };
 
+  /* ==================================================
+   PROJECTS ONE-CARD NAVIGATION STARTED
+================================================== */
+
   nextBtn.addEventListener("click", () => {
-    currentIndex = Math.min(currentIndex + getVisibleSlides(), getMaxIndex());
+    currentIndex = Math.min(currentIndex + 1, getMaxIndex());
     updateSlider();
   });
 
   prevBtn.addEventListener("click", () => {
-    const visibleSlides = getVisibleSlides();
-    const maxIndex = getMaxIndex();
-    const pageCount = getPageCount();
-
-    /* If currently on the last uneven slide group,
-     go back to the proper previous full group */
-    if (currentIndex >= maxIndex) {
-      currentIndex = Math.max((pageCount - 2) * visibleSlides, 0);
-    } else {
-      currentIndex = Math.max(currentIndex - visibleSlides, 0);
-    }
-
+    currentIndex = Math.max(currentIndex - 1, 0);
     updateSlider();
   });
+
+  /* ==================================================
+   PROJECTS ONE-CARD NAVIGATION ENDED
+================================================== */
 
   window.addEventListener("resize", () => {
     currentIndex = Math.min(currentIndex, getMaxIndex());
@@ -466,9 +405,9 @@ if (blogSliderTrack && blogArrowLeft && blogArrowRight) {
   updateSlider();
 })();
 
-/*-----------------------------------*\
-  #BLOG SLIDER WITH DOTS - PAGE BASED FINAL
-\*-----------------------------------*/
+/* ==================================================
+   BLOG SLIDER - ONE CARD NAVIGATION STARTED
+================================================== */
 
 window.addEventListener("load", function () {
   const blogTrack = document.querySelector(".blog-slider-track");
@@ -487,7 +426,7 @@ window.addEventListener("load", function () {
     return;
   }
 
-  let currentPage = 0;
+  let currentIndex = 0;
   let blogDots = [];
 
   const getVisibleBlogCards = () => {
@@ -496,54 +435,50 @@ window.addEventListener("load", function () {
     return 3;
   };
 
-  const getBlogGap = () => {
-    return parseInt(getComputedStyle(blogTrack).gap) || 30;
-  };
-
-  const getBlogMoveAmount = () => {
-    return blogCards[0].offsetWidth + getBlogGap();
+  const getBlogMaxIndex = () => {
+    return Math.max(0, blogCards.length - getVisibleBlogCards());
   };
 
   const getBlogPageCount = () => {
     return Math.ceil(blogCards.length / getVisibleBlogCards());
   };
 
-  const getBlogMaxIndex = () => {
-    return Math.max(0, blogCards.length - getVisibleBlogCards());
-  };
+  const getBlogMoveAmount = () => {
+    const styles = getComputedStyle(blogTrack);
+    const gap = parseFloat(styles.columnGap) || 0;
 
-  const getTargetIndexByPage = (page) => {
-    const visibleCards = getVisibleBlogCards();
-    const maxIndex = getBlogMaxIndex();
-
-    return Math.min(page * visibleCards, maxIndex);
+    return blogCards[0].getBoundingClientRect().width + gap;
   };
 
   const updateBlogDots = () => {
+    const visible = getVisibleBlogCards();
+    const maxIndex = getBlogMaxIndex();
+
+    const activePage =
+      currentIndex >= maxIndex
+        ? getBlogPageCount() - 1
+        : Math.floor(currentIndex / visible);
+
     blogDots.forEach((dot, index) => {
-      dot.classList.toggle("active", index === currentPage);
+      dot.classList.toggle("active", index === activePage);
     });
   };
 
-  const updateBlogArrows = () => {
-    const pageCount = getBlogPageCount();
+  const updateBlogSlider = () => {
+    currentIndex = Math.max(0, Math.min(currentIndex, getBlogMaxIndex()));
 
-    blogPrevBtn.disabled = currentPage === 0;
-    blogNextBtn.disabled = currentPage >= pageCount - 1;
-  };
-
-  const moveBlogSlider = () => {
-    const targetIndex = getTargetIndexByPage(currentPage);
-    const targetScroll = targetIndex * getBlogMoveAmount();
+    const targetScroll = currentIndex * getBlogMoveAmount();
     const maxScroll = blogTrack.scrollWidth - blogTrack.clientWidth;
 
     blogTrack.scrollTo({
-      left: Math.min(targetScroll, maxScroll),
+      left: Math.min(targetScroll, Math.max(0, maxScroll)),
       behavior: "smooth",
     });
 
+    blogPrevBtn.disabled = currentIndex === 0;
+    blogNextBtn.disabled = currentIndex >= getBlogMaxIndex();
+
     updateBlogDots();
-    updateBlogArrows();
   };
 
   const createBlogDots = () => {
@@ -553,13 +488,15 @@ window.addEventListener("load", function () {
 
     for (let i = 0; i < pageCount; i++) {
       const dot = document.createElement("button");
+
       dot.type = "button";
       dot.className = "blog-dot";
       dot.setAttribute("aria-label", `Go to blog group ${i + 1}`);
 
       dot.addEventListener("click", () => {
-        currentPage = i;
-        moveBlogSlider();
+        currentIndex = Math.min(i * getVisibleBlogCards(), getBlogMaxIndex());
+
+        updateBlogSlider();
       });
 
       blogDotsWrap.appendChild(dot);
@@ -567,34 +504,35 @@ window.addEventListener("load", function () {
 
     blogDots = blogDotsWrap.querySelectorAll(".blog-dot");
 
-    if (currentPage > pageCount - 1) {
-      currentPage = pageCount - 1;
-    }
-
     updateBlogDots();
-    updateBlogArrows();
   };
 
   blogNextBtn.addEventListener("click", () => {
-    const pageCount = getBlogPageCount();
+    currentIndex = Math.min(currentIndex + 1, getBlogMaxIndex());
 
-    currentPage = Math.min(currentPage + 1, pageCount - 1);
-    moveBlogSlider();
+    updateBlogSlider();
   });
 
   blogPrevBtn.addEventListener("click", () => {
-    currentPage = Math.max(currentPage - 1, 0);
-    moveBlogSlider();
+    currentIndex = Math.max(currentIndex - 1, 0);
+
+    updateBlogSlider();
   });
 
   window.addEventListener("resize", () => {
+    currentIndex = Math.min(currentIndex, getBlogMaxIndex());
+
     createBlogDots();
-    moveBlogSlider();
+    updateBlogSlider();
   });
 
   createBlogDots();
-  moveBlogSlider();
+  updateBlogSlider();
 });
+
+/* ==================================================
+   BLOG SLIDER - ONE CARD NAVIGATION ENDED
+================================================== */
 
 /*-----------------------------------*\
   READING PROGRESS BAR
@@ -801,3 +739,45 @@ if (packageModal) {
     }
   });
 }
+
+/* ==================================================
+   FEATURED PROJECT BUILT FOR IMAGE BADGES STARTED
+================================================== */
+
+document.querySelectorAll(".projects .project-card").forEach((card) => {
+  const banner = card.querySelector(".project-banner");
+  const builtFor = card.querySelector(".project-built-for");
+
+  if (banner && builtFor) {
+    banner.appendChild(builtFor);
+  }
+});
+
+/* ==================================================
+   FEATURED PROJECT BUILT FOR IMAGE BADGES ENDED
+================================================== */
+
+/* ==================================================
+   BLOG CARD FOOTER RESTRUCTURING STARTED
+================================================== */
+
+document.querySelectorAll(".blog-card").forEach((card) => {
+  const content = card.querySelector(".blog-card-content");
+  const meta = card.querySelector(".blog-meta");
+  const date = card.querySelector(".blog-date");
+  const readMore = card.querySelector(".blog-link");
+
+  if (!content || !meta || !date || !readMore) return;
+
+  const footer = document.createElement("div");
+  footer.className = "blog-card-footer";
+
+  footer.appendChild(date);
+  footer.appendChild(readMore);
+
+  content.appendChild(footer);
+});
+
+/* ==================================================
+   BLOG CARD FOOTER RESTRUCTURING ENDED
+================================================== */

@@ -90,7 +90,7 @@ if (adminLoginForm) {
       const data = await response.json();
 
       if (data.success) {
-        localStorage.setItem("woodoraAdminToken", data.token);
+        localStorage.setItem("techglowAdminToken", data.token);
         loginMessage.style.color = "green";
         loginMessage.textContent = "Login successful. Redirecting...";
 
@@ -114,7 +114,7 @@ if (adminLoginForm) {
 ========================================================= */
 
 if (enquiryTableBody) {
-  const token = localStorage.getItem("woodoraAdminToken");
+  const token = localStorage.getItem("techglowAdminToken");
 
   if (!token) {
     window.location.href = "admin-login.html";
@@ -131,7 +131,7 @@ if (enquiryTableBody) {
 
 if (logoutBtn) {
   logoutBtn.addEventListener("click", () => {
-    localStorage.removeItem("woodoraAdminToken");
+    localStorage.removeItem("techglowAdminToken");
     window.location.href = "admin-login.html";
   });
 }
@@ -264,7 +264,7 @@ if (refreshChatLeadsBtn) {
 ========================================================= */
 
 async function loadEnquiries() {
-  const token = localStorage.getItem("woodoraAdminToken");
+  const token = localStorage.getItem("techglowAdminToken");
 
   enquiryTableBody.innerHTML = `
     <tr>
@@ -283,7 +283,7 @@ async function loadEnquiries() {
     const data = await response.json();
 
     if (response.status === 401 || response.status === 403) {
-      localStorage.removeItem("woodoraAdminToken");
+      localStorage.removeItem("techglowAdminToken");
       window.location.href = "admin-login.html";
       return;
     }
@@ -314,7 +314,7 @@ async function loadEnquiries() {
 ========================================================= */
 
 async function loadChatLeads() {
-  const token = localStorage.getItem("woodoraAdminToken");
+  const token = localStorage.getItem("techglowAdminToken");
 
   if (!chatLeadTableBody) return;
 
@@ -335,7 +335,7 @@ async function loadChatLeads() {
     const data = await response.json();
 
     if (response.status === 401 || response.status === 403) {
-      localStorage.removeItem("woodoraAdminToken");
+      localStorage.removeItem("techglowAdminToken");
       window.location.href = "admin-login.html";
       return;
     }
@@ -472,7 +472,7 @@ function applyChatLeadSearchAndFilter() {
 ========================================================= */
 
 async function updateChatLeadStatus(id, status) {
-  const token = localStorage.getItem("woodoraAdminToken");
+  const token = localStorage.getItem("techglowAdminToken");
 
   try {
     const response = await fetch(
@@ -506,7 +506,7 @@ async function updateChatLeadStatus(id, status) {
 ========================================================= */
 
 async function deleteChatLead(id) {
-  const token = localStorage.getItem("woodoraAdminToken");
+  const token = localStorage.getItem("techglowAdminToken");
 
   const confirmDelete = confirm(
     "Are you sure you want to delete this chatbot lead?",
@@ -725,7 +725,7 @@ function renderEnquiries(enquiries) {
 ========================================================= */
 
 async function updateStatus(id, status) {
-  const token = localStorage.getItem("woodoraAdminToken");
+  const token = localStorage.getItem("techglowAdminToken");
 
   try {
     const response = await fetch(`${API_BASE_URL}/api/enquiries/${id}/status`, {

@@ -5696,22 +5696,41 @@ min-width: 220px !important;
   line-height: 1.1;
 }
 
-.footer-logo-mark {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ff7a1a, #f97316);
+/* Footer Brand Logo Started */
+.footer-brand-icon {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.footer-brand-name {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+}
+
+.footer-brand-title {
   color: #ffffff;
-  font-size: 1.6rem;
+  font-family: var(--ff-rosario);
+  font-size: 2.4rem;
   font-weight: 800;
-  letter-spacing: -0.5px;
-  box-shadow: 0 10px 28px rgba(249, 115, 22, 0.28);
+  letter-spacing: -0.8px;
+}
+
+.footer-brand-subtitle {
+  color: var(--techglow-orange);
+  font-family: var(--ff-poppins);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-top: 4px;
 }
 
 .footer-brand .footer-text {
-  margin-block: 16px 0;
+  margin-block: 2px 0;
   max-width: 430px;
 }
 

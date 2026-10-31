@@ -1,11 +1,9 @@
 /* =========================================================
-   PURPOSE:
-   Styling for Woodora admin login page, owner dashboard,
-   customer enquiry table, chatbot leads table, and tab layout.
-
-   USED IN:
-   assets/css/admin.css
+   TECHGLOW SOLUTIONS ADMIN STYLES STARTED
 ========================================================= */
+
+/* Admin login, owner dashboard, enquiries, chatbot leads,
+   dashboard tabs, and responsive layouts. */
 
 * {
   margin: 0;

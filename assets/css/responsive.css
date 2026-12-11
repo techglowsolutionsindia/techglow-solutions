@@ -216,3 +216,166 @@
 /* ==================================================
    NAVBAR RESPONSIVE STYLES ENDED
 ================================================== */
+
+/* ==================================================
+   01. HERO RESPONSIVE STYLES STARTED
+================================================== */
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+  .hero-title {
+    font-size: clamp(3.6rem, 4.2vw, 5.8rem);
+  }
+
+  .hero-highlights {
+    gap: 12px;
+    margin-top: 36px;
+  }
+
+  .hero-highlight {
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .hero-highlight:not(:last-child) {
+    padding-right: 12px;
+  }
+
+  .hero-highlight .icon-box {
+    width: 36px;
+    height: 36px;
+  }
+
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 1023px) {
+
+  .hero-section {
+    background-image: none;
+  }
+
+  .hero-container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .hero-container::after {
+    content: "";
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-image: url("../images/hero/hero-banner.webp");
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--radius-lg);
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .hero-badge {
+    margin-inline: auto;
+  }
+
+  .hero-title {
+    font-size: clamp(3.6rem, 5.5vw, 5.2rem);
+  }
+
+  .hero-description {
+    margin-inline: auto;
+  }
+
+  .hero-actions,
+  .hero-highlights {
+    justify-content: center;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .hero-container {
+    gap: 28px;
+  }
+
+  .hero-badge {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 7.5vw, 4.4rem);
+    margin-bottom: 20px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions {
+    gap: 12px;
+  }
+
+  .hero-highlights {
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .hero-highlight {
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .hero-highlight:not(:last-child) {
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .hero-highlight .icon-box {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero-container::after {
+    aspect-ratio: 4 / 3;
+    background-size: auto 100%;
+    background-position: right center;
+  }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-highlights {
+    flex-direction: column;
+    align-items: flex-start;
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+}
+
+/* ==================================================
+   01. HERO RESPONSIVE STYLES ENDED
+================================================== */

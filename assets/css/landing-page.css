@@ -6,7 +6,93 @@
 
 
 /* ==================================================
-   01. HERO SECTION
+   01. HERO SECTION STARTED
+================================================== */
+
+.hero-section {
+  background-color: var(--bg-dark);
+  background-image: url("../images/hero/hero-banner.webp");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.hero-content {
+  width: 54%;
+  max-width: 680px;
+  min-width: 0;
+}
+
+.hero-badge {
+  padding: 10px 16px;
+  gap: 12px;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  color: var(--text-white);
+  font-family: var(--font-heading);
+  font-size: clamp(3.6rem, 4.4vw, 6.4rem);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 24px;
+}
+
+.hero-title .text-gradient {
+  display: block;
+}
+
+.hero-description {
+  max-width: 600px;
+  color: var(--text-light);
+  font-size: clamp(1.6rem, 1.45vw, 2rem);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  margin: 48px 0 0;
+  list-style: none;
+}
+
+.hero-highlight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-white);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.hero-highlight:not(:last-child) {
+  padding-right: 20px;
+  border-right: 1px solid var(--border-dark);
+}
+
+.hero-highlight .icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-circle);
+}
+
+/* ==================================================
+   01. HERO SECTION ENDED
 ================================================== */
 
 
@@ -59,10 +145,6 @@
    TEMPORARY SECTION IDENTIFICATION BORDERS
    REMOVE DURING ACTUAL SECTION DEVELOPMENT
 ================================================== */
-
-#hero.hero-section {
-  border: 3px solid #FF0000;
-}
 
 #about.about-section {
   border: 3px solid #00C853;

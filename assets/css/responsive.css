@@ -379,3 +379,68 @@
 /* ==================================================
    01. HERO RESPONSIVE STYLES ENDED
 ================================================== */
+
+/* ==================================================
+   02. ABOUT US RESPONSIVE STYLES STARTED
+================================================== */
+
+@media (max-width: 1023px) {
+  .about-section .about-container {
+    gap: 32px;
+  }
+
+  .about-visual {
+    max-width: 340px;
+  }
+
+  .about-image-frame {
+    max-height: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-section .about-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .about-visual {
+    max-width: 320px;
+    width: calc(100% - 24px);
+  }
+
+  .about-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .about-title {
+    font-size: 2.8rem;
+  }
+
+  .about-description {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .about-highlights li {
+    font-size: 15px;
+  }
+
+  .about-check {
+    flex-shrink: 0;
+  }
+
+  .about-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .about-content::after {
+    display: none;
+  }
+}
+
+/* ==================================================
+   02. ABOUT US RESPONSIVE STYLES ENDED
+================================================== */

@@ -1,0 +1,479 @@
+
+/* ==================================================
+   TECHGLOW SOLUTIONS V2.0
+   REUSABLE UI COMPONENTS
+================================================== */
+
+/* ==================================================
+   01. BUTTONS
+================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.btn-primary {
+  background: var(--color-accent-hover);
+  color: var(--text-white);
+  border-color: var(--color-accent-hover);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+  color: var(--text-white);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.22);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-accent-strong);
+  border-color: var(--color-accent-hover);
+}
+
+.btn-secondary:hover {
+  background: var(--color-accent-hover);
+  color: var(--text-white);
+}
+
+.btn-dark {
+  background: var(--text-primary);
+  color: var(--text-white);
+  border-color: var(--text-primary);
+}
+
+.btn-dark:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--text-white);
+}
+
+.btn-light {
+  background: var(--text-white);
+  color: var(--text-primary);
+  border-color: var(--text-white);
+}
+
+.btn-light:hover {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-soft);
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: var(--text-white);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.btn-outline-light:hover {
+  background: var(--text-white);
+  color: var(--text-primary);
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 13px;
+}
+
+.btn-lg {
+  min-height: 56px;
+  padding: 16px 30px;
+  font-size: 15px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ==================================================
+   02. EYEBROW HEADINGS
+================================================== */
+
+.eyebrow-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  gap: 8px;
+  margin-inline: auto;
+  margin-bottom: 18px;
+}
+
+.eyebrow-mark {
+  display: block;
+  width: 32px;
+  height: 3px;
+  background: var(--color-accent-hover);
+  border-radius: 2px;
+}
+
+.eyebrow {
+  color: var(--color-accent-strong);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.section-dark .eyebrow,
+.section-dark-alt .eyebrow {
+  color: var(--color-accent-pale);
+}
+
+.section-dark .eyebrow-mark,
+.section-dark-alt .eyebrow-mark {
+  background: var(--color-accent-light);
+}
+
+/* ==================================================
+   03. TEXT ACCENTS
+================================================== */
+
+.text-accent {
+  color: var(--color-accent-strong);
+}
+
+.section-dark .text-accent,
+.section-dark-alt .text-accent {
+  color: var(--color-accent-light);
+}
+
+.text-gradient {
+  color: var(--color-accent-hover);
+  background-image: linear-gradient(
+    135deg, var(--color-accent-strong), var(--color-accent-hover)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-dark .text-gradient,
+.section-dark-alt .text-gradient {
+  background-image: linear-gradient(
+    135deg, var(--color-accent-light), var(--color-accent-lighter)
+  );
+}
+
+/* ==================================================
+   04. REUSABLE CARDS
+================================================== */
+
+.card {
+  position: relative;
+  min-width: 0;
+  padding: 28px;
+  background: var(--text-white);
+  color: var(--text-primary);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+}
+
+.card-interactive {
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent-light);
+  box-shadow: 0 12px 32px rgba(11, 11, 18, 0.08);
+}
+
+.card-dark {
+  background: var(--text-primary);
+  color: var(--text-white);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.card-soft {
+  background: var(--color-accent-tint);
+  border-color: var(--color-accent-soft);
+}
+
+.card h3 {
+  margin-bottom: 12px;
+}
+
+/* ==================================================
+   05. ICON CONTAINERS
+================================================== */
+
+.icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+.icon-box svg {
+  width: 24px;
+  height: 24px;
+}
+
+.icon-box-dark {
+  background: rgba(124, 58, 237, 0.18);
+  color: var(--color-accent-pale);
+}
+
+.icon-box-lg {
+  width: 64px;
+  height: 64px;
+}
+
+.icon-box-lg svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* ==================================================
+   06. BADGES
+================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 6px 12px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.badge-dark {
+  background: rgba(124, 58, 237, 0.18);
+  color: var(--color-accent-lighter);
+}
+
+.badge-outline {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+}
+
+/* ==================================================
+   07. TEXT LINKS
+================================================== */
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-accent-strong);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 250ms ease;
+}
+
+.text-link:hover {
+  color: var(--color-accent-deep);
+  text-decoration: underline;
+}
+
+.section-dark .text-link,
+.section-dark-alt .text-link {
+  color: var(--color-accent-pale);
+}
+
+/* ==================================================
+   08. FORM COMPONENTS
+================================================== */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-label {
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  background: var(--text-white);
+  color: var(--text-primary);
+  border: 1px solid var(--border-input);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.form-control::placeholder {
+  color: var(--text-placeholder);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-accent-hover);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-control[aria-invalid="true"] {
+  border-color: var(--color-error-dark);
+}
+
+.form-error {
+  color: var(--color-error-dark);
+  font-size: 12px;
+}
+
+.form-success {
+  color: var(--color-success);
+  font-size: 13px;
+}
+
+.form-required {
+  color: var(--color-error-dark);
+}
+
+/* ==================================================
+   09. IMAGE COMPONENTS
+================================================== */
+
+.image-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.image-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ratio-landscape {
+  aspect-ratio: 16 / 9;
+}
+
+.ratio-square {
+  aspect-ratio: 1 / 1;
+}
+
+.ratio-portrait {
+  aspect-ratio: 4 / 5;
+}
+
+/* ==================================================
+   10. ACCESSIBILITY
+================================================== */
+
+.btn:focus-visible,
+.text-link:focus-visible {
+  outline: 3px solid var(--color-accent-hover);
+  outline-offset: 4px;
+}
+
+.section-dark .btn:focus-visible,
+.section-dark-alt .btn:focus-visible,
+.section-dark .text-link:focus-visible,
+.section-dark-alt .text-link:focus-visible {
+  outline-color: var(--color-accent-pale);
+}
+
+/* ==================================================
+   11. RESPONSIVE COMPONENTS
+================================================== */
+
+@media (max-width: 767px) {
+
+  .btn {
+    padding-inline: 20px;
+  }
+
+  .btn-lg {
+    min-height: 50px;
+    padding-inline: 24px;
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .eyebrow-group {
+    margin-bottom: 14px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .image-frame {
+    border-radius: 12px;
+  }
+
+  .form-control {
+    font-size: 16px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .btn:hover,
+  .card-interactive:hover {
+    transform: none;
+  }
+
+}

@@ -1,0 +1,26 @@
+/* ==================================================
+   TECHGLOW SOLUTIONS V2.0
+   GLOBAL FOOTER STYLES
+================================================== */
+
+.site-footer {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.footer-main {
+  padding-block: var(--space-3xl);
+}
+
+.footer-bottom {
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--border-dark);
+}
+
+@media (max-width: 767px) {
+  .footer-main {
+    padding-block: var(--space-xl);
+  }
+}

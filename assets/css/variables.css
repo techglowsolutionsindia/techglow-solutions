@@ -1,0 +1,159 @@
+
+/* ==================================================
+   TECHGLOW SOLUTIONS V2.0
+   GLOBAL DESIGN VARIABLES
+   Theme: Obsidian & Electric Violet
+================================================== */
+
+:root {
+
+  /* BRAND COLOURS */
+
+  --color-primary: #0B0B12;
+  --color-secondary: #171722;
+  --color-accent: #8B5CF6;
+  --color-accent-hover: #7C3AED;
+  --color-accent-light: #A78BFA;
+ --color-accent-soft: #EDE9FE;
+--color-accent-strong: #6D28D9;
+--color-accent-deep: #5B21B6;
+--color-accent-pale: #C4B5FD;
+--color-accent-lighter: #DDD6FE;
+--color-accent-tint: #F5F3FF;
+
+  /* BACKGROUND COLOURS */
+
+  --bg-dark: #0B0B12;
+  --bg-dark-secondary: #171722;
+  --bg-light: #F8F7FC;
+  --bg-white: #FFFFFF;
+  --bg-card-dark: #1E1E2D;
+
+  /* TEXT COLOURS */
+
+  --text-primary: #171722;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+--text-placeholder: #6B7280;
+  --text-white: #FFFFFF;
+  --text-light: #D4D4D8;
+
+  /* BORDER COLOURS */
+
+  --border-light: #E4E4E7;
+--border-card: #E7E7EF;
+--border-input: #D1D1DB;
+  --border-dark: #303040;
+  --border-accent: rgba(139, 92, 246, 0.35);
+
+  /* STATUS COLOURS */
+
+  --color-success: #15803D;
+--color-error: #DC2626;
+--color-error-dark: #B91C1C;
+  --color-warning: #D97706;
+
+  /* TYPOGRAPHY */
+
+  --font-heading: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --font-size-h1: clamp(3.2rem, 4.2vw, 6rem);
+  --font-size-h2: clamp(2.6rem, 3.2vw, 4.4rem);
+  --font-size-h3: clamp(2rem, 2vw, 2.6rem);
+  --font-size-h4: 1.8rem;
+  --font-size-body: 1.6rem;
+  --font-size-small: 1.4rem;
+  --font-size-eyebrow: 1.2rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  --line-height-heading: 1.2;
+  --line-height-body: 1.7;
+
+  /* GLOBAL LAYOUT */
+
+--header-height: 82px;
+--header-height-tablet: 76px;
+--header-height-mobile: 68px;
+  --container-width: 1320px;
+--container-padding: 32px;
+--container-padding-tablet: 24px;
+--container-padding-mobile: 20px;
+
+  --section-padding-desktop: 32px;
+  --section-padding-tablet: 48px;
+  --section-padding-mobile: 40px;
+
+  --section-min-height: calc(100svh - var(--header-height));
+
+  /* SPACING */
+
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* BORDER RADIUS */
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* SHADOWS */
+
+  --shadow-sm: 0 4px 12px rgba(11, 11, 18, 0.06);
+  --shadow-md: 0 8px 24px rgba(11, 11, 18, 0.10);
+  --shadow-lg: 0 16px 48px rgba(11, 11, 18, 0.14);
+  --shadow-accent: 0 8px 24px rgba(139, 92, 246, 0.25);
+
+  /* GRADIENTS */
+
+  --gradient-dark: linear-gradient(
+    135deg, #0B0B12, #171722
+  );
+
+  --gradient-accent: linear-gradient(
+    135deg, #7C3AED, #A78BFA
+  );
+
+  /* TRANSITIONS */
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Z-INDEX */
+
+  --z-dropdown: 100;
+  --z-header: 1000;
+  --z-overlay: 1100;
+  --z-modal: 1200;
+
+}
+
+/* ==================================================
+   RESPONSIVE GLOBAL VARIABLES
+================================================== */
+
+@media (max-width: 1023px) {
+  :root {
+    --header-height: var(--header-height-tablet);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: var(--header-height-mobile);
+  }
+}

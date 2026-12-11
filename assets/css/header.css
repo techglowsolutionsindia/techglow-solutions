@@ -1,0 +1,21 @@
+/* ==================================================
+   TECHGLOW SOLUTIONS V2.0
+   GLOBAL HEADER & NAVIGATION
+================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  width: 100%;
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  gap: var(--space-lg);
+}

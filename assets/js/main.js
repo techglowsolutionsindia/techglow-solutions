@@ -7,9 +7,170 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  /* 01. RESPONSIVE NAVIGATION */
+  /* ==================================================
+     NAVBAR STARTED
+  ================================================== */
 
-  /* 02. NAVBAR ACTIVE LINKS */
+  const header = document.querySelector(".site-header");
+  const navToggle = document.querySelector(".nav-toggle");
+  const navigation = document.querySelector(".primary-navigation");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  if (header && navToggle && navigation) {
+
+    /* 01. RESPONSIVE NAVIGATION */
+
+    const mobileBreakpoint = window.matchMedia(
+      "(max-width: 1199px)"
+    );
+
+    const setMenuState = (isOpen) => {
+      navigation.classList.toggle("is-open", isOpen);
+
+      navToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+      navToggle.setAttribute(
+        "aria-label",
+        isOpen
+          ? "Close navigation menu"
+          : "Open navigation menu"
+      );
+    };
+
+    navToggle.addEventListener("click", () => {
+      const isOpen =
+        navToggle.getAttribute("aria-expanded") === "true";
+
+      setMenuState(!isOpen);
+    });
+
+    header.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (mobileBreakpoint.matches) {
+          setMenuState(false);
+        }
+      });
+    });
+
+    /* CLOSE MENU WHEN CLICKING OUTSIDE */
+
+    document.addEventListener("click", (event) => {
+      if (!header.contains(event.target)) {
+        setMenuState(false);
+      }
+    });
+
+    /* CLOSE MENU WITH ESCAPE KEY */
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        navigation.classList.contains("is-open")
+      ) {
+        setMenuState(false);
+        navToggle.focus();
+      }
+    });
+
+    /* CLOSE MENU WHEN KEYBOARD FOCUS LEAVES HEADER */
+
+    header.addEventListener("focusout", (event) => {
+      if (!header.contains(event.relatedTarget)) {
+        setMenuState(false);
+      }
+    });
+
+    /* RESET MENU WHEN SCREEN SIZE CHANGES */
+
+    mobileBreakpoint.addEventListener("change", () => {
+      setMenuState(false);
+    });
+
+    /* 02. NAVBAR ACTIVE LINKS */
+
+    const sections = Array.from(
+      document.querySelectorAll("main section[id]")
+    );
+
+    const updateActiveNavigation = () => {
+      const headerHeight =
+        header.getBoundingClientRect().height;
+
+      const activationPoint =
+        headerHeight +
+        (window.innerHeight - headerHeight) * 0.25;
+
+      let activeSection = "";
+
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+
+        if (
+          rect.top <= activationPoint &&
+          rect.bottom > activationPoint
+        ) {
+          activeSection = section.id;
+        }
+      });
+
+      navLinks.forEach((link) => {
+        const isActive =
+          link.getAttribute("href") === `#${activeSection}`;
+
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    let scrollScheduled = false;
+
+    const scheduleNavigationUpdate = () => {
+      if (scrollScheduled) return;
+
+      scrollScheduled = true;
+
+      window.requestAnimationFrame(() => {
+        updateActiveNavigation();
+        scrollScheduled = false;
+      });
+    };
+
+    window.addEventListener(
+      "scroll",
+      scheduleNavigationUpdate,
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "resize",
+      scheduleNavigationUpdate
+    );
+
+    window.addEventListener(
+      "load",
+      scheduleNavigationUpdate
+    );
+
+    window.addEventListener(
+      "hashchange",
+      scheduleNavigationUpdate
+    );
+
+    updateActiveNavigation();
+
+  }
+
+  /* ==================================================
+     NAVBAR ENDED
+  ================================================== */
 
   /* 03. GLOBAL ACCESSIBILITY */
 

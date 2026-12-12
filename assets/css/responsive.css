@@ -1115,3 +1115,85 @@
 /* ==================================================
    07. WEBSITE PACKAGES RESPONSIVE ENDED
 ================================================== */
+
+/* ==================================================
+   08. FREQUENTLY ASKED QUESTIONS — RESPONSIVE
+================================================== */
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+
+  .faq-container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .faq-visual img {
+    max-width: 400px;
+  }
+
+  .faq-title {
+    font-size: 3.2rem;
+  }
+
+  .faq-content {
+    width: 100%;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .faq-container {
+    gap: 28px;
+  }
+
+  .faq-visual img {
+    max-width: 280px;
+  }
+
+  .faq-badge {
+    font-size: 1.2rem;
+  }
+
+  .faq-title {
+    font-size: 2.8rem;
+  }
+
+  .faq-description {
+    font-size: 1.4rem;
+    margin-bottom: 18px;
+  }
+
+  .faq-accordion {
+    gap: 8px;
+  }
+
+  .faq-question {
+    min-height: 48px;
+    padding: 12px;
+    font-size: 1.4rem;
+    gap: 10px;
+  }
+
+  .faq-toggle {
+    width: 28px;
+    height: 28px;
+  }
+
+  .faq-answer {
+    padding: 0 12px 14px;
+  }
+
+  .faq-answer p {
+    font-size: 1.3rem;
+  }
+
+}
+
+/* ==================================================
+   08. FREQUENTLY ASKED QUESTIONS — RESPONSIVE ENDED
+================================================== */

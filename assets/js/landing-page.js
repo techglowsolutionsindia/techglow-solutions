@@ -215,7 +215,61 @@ if (packageModal) {
    03. WEBSITE PACKAGES & MODALS ENDED
 ================================================== */
 
-  /* 04. FAQ ACCORDION */
+/* ==================================================
+   04. FAQ ACCORDION STARTED
+================================================== */
+
+const faqItems = document.querySelectorAll(
+  "#faq .faq-item"
+);
+
+faqItems.forEach((item) => {
+
+  const question = item.querySelector(".faq-question");
+  const answer = item.querySelector(".faq-answer");
+
+  if (!question || !answer) return;
+
+  question.addEventListener("click", () => {
+
+    const isActive = item.classList.contains("active");
+
+    // Close all FAQ items
+
+    faqItems.forEach((faq) => {
+
+      faq.classList.remove("active");
+
+      const faqQuestion = faq.querySelector(".faq-question");
+      const faqAnswer = faq.querySelector(".faq-answer");
+
+      if (faqQuestion) {
+        faqQuestion.setAttribute("aria-expanded", "false");
+      }
+
+      if (faqAnswer) {
+        faqAnswer.hidden = true;
+      }
+
+    });
+
+    // Open selected FAQ item
+
+    if (!isActive) {
+
+      item.classList.add("active");
+      question.setAttribute("aria-expanded", "true");
+      answer.hidden = false;
+
+    }
+
+  });
+
+});
+
+/* ==================================================
+   04. FAQ ACCORDION ENDED
+================================================== */
 
   /* 05. LATEST INSIGHTS SLIDER */
 

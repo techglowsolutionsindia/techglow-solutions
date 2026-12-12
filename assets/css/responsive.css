@@ -444,3 +444,169 @@
 /* ==================================================
    02. ABOUT US RESPONSIVE STYLES ENDED
 ================================================== */
+
+/* ==================================================
+   03. OUR SERVICES RESPONSIVE STYLES STARTED
+================================================== */
+
+/* STANDARD DESKTOP */
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+  .services-container {
+    gap: 40px;
+  }
+
+  .services-title {
+    font-size: clamp(3rem, 3vw, 4rem);
+  }
+
+  .services-highlights {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .services-highlights .icon-box {
+    width: 56px;
+    height: 56px;
+  }
+
+  .services-actions {
+    gap: 12px;
+  }
+
+  .services-actions .btn {
+    padding-inline: 20px;
+  }
+
+}
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+
+  .services-container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .services-title {
+    font-size: 3rem;
+  }
+
+  .services-description {
+    font-size: 15px;
+  }
+
+  .services-highlights {
+    gap: 14px;
+  }
+
+  .services-highlights li {
+    gap: 12px;
+  }
+
+  .services-highlights .icon-box {
+    width: 48px;
+    height: 48px;
+  }
+
+  .services-highlights .icon-box svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .services-highlights h3 {
+    font-size: 16px;
+  }
+
+  .services-highlights p {
+    font-size: 14px;
+  }
+
+  .services-visual {
+    max-width: 340px;
+    width: calc(100% - 32px);
+  }
+
+  .services-image-frame {
+    max-height: none;
+    border-radius: 28px;
+  }
+
+  .services-image-decoration {
+    border-radius: 28px;
+  }
+
+  .services-actions {
+    gap: 12px;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .services-section .services-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .services-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .services-title {
+    font-size: 2.8rem;
+  }
+
+  .services-badge {
+    margin-bottom: 16px;
+  }
+
+  .services-description {
+    margin-bottom: 20px;
+  }
+
+  .services-highlights {
+    margin-bottom: 24px;
+  }
+
+  .services-visual {
+    max-width: 320px;
+    width: calc(100% - 48px);
+    margin-block: 12px;
+  }
+
+  .services-image-frame {
+    aspect-ratio: 4 / 5;
+    border-width: 4px;
+    border-radius: 24px;
+    transform: rotate(5deg);
+  }
+
+  .services-image-frame img {
+    transform: rotate(-5deg) scale(1.12);
+  }
+
+  .services-image-decoration {
+    border-radius: 24px;
+    transform: rotate(9deg) scale(0.98);
+  }
+
+  .services-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .services-actions .btn {
+    width: 100%;
+  }
+
+}
+
+/* ==================================================
+   03. OUR SERVICES RESPONSIVE STYLES ENDED
+================================================== */

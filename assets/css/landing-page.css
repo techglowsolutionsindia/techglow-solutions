@@ -294,9 +294,169 @@
 ================================================== */
 
 /* ==================================================
-   03. OUR SERVICES
+   03. OUR SERVICES SECTION STARTED
 ================================================== */
 
+.services-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg-light);
+}
+
+/* DECORATIVE BACKGROUND */
+
+.services-section::before {
+  content: "";
+  position: absolute;
+  top: -180px;
+  right: -130px;
+  width: 340px;
+  height: 300px;
+  border-radius: var(--radius-circle);
+  background: var(--color-accent-soft);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.services-section::after {
+  content: "";
+  position: absolute;
+  bottom: -190px;
+  left: -100px;
+  width: 750px;
+  height: 280px;
+  border-radius: 50%;
+  background: linear-gradient(
+    120deg,
+    var(--color-accent-lighter),
+    var(--color-accent-tint)
+  );
+  transform: rotate(8deg);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* SECTION LAYOUT */
+
+.services-container {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 48px;
+}
+
+/* LEFT CONTENT AREA */
+
+.services-content {
+  position: relative;
+  max-width: 680px;
+}
+
+.services-badge {
+  padding: 8px 20px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+}
+
+.services-title {
+  margin-bottom: 20px;
+  font-size: clamp(3rem, 2.8vw, 3.8rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.services-description {
+  margin-bottom: 24px;
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* SERVICE HIGHLIGHTS */
+
+.services-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0 0 24px;
+  list-style: none;
+}
+
+.services-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.services-highlights h3 {
+  margin: 0 0 5px;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.35;
+}
+
+.services-highlights p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* CTA BUTTONS */
+
+.services-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+/* RIGHT IMAGE AREA */
+
+.services-visual {
+  position: relative;
+  isolation: isolate;
+  width: calc(100% - 48px);
+  max-width: 490px;
+  margin-inline: auto;
+}
+
+.services-image-decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-hover),
+    var(--color-accent-light),
+    var(--color-accent-lighter)
+  );
+  border-radius: 36px;
+  transform: rotate(12deg) scale(0.98);
+}
+
+.services-image-frame {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: calc(100svh - var(--header-height) - 150px);
+  border: 6px solid var(--bg-white);
+  border-radius: 36px;
+  transform: rotate(7deg);
+  box-shadow: var(--shadow-lg);
+}
+
+.services-image-frame img {
+  object-position: center;
+  transform: rotate(-7deg) scale(1.15);
+}
+
+/* ==================================================
+   03. OUR SERVICES SECTION ENDED
+================================================== */
 
 /* ==================================================
    04. WEBSITE SOLUTIONS
@@ -337,10 +497,6 @@
    TEMPORARY SECTION IDENTIFICATION BORDERS
    REMOVE DURING ACTUAL SECTION DEVELOPMENT
 ================================================== */
-
-#services.services-section {
-  border: 3px solid #2979FF;
-}
 
 #solutions.solutions-section {
   border: 3px solid #FF9100;

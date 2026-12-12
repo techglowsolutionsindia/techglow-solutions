@@ -494,6 +494,30 @@ if (insightsTrack && insightsPrev && insightsNext && insightsDots) {
    09. LATEST INSIGHTS & TIPS SECTION ENDED
 ================================================== */
 
-  /* 06. CONTACT & PROJECT ENQUIRY FORM */
+/* ==================================================
+   10. CONTACT & PROJECT ENQUIRY FORM STARTED
+================================================== */
+
+const contactForm = document.getElementById("contactForm");
+const contactFormMessage = document.getElementById("formMessage");
+
+if (contactForm && contactFormMessage) {
+
+  // Prevent submission until backend integration is complete
+
+  contactForm.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    contactFormMessage.textContent =
+      "Enquiry submission is not available yet.";
+
+  });
+
+}
+
+/* ==================================================
+   10. CONTACT & PROJECT ENQUIRY FORM ENDED
+================================================== */
 
 });

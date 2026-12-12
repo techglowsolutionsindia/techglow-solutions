@@ -2407,19 +2407,284 @@ body.package-modal-open {
    09. LATEST INSIGHTS & TIPS SECTION ENDED
 ================================================== */
 
-
 /* ==================================================
-   10. CONTACT & PROJECT ENQUIRY
+   10. CONTACT & PROJECT ENQUIRY SECTION STARTED
 ================================================== */
-
-
-/* ==================================================
-   TEMPORARY SECTION IDENTIFICATION BORDERS
-   REMOVE DURING ACTUAL SECTION DEVELOPMENT
-================================================== */
-
-
 
 #contact.contact-section {
-  border: 3px solid #607D8B;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg-light);
+  border: none;
 }
+
+.contact-section::before,
+.contact-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  pointer-events: none;
+}
+
+.contact-section::before {
+  width: 420px;
+  height: 420px;
+  top: -300px;
+  right: -100px;
+}
+
+.contact-section::after {
+  width: 460px;
+  height: 460px;
+  bottom: -340px;
+  left: -120px;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+/* LEFT SIDE — CONTACT CONTENT */
+
+.contact-content {
+  min-width: 0;
+}
+
+.contact-badge {
+  margin-bottom: 16px;
+}
+
+.contact-title {
+  font-size: clamp(3.2rem, 3.5vw, 5rem);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.contact-title span {
+  display: block;
+  color: var(--color-accent-strong);
+}
+
+.contact-description {
+  font-size: 1.6rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+
+.contact-highlights {
+  display: grid;
+  gap: 22px;
+}
+
+.contact-highlight {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.contact-highlight-icon {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+.contact-highlight-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.contact-highlight-content {
+  position: relative;
+  padding-left: 18px;
+}
+
+.contact-highlight-content::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 2px;
+  height: 32px;
+  transform: translateY(-50%);
+  background: var(--color-accent);
+}
+
+.contact-highlight-content h3 {
+  font-size: 1.9rem;
+  line-height: 1.4;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.contact-highlight-content p {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* RIGHT SIDE — PROJECT ENQUIRY FORM */
+
+.contact-form-card {
+  min-width: 0;
+  padding: 24px 28px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 40px rgba(109, 40, 217, 0.10);
+}
+
+.contact-visual {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.contact-visual img {
+  display: block;
+  width: 100%;
+  max-width: 290px;
+  height: auto;
+  object-fit: contain;
+}
+
+.contact-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.contact-field {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+}
+
+.contact-field-full {
+  grid-column: 1 / -1;
+}
+
+.contact-field > svg {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  color: var(--color-accent-strong);
+  pointer-events: none;
+}
+
+.contact-field .form-control {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px 12px 44px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  background: var(--bg-white);
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  line-height: 1.5;
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+.contact-field .form-control::placeholder {
+  color: var(--text-placeholder);
+  opacity: 1;
+}
+
+.contact-field .form-control:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.contact-textarea > svg {
+  top: 15px;
+  transform: none;
+}
+
+.contact-textarea textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.contact-form-message:empty {
+  display: none;
+}
+
+.contact-form-message {
+  margin-top: 12px;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.contact-form .contact-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+}
+
+.contact-form .contact-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* DESKTOP HEIGHT OPTIMIZATION */
+
+@media (min-width: 1024px) {
+
+  .contact-form-card {
+    padding: 20px 26px;
+  }
+
+  .contact-visual img {
+    max-width: 260px;
+  }
+
+  .contact-visual {
+    margin-bottom: 12px;
+  }
+
+  .contact-form-grid {
+    gap: 10px;
+  }
+
+  .contact-field .form-control {
+    min-height: 42px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .contact-textarea textarea {
+    min-height: 80px;
+  }
+
+  .contact-form .contact-btn {
+    margin-top: 12px;
+  }
+
+}
+
+/* ==================================================
+   10. CONTACT & PROJECT ENQUIRY SECTION ENDED
+================================================== */

@@ -1389,3 +1389,117 @@
 /* ==================================================
    09. LATEST INSIGHTS & TIPS RESPONSIVE ENDED
 ================================================== */
+
+/* ==================================================
+   10. CONTACT & PROJECT ENQUIRY RESPONSIVE STARTED
+================================================== */
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+
+  #contact .contact-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .contact-title {
+    font-size: 3.6rem;
+  }
+
+  .contact-description {
+    margin-bottom: 24px;
+  }
+
+  .contact-highlights {
+    gap: 16px;
+  }
+
+  .contact-form-card {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .contact-visual img {
+    max-width: 250px;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  #contact .contact-container {
+    gap: 24px;
+  }
+
+  .contact-title {
+    font-size: 2.8rem;
+    margin-bottom: 16px;
+  }
+
+  .contact-description {
+    font-size: 1.4rem;
+    margin-bottom: 22px;
+  }
+
+  .contact-highlight {
+    gap: 12px;
+  }
+
+  .contact-highlight-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .contact-highlight-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .contact-highlight-content {
+    padding-left: 12px;
+  }
+
+  .contact-highlight-content h3 {
+    font-size: 1.6rem;
+  }
+
+  .contact-highlight-content p {
+    font-size: 1.3rem;
+  }
+
+  .contact-form-card {
+    padding: 18px 14px;
+    border-radius: var(--radius-lg);
+  }
+
+  .contact-visual img {
+    max-width: 210px;
+  }
+
+  .contact-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .contact-field .form-control {
+    min-height: 46px;
+    font-size: 1.6rem;
+  }
+
+  .contact-textarea textarea {
+    min-height: 100px;
+  }
+
+  .contact-form .contact-btn {
+    font-size: 1.4rem;
+  }
+
+}
+
+/* ==================================================
+   10. CONTACT & PROJECT ENQUIRY RESPONSIVE ENDED
+================================================== */

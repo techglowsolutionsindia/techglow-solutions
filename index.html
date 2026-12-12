@@ -1176,15 +1176,234 @@
 
       </dl>
 
-      <button type="button"
-        class="btn btn-primary btn-block"
-        data-package-close>
-        Close Details
-      </button>
+      <div class="package-modal-actions">
+
+        <button type="button"
+          class="btn btn-secondary"
+          data-package-close>
+          Close Details
+        </button>
+
+        <button type="button"
+          class="btn btn-primary"
+          data-package-enquiry
+          aria-haspopup="dialog"
+          aria-controls="packageEnquiryModal">
+          Get Started with This Package
+        </button>
+
+      </div>
 
     </div>
 
   </dialog>
+
+  <!-- PACKAGE ENQUIRY MODAL STARTED -->
+
+  <dialog id="packageEnquiryModal"
+    class="package-modal package-enquiry-modal"
+    aria-labelledby="package-enquiry-title">
+
+    <div class="package-modal-content">
+
+      <button type="button"
+        class="package-modal-close"
+        data-enquiry-close
+        aria-label="Close package enquiry">
+        &times;
+      </button>
+
+      <h2 id="package-enquiry-title">
+        Get Started with Your Website
+      </h2>
+
+      <div class="package-enquiry-summary">
+
+        <div>
+          <span>Selected Package</span>
+          <strong data-enquiry-package></strong>
+        </div>
+
+        <strong data-enquiry-price></strong>
+
+      </div>
+
+      <form id="packageEnquiryForm" method="post">
+
+        <input type="hidden" name="package" id="enquiryPackage">
+
+        <div class="package-enquiry-grid">
+
+          <div class="form-group">
+            <label class="form-label" for="enquiryFullName">
+              Full Name <span class="form-required">*</span>
+            </label>
+            <input type="text"
+              id="enquiryFullName"
+              name="fullName"
+              class="form-control"
+              placeholder="Enter full name"
+              autocomplete="name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="enquiryMobile">
+              Mobile Number <span class="form-required">*</span>
+            </label>
+            <input type="tel"
+              id="enquiryMobile"
+              name="phone"
+              class="form-control"
+              placeholder="Enter mobile number"
+              autocomplete="tel"
+              inputmode="tel"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="enquiryEmail">
+              Email Address <span class="form-required">*</span>
+            </label>
+            <input type="email"
+              id="enquiryEmail"
+              name="email"
+              class="form-control"
+              placeholder="Enter email address"
+              autocomplete="email"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="enquiryBusiness">
+              Business Name
+            </label>
+            <input type="text"
+              id="enquiryBusiness"
+              name="businessName"
+              class="form-control"
+              placeholder="Enter business name"
+              autocomplete="organization">
+          </div>
+
+          <div class="form-group enquiry-full-width">
+            <label class="form-label" for="enquiryRequirements">
+              Website Requirements
+              <span class="form-required">*</span>
+            </label>
+            <textarea
+              id="enquiryRequirements"
+              name="requirements"
+              class="form-control"
+              placeholder="Briefly describe your website requirements"
+              rows="3"
+              required></textarea>
+          </div>
+
+        </div>
+
+        <div class="enquiry-consultation">
+
+          <h3>Schedule Your Free Consultation</h3>
+
+          <div class="package-enquiry-grid">
+
+            <div class="form-group">
+              <label class="form-label" for="enquiryDate">
+                Preferred Date
+                <span class="form-required">*</span>
+              </label>
+              <input type="date"
+                id="enquiryDate"
+                name="preferredDate"
+                class="form-control"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="enquiryTime">
+                Preferred Time (IST)
+                <span class="form-required">*</span>
+              </label>
+
+              <select id="enquiryTime"
+                name="preferredTime"
+                class="form-control"
+                required>
+
+                <option value="">Select preferred time</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="11:00">11:00 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="14:00">2:00 PM</option>
+                <option value="15:00">3:00 PM</option>
+                <option value="16:00">4:00 PM</option>
+                <option value="17:00">5:00 PM</option>
+                <option value="18:00">6:00 PM</option>
+
+              </select>
+            </div>
+
+          </div>
+
+          <fieldset class="enquiry-communication">
+
+            <legend class="form-label">
+              Preferred Communication Method
+            </legend>
+
+            <div class="enquiry-radio-options">
+
+              <label>
+                <input type="radio"
+                  name="communicationMethod"
+                  value="phone"
+                  checked>
+                Phone
+              </label>
+
+              <label>
+                <input type="radio"
+                  name="communicationMethod"
+                  value="whatsapp">
+                WhatsApp
+              </label>
+
+              <label>
+                <input type="radio"
+                  name="communicationMethod"
+                  value="google-meet">
+                Google Meet
+              </label>
+
+            </div>
+
+          </fieldset>
+
+        </div>
+
+        <p class="enquiry-consultation-note">
+          Your preferred consultation date and time
+          are subject to confirmation.
+        </p>
+
+        <p id="packageEnquiryMessage"
+          role="status"
+          aria-live="polite"></p>
+
+        <button type="submit"
+          class="btn btn-primary btn-block"
+          disabled>
+          Submit Enquiry &amp; Request Consultation
+        </button>
+
+      </form>
+
+    </div>
+
+  </dialog>
+
+  <!-- PACKAGE ENQUIRY MODAL ENDED -->
 
 </section>
 

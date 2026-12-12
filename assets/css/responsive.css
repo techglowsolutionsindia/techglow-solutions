@@ -1112,6 +1112,88 @@
 
 }
 
+/* PACKAGE ENQUIRY MODAL — TABLET */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  .package-modal.package-enquiry-modal {
+    width: calc(100% - 40px);
+    max-width: 740px;
+  }
+
+  .package-enquiry-modal .package-modal-content {
+    padding: 24px;
+  }
+
+}
+
+/* PACKAGE ENQUIRY MODAL — MOBILE */
+
+@media (max-width: 767px) {
+
+  .package-modal.package-enquiry-modal {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 32px);
+  }
+
+  .package-enquiry-modal .package-modal-content {
+    padding: 20px 16px;
+  }
+
+  .package-modal-actions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #package-enquiry-title {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .package-enquiry-summary {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .package-enquiry-summary [data-enquiry-package] {
+    font-size: 15px;
+  }
+
+  .package-enquiry-summary [data-enquiry-price] {
+    font-size: 23px;
+  }
+
+  .package-enquiry-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .package-enquiry-modal .form-control {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .package-enquiry-modal .enquiry-consultation h3 {
+    font-size: 17px;
+  }
+
+  .enquiry-radio-options {
+    gap: 12px;
+    padding: 12px 10px;
+  }
+
+  .enquiry-radio-options label {
+    font-size: 12px;
+  }
+
+  #packageEnquiryForm .btn {
+    min-height: 48px;
+    font-size: 13px;
+    white-space: normal;
+  }
+
+}
+
 /* ==================================================
    07. WEBSITE PACKAGES RESPONSIVE ENDED
 ================================================== */

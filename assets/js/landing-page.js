@@ -200,12 +200,130 @@ if (packageModal) {
 
   packageModal.addEventListener("close", () => {
 
+        if (document.getElementById("packageEnquiryModal")?.open) {
+      return;
+    }
+
     document.body.classList.remove("package-modal-open");
 
     if (lastPackageButton) {
       lastPackageButton.focus({ preventScroll: true });
       lastPackageButton = null;
     }
+
+  });
+
+}
+
+/* PACKAGE ENQUIRY & CONSULTATION FUNCTIONALITY */
+
+const packageEnquiryModal =
+  document.getElementById("packageEnquiryModal");
+
+const packageEnquiryForm =
+  document.getElementById("packageEnquiryForm");
+
+if (packageModal && packageEnquiryModal && packageEnquiryForm) {
+
+  const enquiryButton =
+    packageModal.querySelector("[data-package-enquiry]");
+
+  const enquiryDate =
+    document.getElementById("enquiryDate");
+
+  const enquiryPackage =
+    document.getElementById("enquiryPackage");
+
+  const enquiryMessage =
+    document.getElementById("packageEnquiryMessage");
+
+  let selectedPackage = null;
+  let enquiryTrigger = null;
+
+  document.querySelectorAll("[data-package-modal]")
+    .forEach((button) => {
+
+      button.addEventListener("click", () => {
+        selectedPackage = button.dataset.packageModal;
+        enquiryTrigger = button;
+      });
+
+    });
+
+  enquiryButton.addEventListener("click", () => {
+
+    const data = packageData[selectedPackage];
+
+    if (!data || packageEnquiryModal.open) return;
+
+    packageEnquiryForm.reset();
+    enquiryMessage.textContent = "";
+
+    enquiryPackage.value = selectedPackage;
+
+    packageEnquiryModal.querySelector(
+      "[data-enquiry-package]"
+    ).textContent = data.title;
+
+    packageEnquiryModal.querySelector(
+      "[data-enquiry-price]"
+    ).textContent = data.price;
+
+    // Earliest consultation date: tomorrow in IST
+
+    const tomorrow = new Date(Date.now() + 86400000);
+
+    const dateParts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(tomorrow);
+
+    const getPart = (type) =>
+      dateParts.find((part) => part.type === type).value;
+
+    enquiryDate.min =
+      `${getPart("year")}-${getPart("month")}-${getPart("day")}`;
+
+    packageModal.close();
+    packageEnquiryModal.showModal();
+    packageEnquiryModal.scrollTop = 0;
+
+    document.body.classList.add("package-modal-open");
+
+    document.getElementById("enquiryFullName")
+      .focus({ preventScroll: true });
+
+  });
+
+  packageEnquiryModal.querySelectorAll("[data-enquiry-close]")
+    .forEach((button) => {
+
+      button.addEventListener("click", () => {
+        packageEnquiryModal.close();
+      });
+
+    });
+
+  packageEnquiryModal.addEventListener("close", () => {
+
+    document.body.classList.remove("package-modal-open");
+
+    if (enquiryTrigger) {
+      enquiryTrigger.focus({ preventScroll: true });
+    }
+
+  });
+
+  // Prevent submission until backend integration is complete
+
+  packageEnquiryForm.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    enquiryMessage.textContent =
+      "Enquiry submission is not available yet.";
 
   });
 

@@ -770,3 +770,126 @@
 /* ==================================================
    04. WEBSITE SOLUTIONS RESPONSIVE STYLES ENDED
 ================================================== */
+
+/* ==================================================
+   05. WHY CHOOSE US RESPONSIVE STYLES STARTED
+================================================== */
+
+/* STANDARD DESKTOP */
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+  .why-choose-us-heading {
+    margin-bottom: 28px;
+  }
+
+  .why-choose-us-section .why-choose-us-grid {
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .why-choose-us-section .why-choose-us-card {
+    padding: 24px 16px;
+  }
+
+  .why-choose-us-card h3 {
+    font-size: 18px;
+  }
+
+}
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+
+  .why-choose-us-section {
+    padding-block: var(--section-padding-tablet);
+  }
+
+  .why-choose-us-title {
+    font-size: 3.2rem;
+  }
+
+  .why-choose-us-description {
+    font-size: 16px;
+  }
+
+  .why-choose-us-section .why-choose-us-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .why-choose-us-section .why-choose-us-card {
+    padding: 24px 20px;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .why-choose-us-section {
+    padding-block: var(--section-padding-mobile);
+  }
+
+  .why-choose-us-heading {
+    margin-bottom: 24px;
+  }
+
+  .why-choose-us-badge {
+    margin-bottom: 16px;
+  }
+
+  .why-choose-us-title {
+    font-size: 2.8rem;
+  }
+
+  .why-choose-us-description {
+    font-size: 15px;
+  }
+
+  .why-choose-us-section .why-choose-us-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .why-choose-us-section .why-choose-us-card {
+    padding: 24px 20px;
+  }
+
+  .why-choose-us-card .icon-box {
+    width: 64px;
+    height: 56px;
+    margin-bottom: 16px;
+  }
+
+  .why-choose-us-card .icon-box svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .why-choose-us-card h3 {
+    min-height: 0;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .why-choose-us-card p {
+    font-size: 14px;
+  }
+
+  .why-choose-us-cta {
+    width: 100%;
+  }
+
+  .why-choose-us-cta svg {
+    flex-shrink: 0;
+  }
+
+}
+
+/* ==================================================
+   05. WHY CHOOSE US RESPONSIVE STYLES ENDED
+================================================== */

@@ -267,7 +267,7 @@
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-    background-image: url("../images/hero/hero-banner.webp");
+    background-image: url("../images/homepage/hero-banner.webp");
     background-size: cover;
     background-position: center;
     border-radius: var(--radius-lg);

@@ -11,7 +11,7 @@
 
 .hero-section {
   background-color: var(--bg-dark);
-  background-image: url("../images/hero/hero-banner.webp");
+  background-image: url("../images/homepage/hero-banner.webp");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;

@@ -610,3 +610,163 @@
 /* ==================================================
    03. OUR SERVICES RESPONSIVE STYLES ENDED
 ================================================== */
+
+/* ==================================================
+   04. WEBSITE SOLUTIONS RESPONSIVE STYLES STARTED
+================================================== */
+
+/* STANDARD DESKTOP */
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+  .solutions-section .solutions-container {
+    gap: 32px;
+  }
+
+  .solutions-title {
+    font-size: 3.2rem;
+  }
+
+  .solutions-section .solutions-grid {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .solutions-section .solution-card {
+    padding: 14px;
+  }
+
+  .solution-card .icon-box {
+    margin-bottom: 8px;
+  }
+
+}
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+
+  .solutions-section .solutions-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .solutions-visual {
+    max-width: 480px;
+    width: calc(100% - 24px);
+  }
+
+  .solutions-content {
+    width: 100%;
+  }
+
+  .solutions-title {
+    font-size: 3rem;
+  }
+
+  .solutions-description {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+
+  .solutions-section .solutions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .solutions-section .solution-card {
+    padding: 16px;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .solutions-section {
+    padding-block: 32px;
+  }
+
+  .solutions-section .solutions-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .solutions-visual {
+    max-width: 340px;
+    width: calc(100% - 24px);
+  }
+
+  .solutions-image-frame {
+    border-radius: 24px;
+  }
+
+  .solutions-image-decoration {
+    border-radius: 28px;
+  }
+
+  .solutions-title {
+    font-size: 2.8rem;
+  }
+
+  .solutions-section .solutions-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .solutions-section .solution-card {
+    padding: 18px;
+  }
+
+  .solution-card h3 {
+    font-size: 16px;
+  }
+
+  .solution-card p {
+    font-size: 14px;
+  }
+
+  .solutions-cta {
+    width: 100%;
+    text-align: center;
+  }
+
+  .solutions-cta svg {
+    flex-shrink: 0;
+  }
+
+}
+
+@media (min-width: 1024px) {
+  #solutions.solutions-section {
+    padding-block: 24px;
+  }
+
+  .solutions-section .solutions-title {
+     margin-bottom: 8px;
+  line-height: 1.15;
+  }
+
+  .solutions-section .solutions-description {
+  margin-bottom: 12px;
+  line-height: 1.5;
+  }
+
+  .solutions-section .solution-card {
+    padding: 10px;
+  }
+
+  .solutions-section .solution-card p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .solutions-section .solutions-cta {
+      margin-top: 0;
+  }
+}
+
+/* ==================================================
+   04. WEBSITE SOLUTIONS RESPONSIVE STYLES ENDED
+================================================== */

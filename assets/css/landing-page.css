@@ -459,9 +459,212 @@
 ================================================== */
 
 /* ==================================================
-   04. WEBSITE SOLUTIONS
+   04. WEBSITE SOLUTIONS SECTION STARTED
 ================================================== */
 
+#solutions.solutions-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg-light);
+  padding-block: 32px;
+  border: none;
+}
+
+/* DECORATIVE BACKGROUND */
+
+.solutions-section::before {
+  content: "";
+  position: absolute;
+  top: -180px;
+  left: -160px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.solutions-section::after {
+  content: "";
+  position: absolute;
+  right: -180px;
+  bottom: -240px;
+  width: 680px;
+  height: 480px;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* SECTION LAYOUT */
+
+.solutions-section .solutions-container {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 48px;
+}
+
+/* LEFT IMAGE AREA */
+
+.solutions-visual {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 580px;
+  margin-inline: auto;
+}
+
+.solutions-image-decoration {
+  position: absolute;
+  inset: 8% -3% -3% 5%;
+  border-radius: 40px;
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-soft),
+    var(--color-accent-pale)
+  );
+  z-index: -1;
+}
+
+.solutions-image-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 4px solid var(--bg-white);
+  box-shadow: 0 16px 40px rgba(139, 92, 246, 0.15);
+}
+
+.solutions-image-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+
+/* RIGHT CONTENT AREA */
+
+.solutions-content {
+  min-width: 0;
+}
+
+.solutions-badge {
+  display: inline-flex;
+  padding: 8px 20px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+}
+
+.solutions-title {
+  margin-bottom: 16px;
+  font-size: clamp(2.8rem, 2.5vw, 3.4rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.solutions-description {
+  margin-bottom: 24px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* WEBSITE SOLUTION CARDS */
+
+.solutions-section .solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.solutions-section .solution-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--color-accent-lighter);
+  border-radius: var(--radius-lg);
+  background: var(--bg-white);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.06);
+  transition:
+    transform var(--transition-normal),
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+@media (hover: hover) {
+  .solutions-section .solution-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-accent);
+  }
+}
+
+.solution-card .icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+width: 36px;
+height: 36px;
+margin-bottom: 8px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+.solution-card .icon-box svg {
+  width: 24px;
+  height: 24px;
+}
+
+.solution-card h3 {
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+}
+
+.solution-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* SECTION CTA */
+
+.solutions-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-section .solution-card {
+    transition: none;
+  }
+
+  .solutions-section .solution-card:hover {
+    transform: none;
+  }
+}
+
+/* ==================================================
+   04. WEBSITE SOLUTIONS SECTION ENDED
+================================================== */
 
 /* ==================================================
    05. WHY CHOOSE US
@@ -497,10 +700,6 @@
    TEMPORARY SECTION IDENTIFICATION BORDERS
    REMOVE DURING ACTUAL SECTION DEVELOPMENT
 ================================================== */
-
-#solutions.solutions-section {
-  border: 3px solid #FF9100;
-}
 
 #why-choose-us.why-choose-us-section {
   border: 3px solid #AA00FF;

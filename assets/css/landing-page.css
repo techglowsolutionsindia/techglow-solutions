@@ -2078,7 +2078,333 @@ body.package-modal-open {
 ================================================== */
 
 /* ==================================================
-   09. LATEST INSIGHTS & TIPS
+   09. LATEST INSIGHTS & TIPS SECTION STARTED
+================================================== */
+
+.insights-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg-light);
+}
+
+.insights-section::before,
+.insights-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  pointer-events: none;
+}
+
+.insights-section::before {
+  width: 340px;
+  height: 340px;
+  top: -180px;
+  right: -100px;
+}
+
+.insights-section::after {
+  width: 420px;
+  height: 420px;
+  bottom: -310px;
+  left: -100px;
+}
+
+.insights-container {
+  min-width: 0;
+}
+
+.insights-header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.insights-badge {
+  margin-bottom: 12px;
+}
+
+.insights-title {
+  font-size: clamp(2.8rem, 2.7vw, 3.8rem);
+  line-height: 1.2;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.insights-title span {
+  color: var(--color-accent-strong);
+}
+
+.insights-description {
+  max-width: 680px;
+  margin-inline: auto;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* BLOG CAROUSEL */
+
+#insights .blog-slider {
+  position: relative;
+  padding-inline: 48px;
+  min-width: 0;
+}
+
+#insights .blog-slider-info {
+  display: none;
+}
+
+#insights .blog-slider-track {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-block: 4px 16px;
+}
+
+#insights .blog-slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* BLOG CARDS */
+
+#insights .blog-card {
+  flex: 0 0 calc((100% - 48px) / 3);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  background: var(--bg-white);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgba(109, 40, 217, 0.08);
+  transition: border-color var(--transition-normal),
+              box-shadow var(--transition-normal);
+}
+
+#insights .blog-card:hover {
+  border-color: var(--color-accent-light);
+  box-shadow: var(--shadow-accent);
+}
+
+#insights .blog-card-image {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+#insights .blog-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+#insights .blog-card:hover img {
+  transform: scale(1.04);
+}
+
+/* BLOG CARD CONTENT */
+
+#insights .blog-card-content {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 18px 18px;
+}
+
+#insights .blog-meta {
+  display: flex;
+  align-items: center;
+}
+
+#insights .blog-tag {
+  position: absolute;
+  top: -15px;
+  left: 16px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-white);
+  color: var(--color-accent-strong);
+  font-size: 1.2rem;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(109, 40, 217, 0.12);
+}
+
+#insights .blog-title {
+  order: -1;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+}
+
+#insights .blog-meta {
+  margin-top: auto;
+  padding-right: 100px;
+}
+
+#insights .blog-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+#insights .blog-link {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+#insights .blog-link::after {
+  content: "\2192";
+}
+
+#insights .blog-link:hover {
+  background: var(--color-accent-strong);
+  color: var(--text-white);
+}
+
+#insights ion-icon {
+  display: none;
+}
+
+/* CAROUSEL ARROWS */
+
+#insights .blog-arrow {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-accent-soft);
+  border-radius: 50%;
+  background: var(--bg-white);
+  color: var(--color-accent-strong);
+  font-size: 2.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.12);
+  transition: background var(--transition-normal),
+              color var(--transition-normal);
+}
+
+#insights .blog-arrow-left {
+  left: 0;
+}
+
+#insights .blog-arrow-right {
+  right: 0;
+}
+
+#insights .blog-arrow:hover:not(:disabled) {
+  background: var(--color-accent-strong);
+  color: var(--text-white);
+}
+
+#insights .blog-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* PAGINATION DOTS */
+
+#insights .blog-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+#insights .blog-dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent-pale);
+  cursor: pointer;
+  transition: background var(--transition-normal);
+}
+
+#insights .blog-dot.active,
+#insights .blog-dot:hover {
+  background: var(--color-accent-strong);
+}
+
+/* SECTION CTA */
+
+.insights-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+#insights button:focus-visible,
+#insights a:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 3px;
+}
+
+/* DESKTOP HEIGHT OPTIMIZATION */
+
+@media (min-width: 1024px) {
+
+  .insights-header {
+    margin-bottom: 20px;
+  }
+
+  .insights-badge {
+    margin-bottom: 10px;
+  }
+
+  #insights .blog-card-image {
+    aspect-ratio: 2 / 1;
+  }
+
+  #insights .blog-card-content {
+    padding-top: 24px;
+    padding-bottom: 16px;
+  }
+
+  .insights-actions {
+    margin-top: 16px;
+  }
+
+}
+
+#insights.insights-section {
+  border: none;
+}
+
+/* ==================================================
+   09. LATEST INSIGHTS & TIPS SECTION ENDED
 ================================================== */
 
 
@@ -2092,9 +2418,7 @@ body.package-modal-open {
    REMOVE DURING ACTUAL SECTION DEVELOPMENT
 ================================================== */
 
-#insights.insights-section {
-  border: 3px solid #795548;
-}
+
 
 #contact.contact-section {
   border: 3px solid #607D8B;

@@ -1279,3 +1279,113 @@
 /* ==================================================
    08. FREQUENTLY ASKED QUESTIONS — RESPONSIVE ENDED
 ================================================== */
+
+/* ==================================================
+   09. LATEST INSIGHTS & TIPS RESPONSIVE STARTED
+================================================== */
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+
+  .insights-title {
+    font-size: 3.2rem;
+  }
+
+  #insights .blog-slider {
+    padding-inline: 42px;
+  }
+
+  #insights .blog-slider-track {
+    gap: 20px;
+  }
+
+  #insights .blog-card {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+
+  #insights .blog-card-content {
+    padding-inline: 14px;
+  }
+
+  #insights .blog-title {
+    font-size: 1.6rem;
+  }
+
+  #insights .blog-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .insights-header {
+    margin-bottom: 20px;
+  }
+
+  .insights-title {
+    font-size: 2.8rem;
+  }
+
+  .insights-description {
+    font-size: 1.4rem;
+  }
+
+  #insights .blog-slider {
+    padding-inline: 32px;
+  }
+
+  #insights .blog-slider-track {
+    gap: 16px;
+  }
+
+  #insights .blog-card {
+    flex: 0 0 100%;
+  }
+
+  #insights .blog-card-content {
+    padding: 24px 12px 16px;
+  }
+
+  #insights .blog-title {
+    font-size: 1.5rem;
+  }
+
+  #insights .blog-arrow {
+    width: 28px;
+    height: 28px;
+    font-size: 1.8rem;
+  }
+
+  #insights .blog-date {
+    font-size: 1.1rem;
+  }
+
+  #insights .blog-link {
+    right: 10px;
+    font-size: 1.1rem;
+    padding: 6px 8px;
+  }
+
+  #insights .blog-dots {
+    gap: 7px;
+  }
+
+  #insights .blog-dot {
+    width: 9px;
+    height: 9px;
+  }
+
+  .insights-cta {
+    width: 100%;
+  }
+
+}
+
+/* ==================================================
+   09. LATEST INSIGHTS & TIPS RESPONSIVE ENDED
+================================================== */

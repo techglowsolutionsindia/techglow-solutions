@@ -389,7 +389,110 @@ faqItems.forEach((item) => {
    04. FAQ ACCORDION ENDED
 ================================================== */
 
-  /* 05. LATEST INSIGHTS SLIDER */
+/* ==================================================
+   09. LATEST INSIGHTS & TIPS SECTION STARTED
+================================================== */
+
+const insightsTrack = document.querySelector("#insights .blog-slider-track");
+const insightsPrev = document.querySelector("#insights .blog-arrow-left");
+const insightsNext = document.querySelector("#insights .blog-arrow-right");
+const insightsDots = document.querySelector("#insights .blog-dots");
+
+if (insightsTrack && insightsPrev && insightsNext && insightsDots) {
+
+  const cards = Array.from(
+    insightsTrack.querySelectorAll(".blog-card")
+  );
+
+  let positions = [];
+  let currentIndex = 0;
+
+  function updateControls() {
+    currentIndex = positions.reduce((closest, position, index) =>
+      Math.abs(position - insightsTrack.scrollLeft) <
+      Math.abs(positions[closest] - insightsTrack.scrollLeft)
+        ? index : closest, 0);
+
+    insightsDots.querySelectorAll(".blog-dot").forEach((dot, index) => {
+      dot.classList.toggle("active", index === currentIndex);
+
+      if (index === currentIndex) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
+
+    insightsPrev.disabled = currentIndex === 0;
+    insightsNext.disabled = currentIndex >= positions.length - 1;
+  }
+
+  function goToSlide(index) {
+    const target = Math.max(0, Math.min(index, positions.length - 1));
+
+    insightsTrack.scrollTo({
+      left: positions[target],
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant" : "smooth"
+    });
+  }
+
+  function buildPagination() {
+    const maxScroll = Math.max(
+      0, insightsTrack.scrollWidth - insightsTrack.clientWidth
+    );
+
+    positions = [];
+
+    cards.forEach((card) => {
+      const position = Math.min(
+        card.offsetLeft - cards[0].offsetLeft,
+        maxScroll
+      );
+
+      if (!positions.length ||
+          Math.abs(position - positions[positions.length - 1]) > 1) {
+        positions.push(position);
+      }
+    });
+
+    insightsDots.innerHTML = "";
+
+    positions.forEach((position, index) => {
+      const dot = document.createElement("button");
+
+      dot.type = "button";
+      dot.className = "blog-dot";
+      dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
+
+      dot.addEventListener("click", () => goToSlide(index));
+
+      insightsDots.appendChild(dot);
+    });
+
+    updateControls();
+  }
+
+  insightsPrev.addEventListener("click", () => {
+    goToSlide(currentIndex - 1);
+  });
+
+  insightsNext.addEventListener("click", () => {
+    goToSlide(currentIndex + 1);
+  });
+
+  insightsTrack.addEventListener("scroll", updateControls, {
+    passive: true
+  });
+
+  window.addEventListener("resize", buildPagination);
+
+  buildPagination();
+}
+
+/* ==================================================
+   09. LATEST INSIGHTS & TIPS SECTION ENDED
+================================================== */
 
   /* 06. CONTACT & PROJECT ENQUIRY FORM */
 

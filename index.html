@@ -928,12 +928,269 @@
      06. OUR DEVELOPMENT PROCESS SECTION ENDED
 ================================================== -->
 
-    <!-- 07. WEBSITE PACKAGES -->
-    <section id="packages" class="section section-full packages-section">
-      <div class="container">
-        <h2>Website Packages</h2>
-      </div>
-    </section>
+<!-- =================================================
+     07. WEBSITE PACKAGES SECTION STARTED
+================================================== -->
+
+<section id="packages"
+  class="section section-full packages-section section-light"
+  aria-labelledby="packages-title">
+
+  <div class="container packages-container">
+
+    <div class="section-header packages-header">
+
+      <span class="badge packages-badge">
+        Website Packages
+      </span>
+
+      <h2 id="packages-title" class="packages-title">
+        Simple, Transparent &amp;
+        <span class="text-accent">Value-Packed Plans</span>
+      </h2>
+
+      <p class="packages-description">
+        Professional website solutions for businesses
+        at every stage of growth.
+      </p>
+
+    </div>
+
+    <div class="grid grid-3 packages-grid">
+
+      <!-- BASIC PACKAGE -->
+
+      <article class="card package-card">
+
+        <div class="package-heading">
+
+          <span class="icon-box package-icon">
+            <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+              <path d="M3 8v9l9 5 9-5V8M12 13v9"/>
+            </svg>
+          </span>
+
+          <div>
+            <h3>Basic</h3>
+            <p>Ideal for small businesses building
+              their online presence.</p>
+          </div>
+
+        </div>
+
+        <div class="package-pricing">
+          <strong class="package-price">₹14,999</strong>
+          <span>Website Development</span>
+        </div>
+
+        <ul class="package-features">
+          <li>Up to 5 Pages</li>
+          <li>Responsive Design</li>
+          <li>Contact / Enquiry Form</li>
+          <li>Basic SEO Setup</li>
+          <li>Performance Optimization</li>
+          <li>7 Days Support</li>
+        </ul>
+
+        <button type="button"
+          class="btn btn-secondary btn-block package-btn"
+          data-package-modal="basic"
+          aria-haspopup="dialog"
+          aria-controls="packageModal"
+          aria-label="View Basic Package Details">
+          View Package Details
+        </button>
+
+      </article>
+
+      <!-- BUSINESS PACKAGE -->
+
+      <article class="card package-card package-featured">
+
+        <span class="package-recommended">
+          Recommended
+        </span>
+
+        <div class="package-heading">
+
+          <span class="icon-box package-icon">
+            <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+              <path d="m3 12 9 5 9-5"/>
+              <path d="m3 16 9 5 9-5"/>
+            </svg>
+          </span>
+
+          <div>
+            <h3>Business</h3>
+            <p>Designed for growing businesses
+              and professional brands.</p>
+          </div>
+
+        </div>
+
+        <div class="package-pricing">
+          <strong class="package-price">₹39,999</strong>
+          <span>Website Development</span>
+        </div>
+
+        <ul class="package-features">
+          <li>Up to 12 Pages</li>
+          <li>Premium Custom Design</li>
+          <li>CMS / Admin Options</li>
+          <li>Advanced SEO Setup</li>
+          <li>Analytics Integration</li>
+          <li>15 Days Support</li>
+        </ul>
+
+        <button type="button"
+          class="btn btn-light btn-block package-btn"
+          data-package-modal="business"
+          aria-haspopup="dialog"
+          aria-controls="packageModal"
+          aria-label="View Business Package Details">
+
+          View Package Details
+
+          <svg width="18" height="18"
+            viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+
+        </button>
+
+      </article>
+
+      <!-- PREMIUM PACKAGE -->
+
+      <article class="card package-card">
+
+        <div class="package-heading">
+
+          <span class="icon-box package-icon">
+            <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M12 12c-2-3-3.5-5-6-5a5 5 0 0 0 0 10c2.5 0 4-2 6-5s3.5-5 6-5a5 5 0 0 1 0 10c-2.5 0-4-2-6-5Z"/>
+            </svg>
+          </span>
+
+          <div>
+            <h3>Premium</h3>
+            <p>Advanced website solutions
+              for established businesses.</p>
+          </div>
+
+        </div>
+
+        <div class="package-pricing">
+          <strong class="package-price">₹69,999</strong>
+          <span>Website Development</span>
+        </div>
+
+        <ul class="package-features">
+          <li>Custom Number of Pages</li>
+          <li>Fully Custom UI / UX</li>
+          <li>Payment Gateway Integration</li>
+          <li>Advanced Admin Panel</li>
+          <li>Custom Business Integrations</li>
+          <li>30 Days Support</li>
+        </ul>
+
+        <button type="button"
+          class="btn btn-secondary btn-block package-btn"
+          data-package-modal="premium"
+          aria-haspopup="dialog"
+          aria-controls="packageModal"
+          aria-label="View Premium Package Details">
+          View Package Details
+        </button>
+
+      </article>
+
+    </div>
+
+  </div>
+
+  <!-- PACKAGE DETAILS MODAL -->
+
+  <dialog id="packageModal"
+    class="package-modal"
+    aria-labelledby="package-modal-title">
+
+    <div class="package-modal-content">
+
+      <button type="button"
+        class="package-modal-close"
+        data-package-close
+        aria-label="Close package details"
+        autofocus>
+        &times;
+      </button>
+
+      <span class="badge">Website Package Details</span>
+
+      <h2 id="package-modal-title"
+        class="package-modal-title"></h2>
+
+      <p class="package-modal-price"></p>
+
+      <p class="package-modal-description"></p>
+
+      <h3>What's Included</h3>
+
+      <ul class="package-modal-features"></ul>
+
+      <dl class="package-modal-information">
+
+        <div>
+          <dt>Best For</dt>
+          <dd data-package-best-for></dd>
+        </div>
+
+        <div>
+          <dt>Delivery Time</dt>
+          <dd data-package-delivery></dd>
+        </div>
+
+        <div>
+          <dt>Support</dt>
+          <dd data-package-support></dd>
+        </div>
+
+        <div>
+          <dt>Revisions</dt>
+          <dd data-package-revisions></dd>
+        </div>
+
+      </dl>
+
+      <button type="button"
+        class="btn btn-primary btn-block"
+        data-package-close>
+        Close Details
+      </button>
+
+    </div>
+
+  </dialog>
+
+</section>
+
+<!-- =================================================
+     07. WEBSITE PACKAGES SECTION ENDED
+================================================== -->
 
     <!-- 08. FREQUENTLY ASKED QUESTIONS -->
     <section id="faq" class="section section-full faq-section">

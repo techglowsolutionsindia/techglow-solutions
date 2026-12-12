@@ -893,3 +893,107 @@
 /* ==================================================
    05. WHY CHOOSE US RESPONSIVE STYLES ENDED
 ================================================== */
+
+/* ==================================================
+   06. OUR DEVELOPMENT PROCESS — RESPONSIVE
+================================================== */
+
+@media (max-width: 1023px) {
+
+  .process-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .process-content {
+    width: 100%;
+  }
+
+  .process-visual {
+    max-width: 520px;
+  }
+
+  .process-title {
+    font-size: 32px;
+  }
+
+}
+
+@media (max-width: 767px) {
+
+  .process-container {
+    gap: 32px;
+  }
+
+  .process-title {
+    font-size: 28px;
+  }
+
+  .process-description {
+    font-size: 15px;
+  }
+
+  .process-badge {
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+
+  .process-steps {
+    gap: 16px;
+    padding-left: 24px;
+  }
+
+  .process-steps li {
+    gap: 12px;
+  }
+
+  .process-steps li::before {
+    left: -24px;
+    top: 13px;
+  }
+
+  .process-steps::before {
+    top: 20px;
+    bottom: 20px;
+  }
+
+  .process-number {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+
+  .process-steps h3 {
+    font-size: 16px;
+  }
+
+  .process-steps p {
+    font-size: 13px;
+  }
+
+  .process-visual {
+    width: calc(100% - 24px);
+  }
+
+  .process-image-frame,
+  .process-image-decoration {
+    border-radius: 24px;
+  }
+
+  .process-image-frame {
+    transform: rotate(3deg);
+  }
+
+  .process-image-decoration {
+    transform: rotate(6deg);
+  }
+
+  .process-cta {
+    width: 100%;
+  }
+
+}
+
+/* ==================================================
+   06. OUR DEVELOPMENT PROCESS — RESPONSIVE ENDED
+================================================== */

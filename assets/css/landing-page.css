@@ -866,8 +866,234 @@ margin-bottom: 8px;
    05. WHY CHOOSE US SECTION ENDED
 ================================================== */
 
+
 /* ==================================================
-   06. OUR DEVELOPMENT PROCESS
+   06. OUR DEVELOPMENT PROCESS SECTION STARTED
+================================================== */
+
+.process-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg-light);
+}
+
+/* DECORATIVE BACKGROUND */
+
+.process-section::before,
+.process-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--color-accent-soft);
+  border-radius: 50%;
+}
+
+.process-section::before {
+  top: -180px;
+  right: -140px;
+  width: 380px;
+  height: 320px;
+}
+
+.process-section::after {
+  bottom: -230px;
+  left: -150px;
+  width: 780px;
+  height: 320px;
+}
+
+/* SECTION LAYOUT */
+
+.process-container {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 48px;
+}
+
+/* LEFT CONTENT AREA */
+
+.process-content {
+  min-width: 0;
+}
+
+.process-badge {
+  padding: 8px 20px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+}
+
+.process-title {
+  margin-bottom: 16px;
+  font-size: clamp(2.8rem, 2.8vw, 3.8rem);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.process-description {
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* DEVELOPMENT TIMELINE */
+
+.process-steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 0 0 30px;
+  margin: 0 0 24px;
+  list-style: none;
+}
+
+.process-steps::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  bottom: 23px;
+  left: 6px;
+  width: 2px;
+  background: var(--color-accent-light);
+}
+
+.process-steps li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.process-steps li::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: -30px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--bg-white);
+  border-radius: var(--radius-circle);
+  background: var(--color-accent-hover);
+}
+
+.process-number {
+  width: 46px;
+  height: 46px;
+  font-size: 20px;
+  font-weight: var(--font-weight-extrabold);
+}
+
+.process-steps h3 {
+  margin: 0 0 4px;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+}
+
+.process-steps p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* RIGHT IMAGE AREA */
+
+.process-visual {
+  position: relative;
+  isolation: isolate;
+  width: calc(100% - 40px);
+  max-width: 580px;
+  margin-inline: auto;
+}
+
+.process-image-decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gradient-accent);
+  border-radius: 36px;
+  transform: rotate(10deg);
+}
+
+.process-image-frame {
+  aspect-ratio: 5 / 4;
+  border: 5px solid var(--bg-white);
+  border-radius: 36px;
+  transform: rotate(5deg);
+  box-shadow: var(--shadow-lg);
+}
+
+.process-image-frame img {
+  object-position: center;
+}
+
+/* SECTION CTA */
+
+.process-cta {
+  width: fit-content;
+}
+
+@media (min-width: 1024px) {
+
+  .process-badge {
+    margin-bottom: 12px;
+  }
+
+  .process-title {
+    font-size: clamp(2.8rem, 2.6vw, 3.6rem);
+    margin-bottom: 12px;
+  }
+
+  .process-title .text-accent {
+    display: block;
+  }
+
+  .process-description {
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .process-steps {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .process-number {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+  }
+
+  .process-steps li::before {
+    top: 14px;
+  }
+
+  .process-steps::before {
+    top: 21px;
+    bottom: 30px;
+  }
+
+  .process-steps h3 {
+    margin-bottom: 3px;
+    font-size: 16px;
+  }
+
+  .process-steps p {
+    line-height: 1.4;
+  }
+
+}
+
+/* ==================================================
+   06. OUR DEVELOPMENT PROCESS SECTION ENDED
 ================================================== */
 
 
@@ -895,12 +1121,6 @@ margin-bottom: 8px;
    TEMPORARY SECTION IDENTIFICATION BORDERS
    REMOVE DURING ACTUAL SECTION DEVELOPMENT
 ================================================== */
-
-
-
-#process.process-section {
-  border: 3px solid #00BCD4;
-}
 
 #packages.packages-section {
   border: 3px solid #FFD600;

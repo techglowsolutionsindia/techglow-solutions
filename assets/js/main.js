@@ -174,4 +174,78 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* 03. GLOBAL ACCESSIBILITY */
 
+  /* ==================================================
+     GLOBAL FOOTER STARTED
+  ================================================== */
+
+  async function initializeGlobalFooter() {
+
+    const placeholder = document.getElementById("global-footer");
+
+    if (!placeholder) return;
+
+    try {
+
+      const response = await fetch("components/footer.txt");
+
+      if (!response.ok) {
+        throw new Error(`Footer loading failed: ${response.status}`);
+      }
+
+      const footerHTML = await response.text();
+
+      placeholder.innerHTML = footerHTML.replace(
+        /<!-- Code injected by live-server -->\s*<script\b[^>]*>[\s\S]*?<\/script>/gi,
+        ""
+      );
+
+      initializeFooterLegalNavigation();
+
+    } catch (error) {
+
+      console.error("Global footer loading error:", error);
+
+      placeholder.textContent = "Footer temporarily unavailable.";
+
+    }
+
+  }
+
+  function initializeFooterLegalNavigation() {
+
+    const links = document.querySelectorAll(
+      ".site-footer .footer-links a[href], " +
+      ".site-footer .footer-legal-links a[href]"
+    );
+
+    links.forEach((link) => {
+
+      const target = new URL(link.href, window.location.href);
+
+      const isCurrentPage =
+        target.origin === window.location.origin &&
+        target.pathname === window.location.pathname &&
+        target.hash === "" &&
+        target.search === window.location.search;
+
+      if (!isCurrentPage) return;
+
+      const currentPage = document.createElement("span");
+
+      currentPage.className = "is-current";
+      currentPage.setAttribute("aria-current", "page");
+      currentPage.textContent = link.textContent.trim();
+
+      link.replaceWith(currentPage);
+
+    });
+
+  }
+
+  initializeGlobalFooter();
+
+  /* ==================================================
+     GLOBAL FOOTER ENDED
+  ================================================== */
+
 });

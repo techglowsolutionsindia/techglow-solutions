@@ -1503,3 +1503,130 @@
 /* ==================================================
    10. CONTACT & PROJECT ENQUIRY RESPONSIVE ENDED
 ================================================== */
+
+/* ==================================================
+   GLOBAL FOOTER RESPONSIVE STYLES STARTED
+================================================== */
+
+/* TABLET */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+
+  .site-footer .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    padding-block: 40px;
+  }
+
+  .site-footer .footer-column {
+    padding-inline: 0;
+    border-left: none;
+  }
+
+  .site-footer .footer-column:nth-child(even) {
+    padding-left: 28px;
+    border-left: 1px solid var(--border-accent);
+  }
+
+  .site-footer .footer-bottom {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .site-footer .footer-main {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 32px;
+  }
+
+  .site-footer .footer-column {
+    padding-inline: 0;
+    border-left: none;
+  }
+
+  .site-footer .footer-column + .footer-column {
+    padding-top: 24px;
+    border-top: 1px solid var(--border-accent);
+  }
+
+  .site-footer .footer-brand-logo {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .site-footer .footer-brand-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .site-footer .footer-brand-divider {
+    height: 44px;
+  }
+
+  .site-footer .footer-brand-wordmark {
+    width: 150px;
+  }
+
+  .site-footer .footer-description {
+    max-width: 100%;
+    font-size: 1.4rem;
+    line-height: 1.7;
+  }
+
+  .site-footer .footer-heading {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .site-footer .footer-links {
+    gap: 12px;
+  }
+
+  .site-footer .footer-links a,
+  .site-footer .footer-links .is-current {
+    font-size: 1.4rem;
+  }
+
+  .site-footer .footer-bottom {
+    flex-direction: column;
+    gap: 16px;
+    padding-block: 20px;
+    text-align: center;
+  }
+
+  .site-footer .footer-copyright {
+    font-size: 1.2rem;
+  }
+
+  .site-footer .footer-legal-links {
+    justify-content: center;
+    row-gap: 12px;
+  }
+
+  .site-footer .footer-legal-links li {
+    padding-inline: 10px;
+  }
+
+  .site-footer .footer-legal-links a,
+  .site-footer .footer-legal-links .is-current {
+    font-size: 1.2rem;
+  }
+
+  .site-footer::before,
+  .site-footer::after {
+    opacity: 0.5;
+  }
+
+}
+
+/* ==================================================
+   GLOBAL FOOTER RESPONSIVE STYLES ENDED
+================================================== */

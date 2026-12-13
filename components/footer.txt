@@ -1,0 +1,138 @@
+<footer class="site-footer">
+
+  <div class="container footer-main">
+
+    <!-- BRAND INFORMATION -->
+    <div class="footer-column footer-brand">
+
+      <a href="index.html#hero"
+         class="footer-brand-logo"
+         aria-label="TechGlow Solutions Home">
+
+        <img
+          src="assets/images/logo/favicon.svg"
+          class="footer-brand-icon"
+          alt=""
+          loading="lazy"
+        >
+
+        <span class="footer-brand-divider" aria-hidden="true"></span>
+
+        <img
+          src="assets/images/logo/business-logo.svg"
+          class="footer-brand-wordmark"
+          alt="TechGlow Solutions"
+          loading="lazy"
+        >
+
+      </a>
+
+<p class="footer-description">
+  We create modern, high-performance websites
+  that look great, work seamlessly, and help
+  your business grow online while building a strong
+  digital presence and delivering exceptional user experiences.
+</p>
+
+    </div>
+
+    <!-- QUICK LINKS -->
+    <nav class="footer-column" aria-label="Footer quick links">
+
+      <h2 class="footer-heading">Quick Links</h2>
+
+      <ul class="footer-links">
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#packages">Packages</a></li>
+        <li><a href="index.html#insights">Insights</a></li>
+      </ul>
+
+    </nav>
+
+    <!-- WEBSITE SOLUTIONS -->
+    <nav class="footer-column" aria-label="Website solutions">
+
+      <h2 class="footer-heading">Website Solutions</h2>
+
+      <ul class="footer-links">
+        <li><a href="ecommerce-websites.html">E-Commerce Websites</a></li>
+        <li><a href="business-websites.html">Business Websites</a></li>
+        <li><a href="creative-websites.html">Creative Websites</a></li>
+        <li><a href="local-business-websites.html">Local Business Websites</a></li>
+      </ul>
+
+    </nav>
+
+    <!-- START YOUR PROJECT -->
+<div class="footer-column footer-project">
+
+  <h2 class="footer-heading">Start Your Project</h2>
+
+<p class="footer-project-description">
+  Have a website idea or want to improve your online
+  presence? Let's build a website that grows business.
+</p>
+
+  <div class="footer-social-links">
+
+    <span class="footer-social-icon" role="img"
+          aria-label="Facebook — Coming soon"
+          title="Facebook — Coming soon">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M14 21v-8h3l.5-4H14V7c0-1 .3-2 2-2h2V1.5A24 24 0 0 0 15 1c-3 0-5 2-5 5.5V9H7v4h3v8z"/>
+      </svg>
+    </span>
+
+    <span class="footer-social-icon" role="img"
+          aria-label="X — Coming soon"
+          title="X — Coming soon">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.5 22H2.3l8.2-9.4L.8 2h6.5l5.5 8.2L18.9 2zM17.8 20h1.8L6.3 4H4.4z"/>
+      </svg>
+    </span>
+
+    <span class="footer-social-icon" role="img"
+          aria-label="Instagram — Coming soon"
+          title="Instagram — Coming soon">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1"
+                fill="currentColor" stroke="none"/>
+      </svg>
+    </span>
+
+    <span class="footer-social-icon" role="img"
+          aria-label="YouTube — Coming soon"
+          title="YouTube — Coming soon">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M22 7.2a3 3 0 0 0-2.1-2.1C18 4.5 12 4.5 12 4.5s-6 0-7.9.6A3 3 0 0 0 2 7.2C1.5 9 1.5 12 1.5 12s0 3 .5 4.8a3 3 0 0 0 2.1 2.1c1.9.6 7.9.6 7.9.6s6 0 7.9-.6a3 3 0 0 0 2.1-2.1c.5-1.8.5-4.8.5-4.8s0-3-.5-4.8zM10 15.5v-7l6 3.5z"/>
+      </svg>
+    </span>
+
+  </div>
+
+</div>
+
+  </div>
+
+  <!-- COPYRIGHT AND LEGAL LINKS -->
+  <div class="container footer-bottom">
+
+    <p class="footer-copyright">
+      &copy; 2026 TechGlow Solutions. All Rights Reserved.
+    </p>
+
+    <nav aria-label="Legal navigation">
+      <ul class="footer-legal-links">
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+        <li><a href="sitemap.html">Sitemap</a></li>
+      </ul>
+    </nav>
+
+  </div>
+
+</footer>

@@ -171,6 +171,56 @@ const escapeHtml = (value) =>
     "'": "&#39;",
   })[character]);
 
+/* REUSABLE EMAIL TEMPLATE */
+
+const formatEmailDate = (date = new Date()) =>
+  new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(date) + " IST";
+
+const createEmailTemplate = ({
+  title,
+  subtitle,
+  content,
+  footer,
+}) => `
+  <div style="background:#F5F3FF;padding:24px 12px;font-family:Arial,sans-serif;">
+    <div style="max-width:650px;margin:auto;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:14px;overflow:hidden;">
+
+      <div style="background:#0B0B12;padding:24px 28px;border-bottom:4px solid #8B5CF6;">
+        <p style="margin:0 0 18px;color:#A78BFA;font-size:19px;font-weight:bold;">
+          TechGlow Solutions
+        </p>
+
+        <h2 style="margin:0;color:#FFFFFF;font-size:24px;line-height:1.4;">
+          ${escapeHtml(title)}
+        </h2>
+
+        <p style="margin:10px 0 0;color:#D4D4D8;font-size:14px;line-height:1.6;">
+          ${escapeHtml(subtitle)}
+        </p>
+      </div>
+
+      <div style="padding:28px;background:#FFFFFF;color:#171722;font-size:15px;line-height:1.8;overflow-wrap:anywhere;">
+        ${content}
+      </div>
+
+      <div style="background:#171722;padding:20px;text-align:center;">
+        <p style="margin:0;color:#A78BFA;font-size:14px;font-weight:bold;">
+          TechGlow Solutions
+        </p>
+
+        <p style="margin:8px 0 0;color:#D4D4D8;font-size:12px;">
+          ${escapeHtml(footer)}
+        </p>
+      </div>
+
+    </div>
+  </div>
+`;
+
 /* BREVO EMAIL API */
 
 const sendBrevoEmail = async ({ to, subject, html }) => {
@@ -179,7 +229,6 @@ const sendBrevoEmail = async ({ to, subject, html }) => {
     {
       sender: {
         name: "TechGlow Solutions",
-        // email: process.env.RECEIVER_EMAIL,
         email: process.env.SENDER_EMAIL,
       },
       to: [{ email: to }],
@@ -353,7 +402,23 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
       /* Email to owner */
       sendBrevoEmail({
         to: process.env.RECEIVER_EMAIL,
-        subject: `TechGlow Solutions | New Project Inquiry from ${name}`,
+                html: createEmailTemplate({
+          title: "New Project Enquiry",
+          subtitle: "A new website enquiry has been received.",
+          content: `
+            <p><b>Name:</b> ${escapeHtml(name)}</p>
+            <p><b>Phone:</b> ${escapeHtml(phone)}</p>
+            <p><b>Email:</b> ${escapeHtml(email)}</p>
+            <p><b>Source:</b> ${escapeHtml(enquiry.source)}</p>
+            <p><b>Date:</b> ${formatEmailDate(enquiry.createdAt)}</p>
+            <p><b>Status:</b> New</p>
+
+            <p><b>Project Requirements:</b></p>
+
+            <div style="background:#F5F3FF;border-left:4px solid #8B5CF6;padding:16px;border-radius:6px;white-space:pre-wrap;">${escapeHtml(message)}</div>
+          `,
+          footer: "Project Enquiry Notification",
+        }),
         html: `
           <div style="max-width:650px;margin:auto;font-family:Arial,sans-serif;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;">
             <div style="background:#071f3f;color:#ffffff;padding:24px;">
@@ -388,7 +453,39 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
       /* Confirmation email to customer */
       sendBrevoEmail({
         to: email,
-        subject: "Thank You for Contacting TechGlow Solutions",
+                html: createEmailTemplate({
+          title: "Thank You for Your Enquiry",
+          subtitle: "Your project enquiry has been received successfully.",
+          content: `
+            <p>Hello <b>${escapeHtml(name)}</b>,</p>
+
+            <p>
+              Thank you for contacting <b>TechGlow Solutions</b>.
+              Your project enquiry has been received and will be
+              reviewed shortly.
+            </p>
+
+            <p><b>Your Phone Number:</b> ${escapeHtml(phone)}</p>
+            <p><b>Submitted On:</b> ${formatEmailDate(enquiry.createdAt)}</p>
+
+            <p><b>Your Project Requirements:</b></p>
+
+            <div style="background:#F5F3FF;border-left:4px solid #8B5CF6;padding:16px;border-radius:6px;white-space:pre-wrap;">${escapeHtml(message)}</div>
+
+            <p>
+              I look forward to understanding your business goals
+              and discussing the right website solution for your
+              requirements.
+            </p>
+
+            <p>
+              Best regards,<br>
+              <b>TechGlow Solutions</b><br>
+              Web Design &amp; Development Studio
+            </p>
+          `,
+          footer: "Professional Web Design & Development Services",
+        }),
         html: `
           <div style="max-width:650px;margin:auto;font-family:Arial,sans-serif;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;">
             <div style="background:#071f3f;color:#ffffff;padding:26px;">
@@ -496,7 +593,21 @@ app.post("/api/chat-leads", chatbotLimiter, async (req, res) => {
     if (process.env.BREVO_API_KEY && process.env.RECEIVER_EMAIL) {
       sendBrevoEmail({
         to: process.env.RECEIVER_EMAIL,
-        subject: "TechGlow Solutions | New Chatbot Lead",
+                html: createEmailTemplate({
+          title: "New Chatbot Lead",
+          subtitle: "A new enquiry has been received through the website chatbot.",
+          content: `
+            <p><b>WhatsApp:</b> ${escapeHtml(whatsapp)}</p>
+            <p><b>Status:</b> New</p>
+            <p><b>Source:</b> Chatbot</p>
+            <p><b>Date:</b> ${formatEmailDate(chatLead.createdAt)}</p>
+
+            <p><b>Customer Question:</b></p>
+
+            <div style="background:#F5F3FF;border-left:4px solid #8B5CF6;padding:16px;border-radius:6px;white-space:pre-wrap;">${escapeHtml(question || "Question not available")}</div>
+          `,
+          footer: "Chatbot Lead Notification",
+        }),
         html: `
           <div style="max-width:600px;margin:auto;font-family:Arial,sans-serif;">
             <div style="background:#7a5a39;color:white;padding:20px;">

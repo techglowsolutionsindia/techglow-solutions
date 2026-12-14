@@ -65,12 +65,12 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: function (origin, callback) {
-  if (!origin || allowedOrigins.includes(origin)) {
-    return callback(null, true);
-  }
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
 
-  return callback(new Error("Origin not allowed by CORS"));
-},
+      return callback(new Error("Origin not allowed by CORS"));
+    },
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
@@ -285,7 +285,7 @@ const verifyAdmin = (req, res, next) => {
 /* ADMIN LOGIN */
 
 app.post("/api/admin/login", adminLoginLimiter, (req, res) => {
-    const { username, password } = req.body || {};
+  const { username, password } = req.body || {};
 
   if (
     typeof username !== "string" ||
@@ -306,7 +306,7 @@ app.post("/api/admin/login", adminLoginLimiter, (req, res) => {
     password === process.env.ADMIN_PASSWORD
   ) {
     const token = jwt.sign({ role: "admin" }, process.env.JWT_SECRET, {
-          algorithm: "HS256",
+      algorithm: "HS256",
       expiresIn: "1d",
     });
 
@@ -402,7 +402,8 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
       /* Email to owner */
       sendBrevoEmail({
         to: process.env.RECEIVER_EMAIL,
-                html: createEmailTemplate({
+        subject: `TechGlow Solutions | New Project Enquiry from ${name}`,
+        html: createEmailTemplate({
           title: "New Project Enquiry",
           subtitle: "A new website enquiry has been received.",
           content: `
@@ -419,30 +420,6 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
           `,
           footer: "Project Enquiry Notification",
         }),
-        html: `
-          <div style="max-width:650px;margin:auto;font-family:Arial,sans-serif;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;">
-            <div style="background:#071f3f;color:#ffffff;padding:24px;">
-              <h2 style="margin:0;font-size:24px;">New Project Inquiry</h2>
-              <p style="margin:8px 0 0;color:#dbeafe;">Received from TechGlow Solutions website</p>
-            </div>
-
-            <div style="padding:26px;background:#ffffff;color:#0f172a;">
-              <p><b>Name:</b> ${escapeHtml(name)}</p>
-<p><b>Phone:</b> ${escapeHtml(phone)}</p>
-<p><b>Email:</b> ${escapeHtml(email)}</p>
-<p><b>Source:</b> ${escapeHtml(source || "TechGlow Solutions Website")}</p>
-<p><b>Date:</b> ${new Date().toLocaleString("en-IN")}</p>
-<p><b>Message:</b></p>
-<div style="background:#f8f8f8;padding:12px;border-radius:8px;">
-  ${escapeHtml(message)}
-</div>
-            </div>
-
-            <div style="background:#f8fafc;padding:16px;text-align:center;color:#64748b;font-size:13px;">
-              TechGlow Solutions - Project Inquiry Notification
-            </div>
-          </div>
-        `,
       }).catch((error) => {
         console.error(
           "Owner email failed:",
@@ -453,7 +430,8 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
       /* Confirmation email to customer */
       sendBrevoEmail({
         to: email,
-                html: createEmailTemplate({
+        subject: "Thank You for Contacting TechGlow Solutions",
+        html: createEmailTemplate({
           title: "Thank You for Your Enquiry",
           subtitle: "Your project enquiry has been received successfully.",
           content: `
@@ -486,44 +464,6 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
           `,
           footer: "Professional Web Design & Development Services",
         }),
-        html: `
-          <div style="max-width:650px;margin:auto;font-family:Arial,sans-serif;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;">
-            <div style="background:#071f3f;color:#ffffff;padding:26px;">
-              <h2 style="margin:0;font-size:24px;">Thank You for Contacting TechGlow Solutions</h2>
-              <p style="margin:8px 0 0;color:#dbeafe;">We have received your message successfully.</p>
-            </div>
-
-            <div style="padding:30px;background:#ffffff;color:#0f172a;line-height:1.7;">
-              <p>Hi <b>${escapeHtml(name)}</b>,</p>
-
-              <p>
-                Thank you for contacting <b>TechGlow Solutions</b>.
-                We have received your project inquiry and our team will review it shortly.
-              </p>
-
-              <p><b>Your Phone Number:</b> ${escapeHtml(phone)}</p>
-
-              <div style="background:#f8fafc;border-left:4px solid #ff7a1a;padding:14px 16px;margin:20px 0;">
-                ${escapeHtml(message)}
-              </div>
-
-              <p>
-                We will get back to you soon to understand your goals and discuss how we can help you build a professional website for your business.
-              </p>
-
-              <br>
-
-              <p>
-                Regards,<br>
-                <b>TechGlow Solutions Team</b>
-              </p>
-            </div>
-
-            <div style="background:#f8fafc;padding:16px;text-align:center;color:#64748b;font-size:13px;">
-              Premium Web Design & Development Services
-            </div>
-          </div>
-        `,
       }).catch((error) => {
         console.error(
           "Customer email failed:",
@@ -593,7 +533,8 @@ app.post("/api/chat-leads", chatbotLimiter, async (req, res) => {
     if (process.env.BREVO_API_KEY && process.env.RECEIVER_EMAIL) {
       sendBrevoEmail({
         to: process.env.RECEIVER_EMAIL,
-                html: createEmailTemplate({
+        subject: "TechGlow Solutions | New Chatbot Lead",
+        html: createEmailTemplate({
           title: "New Chatbot Lead",
           subtitle: "A new enquiry has been received through the website chatbot.",
           content: `
@@ -608,23 +549,6 @@ app.post("/api/chat-leads", chatbotLimiter, async (req, res) => {
           `,
           footer: "Chatbot Lead Notification",
         }),
-        html: `
-          <div style="max-width:600px;margin:auto;font-family:Arial,sans-serif;">
-            <div style="background:#7a5a39;color:white;padding:20px;">
-              <h2 style="margin:0;">New Chatbot Lead</h2>
-            </div>
-            <div style="padding:20px;border:1px solid #eee;">
-              <p><b>WhatsApp:</b> ${escapeHtml(whatsapp)}</p>
-              <p><b>Customer Question:</b></p>
-              <div style="background:#f8f8f8;padding:12px;margin-bottom:15px;">
-                ${escapeHtml(question || "Question not available")}
-              </div>
-              <p><b>Status:</b> New</p>
-              <p><b>Source:</b> Chatbot</p>
-              <p><b>Date:</b> ${new Date().toLocaleString("en-IN")}</p>
-            </div>
-          </div>
-        `,
       }).catch((error) => {
         console.error(
           "Chatbot email failed:",
@@ -680,7 +604,7 @@ app.get("/api/chat-leads", verifyAdmin, async (req, res) => {
 
 app.put("/api/enquiries/:id/status", verifyAdmin, async (req, res) => {
   try {
-        const { status } = req.body || {};
+    const { status } = req.body || {};
 
     if (!mongoose.isObjectIdOrHexString(req.params.id)) {
       return res.status(400).json({
@@ -699,7 +623,7 @@ app.put("/api/enquiries/:id/status", verifyAdmin, async (req, res) => {
     const updated = await Contact.findByIdAndUpdate(
       req.params.id,
       { status },
-        { returnDocument: "after", runValidators: true },
+      { returnDocument: "after", runValidators: true },
     );
 
     if (!updated) {
@@ -724,7 +648,7 @@ app.put("/api/enquiries/:id/status", verifyAdmin, async (req, res) => {
 
 app.put("/api/chat-leads/:id/status", verifyAdmin, async (req, res) => {
   try {
-       const { status } = req.body || {};
+    const { status } = req.body || {};
 
     if (!mongoose.isObjectIdOrHexString(req.params.id)) {
       return res.status(400).json({
@@ -743,7 +667,7 @@ app.put("/api/chat-leads/:id/status", verifyAdmin, async (req, res) => {
     const updated = await ChatLead.findByIdAndUpdate(
       req.params.id,
       { status },
-        { returnDocument: "after", runValidators: true },
+      { returnDocument: "after", runValidators: true },
     );
 
     if (!updated) {
@@ -769,13 +693,13 @@ app.put("/api/chat-leads/:id/status", verifyAdmin, async (req, res) => {
 app.delete("/api/chat-leads/:id", verifyAdmin, async (req, res) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) {
-  return res.status(400).json({
-    success: false,
-    message: "Invalid record ID",
-  });
-}
+      return res.status(400).json({
+        success: false,
+        message: "Invalid record ID",
+      });
+    }
 
-const deletedLead = await ChatLead.findByIdAndDelete(req.params.id);
+    const deletedLead = await ChatLead.findByIdAndDelete(req.params.id);
 
     if (!deletedLead) {
       return res.status(404).json({

@@ -14,21 +14,7 @@ const app = express();
 
 /* PROXY CONFIGURATION */
 
-app.set("trust proxy", 1);
-
-/* TEMPORARY PROXY DIAGNOSTIC */
-
-app.use((req, res, next) => {
-  if (req.method === "POST" && req.path === "/api/chat-leads") {
-    console.log("Proxy diagnostic:", {
-      selectedIP: req.ip,
-      forwardedFor: req.get("x-forwarded-for"),
-      remoteAddress: req.socket.remoteAddress,
-    });
-  }
-
-  next();
-});
+app.set("trust proxy", 3);
 
 /* API RATE LIMITING */
 

@@ -94,9 +94,11 @@ if (adminLoginForm) {
         loginMessage.style.color = "green";
         loginMessage.textContent = "Login successful. Redirecting...";
 
-        setTimeout(() => {
-          window.location.href = "admin-dashboard.html";
-        }, 800);
+adminLoginForm.reset();
+
+setTimeout(() => {
+  window.location.replace("admin-dashboard.html");
+}, 800);
       } else {
         loginMessage.style.color = "red";
         loginMessage.textContent = data.message || "Login failed";
@@ -113,12 +115,31 @@ if (adminLoginForm) {
    Protect dashboard and load data
 ========================================================= */
 
-if (enquiryTableBody) {
+function protectDashboardSession() {
+  if (!enquiryTableBody) return false;
+
   const token = sessionStorage.getItem("techglowAdminToken");
 
   if (!token) {
-    window.location.href = "admin-login.html";
-  } else {
+    document.body.style.visibility = "hidden";
+    window.location.replace("admin-login.html");
+    return false;
+  }
+
+  document.body.style.visibility = "visible";
+  return true;
+}
+
+if (enquiryTableBody) {
+  window.addEventListener("pagehide", () => {
+    document.body.style.visibility = "hidden";
+  });
+
+  window.addEventListener("pageshow", () => {
+    protectDashboardSession();
+  });
+
+  if (protectDashboardSession()) {
     loadEnquiries();
     loadChatLeads();
   }
@@ -131,8 +152,12 @@ if (enquiryTableBody) {
 
 if (logoutBtn) {
   logoutBtn.addEventListener("click", () => {
+    document.body.style.visibility = "hidden";
+
     sessionStorage.removeItem("techglowAdminToken");
-    window.location.href = "admin-login.html";
+    localStorage.removeItem("techglowAdminToken");
+
+    window.location.replace("admin-login.html");
   });
 }
 
@@ -290,10 +315,9 @@ async function loadEnquiries() {
 
     if (data.success) {
       allEnquiries = data.enquiries;
-      currentPage = 1;
-      renderPaginatedEnquiries(allEnquiries);
-      updateStats(allEnquiries);
-      updateCustomerBadge(allEnquiries);
+applySearchAndFilter();
+updateStats(allEnquiries);
+updateCustomerBadge(allEnquiries);
     } else {
       showDashboardMessage("Unable to load enquiries.", "red");
     }
@@ -340,7 +364,7 @@ async function loadChatLeads() {
       return;
     }
 
-    if (!data.success || !data.chatLeads || data.chatLeads.length === 0) {
+    if (!data.success || !Array.isArray(data.chatLeads)) {
       chatLeadTableBody.innerHTML = `
         <tr>
           <td colspan="5" class="empty-text">No chatbot leads found.</td>
@@ -349,9 +373,9 @@ async function loadChatLeads() {
       return;
     }
 
-    allChatLeads = data.chatLeads;
-    renderChatLeads(allChatLeads);
-    updateChatbotBadge(allChatLeads);
+allChatLeads = data.chatLeads;
+applyChatLeadSearchAndFilter();
+updateChatbotBadge(allChatLeads);
   } catch (error) {
     chatLeadTableBody.innerHTML = `
       <tr>
@@ -569,12 +593,8 @@ function applySearchAndFilter() {
     });
   }
 
-  currentPage = 1;
-  renderPaginatedEnquiries(filtered);
-
-  if (searchInput) {
-    searchInput.value = "";
-  }
+currentPage = 1;
+renderPaginatedEnquiries(filtered);
 }
 
 /* =========================================================
@@ -977,8 +997,12 @@ function formatDateTime(dateValue) {
 
 function handleExpiredSession(response) {
   if (response.status === 401 || response.status === 403) {
+    document.body.style.visibility = "hidden";
+
     sessionStorage.removeItem("techglowAdminToken");
-    window.location.href = "admin-login.html";
+    localStorage.removeItem("techglowAdminToken");
+
+    window.location.replace("admin-login.html");
     return true;
   }
 
@@ -1103,3 +1127,19 @@ function startDashboardAutoRefresh() {
 }
 
 startDashboardAutoRefresh();
+
+/* Clear login form when restored from browser history */
+window.addEventListener("pageshow", () => {
+  const username = document.getElementById("adminUsername");
+  const password = document.getElementById("adminPassword");
+  const message = document.getElementById("loginMessage");
+
+  if (username && password) {
+    username.value = "";
+    password.value = "";
+
+    if (message) {
+      message.textContent = "";
+    }
+  }
+});

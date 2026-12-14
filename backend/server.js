@@ -14,8 +14,7 @@ const app = express();
 /* CORS CONFIGURATION */
 
 const allowedOrigins = [
-  "https://woodora-living.netlify.app",
-  "https://warm-parfait-9d78f4.netlify.app",
+  "https://techglowsolutionsindia.github.io",
   "http://127.0.0.1:5500",
   "http://localhost:5500",
 ];
@@ -24,7 +23,13 @@ const allowedOrigins = [
 
 app.use(
   cors({
-    origin: true,
+    origin: function (origin, callback) {
+  if (!origin || allowedOrigins.includes(origin)) {
+    return callback(null, true);
+  }
+
+  return callback(new Error("Origin not allowed by CORS"));
+},
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
@@ -346,7 +351,7 @@ app.post("/api/chat-leads", async (req, res) => {
     if (process.env.BREVO_API_KEY && process.env.RECEIVER_EMAIL) {
       sendBrevoEmail({
         to: process.env.RECEIVER_EMAIL,
-        subject: "Woodora Living | New Chatbot Lead",
+        subject: "TechGlow Solutions | New Chatbot Lead",
         html: `
           <div style="max-width:600px;margin:auto;font-family:Arial,sans-serif;">
             <div style="background:#7a5a39;color:white;padding:20px;">

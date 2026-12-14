@@ -19,6 +19,7 @@ const searchInput = document.getElementById("searchInput");
 const searchBtn = document.getElementById("searchBtn");
 const clearSearchBtn = document.getElementById("clearSearchBtn");
 const statusFilter = document.getElementById("statusFilter");
+const enquiryTypeFilter = document.getElementById("enquiryTypeFilter");
 const dashboardMessage = document.getElementById("dashboardMessage");
 
 const totalCount = document.getElementById("totalCount");
@@ -182,6 +183,12 @@ if (searchInput) {
   });
 }
 
+if (enquiryTypeFilter) {
+  enquiryTypeFilter.addEventListener("change", () => {
+    applySearchAndFilter();
+  });
+}
+
 if (statusFilter) {
   statusFilter.addEventListener("change", () => {
     applySearchAndFilter();
@@ -191,7 +198,8 @@ if (statusFilter) {
 if (clearSearchBtn) {
   clearSearchBtn.addEventListener("click", () => {
     if (searchInput) searchInput.value = "";
-    if (statusFilter) statusFilter.value = "All";
+   if (statusFilter) statusFilter.value = "All";
+if (enquiryTypeFilter) enquiryTypeFilter.value = "All";
 
     currentPage = 1;
     renderPaginatedEnquiries(allEnquiries);
@@ -293,7 +301,7 @@ async function loadEnquiries() {
 
   enquiryTableBody.innerHTML = `
     <tr>
-      <td colspan="8" class="loading-text">Loading enquiries...</td>
+      <td colspan="11" class="loading-text">Loading enquiries...</td>
     </tr>
   `;
 
@@ -326,7 +334,7 @@ updateCustomerBadge(allEnquiries);
 
     enquiryTableBody.innerHTML = `
       <tr>
-        <td colspan="8" class="empty-text">Could not load enquiries.</td>
+        <td colspan="11" class="empty-text">Could not load enquiries.</td>
       </tr>
     `;
   }
@@ -574,7 +582,18 @@ function applySearchAndFilter() {
   const keyword = searchInput ? searchInput.value.toLowerCase().trim() : "";
   const selectedStatus = statusFilter ? statusFilter.value : "All";
 
-  let filtered = [...allEnquiries];
+let filtered = [...allEnquiries];
+
+const selectedEnquiryType = enquiryTypeFilter
+  ? enquiryTypeFilter.value
+  : "All";
+
+if (selectedEnquiryType !== "All") {
+  filtered = filtered.filter(
+    (enquiry) =>
+      (enquiry.enquiryType || "General") === selectedEnquiryType
+  );
+}
 
   if (selectedStatus !== "All") {
     filtered = filtered.filter((enquiry) => enquiry.status === selectedStatus);
@@ -585,7 +604,13 @@ function applySearchAndFilter() {
       return (
         (enquiry.name || "").toLowerCase().includes(keyword) ||
         (enquiry.phone || "").toLowerCase().includes(keyword) ||
-        (enquiry.email || "").toLowerCase().includes(keyword) ||
+(enquiry.email || "").toLowerCase().includes(keyword) ||
+(enquiry.businessName || "").toLowerCase().includes(keyword) ||
+(enquiry.enquiryType || "General").toLowerCase().includes(keyword) ||
+(enquiry.packageName || "").toLowerCase().includes(keyword) ||
+(enquiry.preferredDate || "").toLowerCase().includes(keyword) ||
+(enquiry.preferredTime || "").toLowerCase().includes(keyword) ||
+getCommunicationMethodLabel(enquiry.communicationMethod).toLowerCase().includes(keyword) ||
         (enquiry.message || "").toLowerCase().includes(keyword) ||
         (enquiry.source || "").toLowerCase().includes(keyword) ||
         (enquiry.status || "").toLowerCase().includes(keyword)
@@ -634,11 +659,21 @@ function renderPaginatedEnquiries(enquiries) {
    Render customer enquiry rows
 ========================================================= */
 
+function getCommunicationMethodLabel(method) {
+  const labels = {
+    phone: "Phone Call",
+    whatsapp: "WhatsApp",
+    "google-meet": "Google Meet",
+  };
+
+  return labels[method] || "-";
+}
+
 function renderEnquiries(enquiries) {
   if (!enquiries || enquiries.length === 0) {
     enquiryTableBody.innerHTML = `
       <tr>
-        <td colspan="8" class="empty-text">No enquiries found.</td>
+        <td colspan="11" class="empty-text">No enquiries found.</td>
       </tr>
     `;
     return;
@@ -694,7 +729,34 @@ rel="noopener noreferrer"
 
           <td>${escapeHTML(phone || "-")}</td>
 
-          <td>${escapeHTML(email || "-")}</td>
+<td>${escapeHTML(email || "-")}</td>
+
+<td>${escapeHTML(enquiry.businessName || "-")}</td>
+
+<td>
+  <span class="enquiry-type-badge ${
+    enquiry.enquiryType === "Package"
+      ? "enquiry-type-package"
+      : "enquiry-type-general"
+  }">
+    ${escapeHTML(enquiry.enquiryType || "General")}
+  </span>
+</td>
+
+<td class="consultation-details-cell">
+  ${
+    enquiry.enquiryType === "Package"
+      ? `
+        <div class="consultation-details">
+          <div><strong>Package:</strong> ${escapeHTML(enquiry.packageName || "-")}</div>
+          <div><strong>Date:</strong> ${escapeHTML(enquiry.preferredDate || "-")}</div>
+          <div><strong>Time:</strong> ${escapeHTML(enquiry.preferredTime || "-")} IST</div>
+          <div><strong>Method:</strong> ${escapeHTML(getCommunicationMethodLabel(enquiry.communicationMethod))}</div>
+        </div>
+      `
+      : "-"
+  }
+</td>
 
           <td class="message-cell">
             ${escapeHTML(enquiry.message || "-")}
@@ -850,8 +912,16 @@ function exportRowsToExcel(rows, fileName) {
     return {
       Name: enquiry.name || "",
       Phone: String(enquiry.phone || ""),
-      Email: enquiry.email || "",
-      Message: enquiry.message || "",
+Email: enquiry.email || "",
+"Business Name": enquiry.businessName || "",
+"Enquiry Type": enquiry.enquiryType || "General",
+"Package Name": enquiry.packageName || "",
+"Preferred Date": enquiry.preferredDate || "",
+"Preferred Time (IST)": enquiry.preferredTime || "",
+"Communication Method": enquiry.communicationMethod
+  ? getCommunicationMethodLabel(enquiry.communicationMethod)
+  : "",
+Message: enquiry.message || "",
       Source: enquiry.source || "TechGlow Solutions Website",
       Date: enquiry.createdAt
         ? new Date(enquiry.createdAt).toLocaleDateString("en-IN")
@@ -893,15 +963,21 @@ function exportRowsToExcel(rows, fileName) {
     }
   }
 
-  worksheet["!cols"] = [
-    { wch: 22 },
-    { wch: 16 },
-    { wch: 32 },
-    { wch: 35 },
-    { wch: 28 },
-    { wch: 14 },
-    { wch: 14 },
-  ];
+worksheet["!cols"] = [
+  { wch: 25 }, // Name
+  { wch: 16 }, // Phone
+  { wch: 35 }, // Email
+  { wch: 28 }, // Business Name
+  { wch: 18 }, // Enquiry Type
+  { wch: 18 }, // Package Name
+  { wch: 18 }, // Preferred Date
+  { wch: 22 }, // Preferred Time
+  { wch: 25 }, // Communication Method
+  { wch: 45 }, // Message
+  { wch: 30 }, // Source
+  { wch: 16 }, // Date
+  { wch: 14 }, // Status
+];
 
   worksheet["!rows"] = [{ hpt: 24 }];
 

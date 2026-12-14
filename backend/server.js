@@ -8,8 +8,49 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const axios = require("axios");
 const jwt = require("jsonwebtoken");
+const { rateLimit } = require("express-rate-limit");
 
 const app = express();
+
+/* PROXY CONFIGURATION */
+
+app.set("trust proxy", 1);
+
+/* API RATE LIMITING */
+
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many enquiries. Please try again after 15 minutes.",
+  },
+});
+
+const chatbotLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many requests. Please try again after 15 minutes.",
+  },
+});
+
+const adminLoginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  skipSuccessfulRequests: true,
+  message: {
+    success: false,
+    message: "Too many login attempts. Please try again after 15 minutes.",
+  },
+});
 
 /* CORS CONFIGURATION */
 
@@ -41,8 +82,12 @@ app.get("/", (req, res) => {
   res.status(200).send("TechGlow Solutions backend is running");
 });
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "32kb" }));
+app.use(express.urlencoded({
+  extended: true,
+  limit: "32kb",
+  parameterLimit: 50,
+}));
 
 mongoose
   .connect(process.env.MONGO_URI, {
@@ -115,6 +160,17 @@ const ChatLeadSchema = new mongoose.Schema({
 
 const ChatLead = mongoose.model("ChatLead", ChatLeadSchema);
 
+/* HTML ESCAPING UTILITY */
+
+const escapeHtml = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
+
 /* BREVO EMAIL API */
 
 const sendBrevoEmail = async ({ to, subject, html }) => {
@@ -146,7 +202,7 @@ const sendBrevoEmail = async ({ to, subject, html }) => {
 const verifyAdmin = (req, res, next) => {
   const authHeader = req.headers.authorization;
 
-  if (!authHeader) {
+  if (!authHeader || !/^Bearer \S+$/i.test(authHeader)) {
     return res.status(401).json({
       success: false,
       message: "No token provided",
@@ -156,7 +212,17 @@ const verifyAdmin = (req, res, next) => {
   const token = authHeader.split(" ")[1];
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, {
+      algorithms: ["HS256"],
+    });
+
+    if (decoded.role !== "admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Access denied",
+      });
+    }
+
     req.admin = decoded;
     next();
   } catch (error) {
@@ -169,14 +235,29 @@ const verifyAdmin = (req, res, next) => {
 
 /* ADMIN LOGIN */
 
-app.post("/api/admin/login", (req, res) => {
-  const { username, password } = req.body;
+app.post("/api/admin/login", adminLoginLimiter, (req, res) => {
+    const { username, password } = req.body || {};
+
+  if (
+    typeof username !== "string" ||
+    typeof password !== "string" ||
+    !username.trim() ||
+    !password.trim() ||
+    username.length > 150 ||
+    password.length > 256
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid login credentials",
+    });
+  }
 
   if (
     username === process.env.ADMIN_USERNAME &&
     password === process.env.ADMIN_PASSWORD
   ) {
     const token = jwt.sign({ role: "admin" }, process.env.JWT_SECRET, {
+          algorithm: "HS256",
       expiresIn: "1d",
     });
 
@@ -195,9 +276,18 @@ app.post("/api/admin/login", (req, res) => {
 
 /* CONTACT FORM */
 
-app.post("/api/contact", async (req, res) => {
+app.post("/api/contact", contactLimiter, async (req, res) => {
   try {
-    const { name, phone, email, message, source } = req.body;
+    const normalize = (value) =>
+      typeof value === "string" ? value.trim() : "";
+
+    const body = req.body || {};
+
+    const name = normalize(body.name);
+    const phone = normalize(body.phone);
+    const email = normalize(body.email);
+    const message = normalize(body.message);
+    const source = normalize(body.source);
 
     if (!name || !phone || !email || !message) {
       return res.status(400).json({
@@ -206,10 +296,41 @@ app.post("/api/contact", async (req, res) => {
       });
     }
 
+    if (name.length < 2 || name.length > 100 || /[\r\n]/.test(name)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid name between 2 and 100 characters",
+      });
+    }
+
     if (!/^[0-9]{10}$/.test(phone)) {
       return res.status(400).json({
         success: false,
         message: "Please enter a valid 10-digit phone number",
+      });
+    }
+
+    if (
+      email.length > 254 ||
+      !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid email address",
+      });
+    }
+
+    if (message.length > 5000) {
+      return res.status(400).json({
+        success: false,
+        message: "Message must not exceed 5000 characters",
+      });
+    }
+
+    if (source.length > 150) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid enquiry source",
       });
     }
 
@@ -241,14 +362,14 @@ app.post("/api/contact", async (req, res) => {
             </div>
 
             <div style="padding:26px;background:#ffffff;color:#0f172a;">
-              <p><b>Name:</b> ${name}</p>
-<p><b>Phone:</b> ${phone}</p>
-<p><b>Email:</b> ${email}</p>
-<p><b>Source:</b> ${source || "TechGlow Solutions Website"}</p>
+              <p><b>Name:</b> ${escapeHtml(name)}</p>
+<p><b>Phone:</b> ${escapeHtml(phone)}</p>
+<p><b>Email:</b> ${escapeHtml(email)}</p>
+<p><b>Source:</b> ${escapeHtml(source || "TechGlow Solutions Website")}</p>
 <p><b>Date:</b> ${new Date().toLocaleString("en-IN")}</p>
 <p><b>Message:</b></p>
 <div style="background:#f8f8f8;padding:12px;border-radius:8px;">
-  ${message}
+  ${escapeHtml(message)}
 </div>
             </div>
 
@@ -260,7 +381,7 @@ app.post("/api/contact", async (req, res) => {
       }).catch((error) => {
         console.error(
           "Owner email failed:",
-          error.response?.data || error.message,
+          error.response?.status || error.code || "Email delivery failed",
         );
       });
 
@@ -276,17 +397,17 @@ app.post("/api/contact", async (req, res) => {
             </div>
 
             <div style="padding:30px;background:#ffffff;color:#0f172a;line-height:1.7;">
-              <p>Hi <b>${name}</b>,</p>
+              <p>Hi <b>${escapeHtml(name)}</b>,</p>
 
               <p>
                 Thank you for contacting <b>TechGlow Solutions</b>.
                 We have received your project inquiry and our team will review it shortly.
               </p>
 
-              <p><b>Your Phone Number:</b> ${phone}</p>
+              <p><b>Your Phone Number:</b> ${escapeHtml(phone)}</p>
 
               <div style="background:#f8fafc;border-left:4px solid #ff7a1a;padding:14px 16px;margin:20px 0;">
-                ${message}
+                ${escapeHtml(message)}
               </div>
 
               <p>
@@ -309,12 +430,12 @@ app.post("/api/contact", async (req, res) => {
       }).catch((error) => {
         console.error(
           "Customer email failed:",
-          error.response?.data || error.message,
+          error.response?.status || error.code || "Email delivery failed",
         );
       });
     }
   } catch (error) {
-    console.log(error);
+    console.error("Database operation failed:", error.name);
 
     res.status(500).json({
       success: false,
@@ -325,14 +446,38 @@ app.post("/api/contact", async (req, res) => {
 
 /* SAVE CHATBOT LEAD */
 
-app.post("/api/chat-leads", async (req, res) => {
+app.post("/api/chat-leads", chatbotLimiter, async (req, res) => {
   try {
-    const { whatsapp, question } = req.body;
+    const body = req.body || {};
+
+    const whatsapp =
+      typeof body.whatsapp === "string"
+        ? body.whatsapp.trim()
+        : "";
+
+    const question =
+      typeof body.question === "string"
+        ? body.question.trim()
+        : "";
 
     if (!whatsapp) {
       return res.status(400).json({
         success: false,
         message: "WhatsApp number is required",
+      });
+    }
+
+    if (!/^\+?[1-9][0-9]{9,14}$/.test(whatsapp)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid WhatsApp number",
+      });
+    }
+
+    if (question.length > 2000) {
+      return res.status(400).json({
+        success: false,
+        message: "Question must not exceed 2000 characters",
       });
     }
 
@@ -358,10 +503,10 @@ app.post("/api/chat-leads", async (req, res) => {
               <h2 style="margin:0;">New Chatbot Lead</h2>
             </div>
             <div style="padding:20px;border:1px solid #eee;">
-              <p><b>WhatsApp:</b> ${whatsapp}</p>
+              <p><b>WhatsApp:</b> ${escapeHtml(whatsapp)}</p>
               <p><b>Customer Question:</b></p>
               <div style="background:#f8f8f8;padding:12px;margin-bottom:15px;">
-                ${question || "Question not available"}
+                ${escapeHtml(question || "Question not available")}
               </div>
               <p><b>Status:</b> New</p>
               <p><b>Source:</b> Chatbot</p>
@@ -372,12 +517,12 @@ app.post("/api/chat-leads", async (req, res) => {
       }).catch((error) => {
         console.error(
           "Chatbot email failed:",
-          error.response?.data || error.message,
+          error.response?.status || error.code || "Email delivery failed",
         );
       });
     }
   } catch (error) {
-    console.log(error);
+    console.error("Database operation failed:", error.name);
 
     res.status(500).json({
       success: false,
@@ -424,13 +569,34 @@ app.get("/api/chat-leads", verifyAdmin, async (req, res) => {
 
 app.put("/api/enquiries/:id/status", verifyAdmin, async (req, res) => {
   try {
-    const { status } = req.body;
+        const { status } = req.body || {};
+
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid record ID",
+      });
+    }
+
+    if (!["New", "Contacted", "Closed"].includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid status value",
+      });
+    }
 
     const updated = await Contact.findByIdAndUpdate(
       req.params.id,
       { status },
-      { returnDocument: "after" },
+        { returnDocument: "after", runValidators: true },
     );
+
+    if (!updated) {
+      return res.status(404).json({
+        success: false,
+        message: "Record not found",
+      });
+    }
 
     res.json({
       success: true,
@@ -447,13 +613,34 @@ app.put("/api/enquiries/:id/status", verifyAdmin, async (req, res) => {
 
 app.put("/api/chat-leads/:id/status", verifyAdmin, async (req, res) => {
   try {
-    const { status } = req.body;
+       const { status } = req.body || {};
+
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid record ID",
+      });
+    }
+
+    if (!["New", "Contacted", "Closed"].includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid status value",
+      });
+    }
 
     const updated = await ChatLead.findByIdAndUpdate(
       req.params.id,
       { status },
-      { returnDocument: "after" },
+        { returnDocument: "after", runValidators: true },
     );
+
+    if (!updated) {
+      return res.status(404).json({
+        success: false,
+        message: "Record not found",
+      });
+    }
 
     res.json({
       success: true,
@@ -470,7 +657,14 @@ app.put("/api/chat-leads/:id/status", verifyAdmin, async (req, res) => {
 
 app.delete("/api/chat-leads/:id", verifyAdmin, async (req, res) => {
   try {
-    const deletedLead = await ChatLead.findByIdAndDelete(req.params.id);
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+  return res.status(400).json({
+    success: false,
+    message: "Invalid record ID",
+  });
+}
+
+const deletedLead = await ChatLead.findByIdAndDelete(req.params.id);
 
     if (!deletedLead) {
       return res.status(404).json({
@@ -491,6 +685,42 @@ app.delete("/api/chat-leads/:id", verifyAdmin, async (req, res) => {
       message: "Failed to delete chat lead",
     });
   }
+});
+
+/* GLOBAL ERROR HANDLING */
+
+app.use((error, req, res, next) => {
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  if (error.type === "entity.too.large") {
+    return res.status(413).json({
+      success: false,
+      message: "Request size exceeds the allowed limit",
+    });
+  }
+
+  if (error.type === "entity.parse.failed") {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid request format",
+    });
+  }
+
+  if (error.message === "Origin not allowed by CORS") {
+    return res.status(403).json({
+      success: false,
+      message: "Access denied",
+    });
+  }
+
+  console.error("Server error:", error.name);
+
+  return res.status(500).json({
+    success: false,
+    message: "An unexpected server error occurred",
+  });
 });
 
 /* START */

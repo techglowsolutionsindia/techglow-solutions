@@ -7,7 +7,7 @@
    assets/js/admin.js
 ========================================================= */
 
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL = "https://techglow-solutions-api.onrender.com";
 
 const adminLoginForm = document.getElementById("adminLoginForm");
 const enquiryTableBody = document.getElementById("enquiryTableBody");
@@ -90,7 +90,7 @@ if (adminLoginForm) {
       const data = await response.json();
 
       if (data.success) {
-        localStorage.setItem("techglowAdminToken", data.token);
+        sessionStorage.setItem("techglowAdminToken", data.token);
         loginMessage.style.color = "green";
         loginMessage.textContent = "Login successful. Redirecting...";
 
@@ -114,7 +114,7 @@ if (adminLoginForm) {
 ========================================================= */
 
 if (enquiryTableBody) {
-  const token = localStorage.getItem("techglowAdminToken");
+  const token = sessionStorage.getItem("techglowAdminToken");
 
   if (!token) {
     window.location.href = "admin-login.html";
@@ -131,7 +131,7 @@ if (enquiryTableBody) {
 
 if (logoutBtn) {
   logoutBtn.addEventListener("click", () => {
-    localStorage.removeItem("techglowAdminToken");
+    sessionStorage.removeItem("techglowAdminToken");
     window.location.href = "admin-login.html";
   });
 }
@@ -264,7 +264,7 @@ if (refreshChatLeadsBtn) {
 ========================================================= */
 
 async function loadEnquiries() {
-  const token = localStorage.getItem("techglowAdminToken");
+  const token = sessionStorage.getItem("techglowAdminToken");
 
   enquiryTableBody.innerHTML = `
     <tr>
@@ -283,7 +283,7 @@ async function loadEnquiries() {
     const data = await response.json();
 
     if (response.status === 401 || response.status === 403) {
-      localStorage.removeItem("techglowAdminToken");
+      sessionStorage.removeItem("techglowAdminToken");
       window.location.href = "admin-login.html";
       return;
     }
@@ -314,7 +314,7 @@ async function loadEnquiries() {
 ========================================================= */
 
 async function loadChatLeads() {
-  const token = localStorage.getItem("techglowAdminToken");
+  const token = sessionStorage.getItem("techglowAdminToken");
 
   if (!chatLeadTableBody) return;
 
@@ -335,7 +335,7 @@ async function loadChatLeads() {
     const data = await response.json();
 
     if (response.status === 401 || response.status === 403) {
-      localStorage.removeItem("techglowAdminToken");
+      sessionStorage.removeItem("techglowAdminToken");
       window.location.href = "admin-login.html";
       return;
     }
@@ -368,7 +368,8 @@ async function loadChatLeads() {
 
 function renderChatLeads(chatLeads) {
   chatLeadTableBody.innerHTML = chatLeads
-    .map((lead) => {
+    .filter((lead) => /^[a-f0-9]{24}$/i.test(lead._id))
+.map((lead) => {
       const whatsapp = lead.whatsapp || "";
       const cleanWhatsapp = whatsapp.replace(/\D/g, "");
       const status = lead.status || "New";
@@ -400,6 +401,7 @@ function renderChatLeads(chatLeads) {
                 class="whatsapp-btn"
                 href="https://wa.me/91${cleanWhatsapp}"
                 target="_blank"
+rel="noopener noreferrer"
               >
                 WhatsApp
               </a>
@@ -472,7 +474,7 @@ function applyChatLeadSearchAndFilter() {
 ========================================================= */
 
 async function updateChatLeadStatus(id, status) {
-  const token = localStorage.getItem("techglowAdminToken");
+  const token = sessionStorage.getItem("techglowAdminToken");
 
   try {
     const response = await fetch(
@@ -487,7 +489,9 @@ async function updateChatLeadStatus(id, status) {
       },
     );
 
-    const data = await response.json();
+    if (handleExpiredSession(response)) return;
+
+const data = await response.json();
 
     if (data.success) {
       showDashboardMessage(`Chat lead marked as ${status}.`, "green");
@@ -506,7 +510,7 @@ async function updateChatLeadStatus(id, status) {
 ========================================================= */
 
 async function deleteChatLead(id) {
-  const token = localStorage.getItem("techglowAdminToken");
+  const token = sessionStorage.getItem("techglowAdminToken");
 
   const confirmDelete = confirm(
     "Are you sure you want to delete this chatbot lead?",
@@ -522,7 +526,9 @@ async function deleteChatLead(id) {
       },
     });
 
-    const data = await response.json();
+    if (handleExpiredSession(response)) return;
+
+const data = await response.json();
 
     if (data.success) {
       showDashboardMessage("Chat lead deleted successfully.", "green");
@@ -619,7 +625,8 @@ function renderEnquiries(enquiries) {
   }
 
   enquiryTableBody.innerHTML = enquiries
-    .map((enquiry) => {
+   .filter((enquiry) => /^[a-f0-9]{24}$/i.test(enquiry._id))
+.map((enquiry) => {
       const phone = enquiry.phone || "";
       const email = enquiry.email || "";
       const status = enquiry.status || "New";
@@ -646,6 +653,7 @@ function renderEnquiries(enquiries) {
             class="whatsapp-btn"
             href="https://wa.me/91${cleanPhone}"
             target="_blank"
+rel="noopener noreferrer"
           >
             WhatsApp
           </a>
@@ -686,13 +694,14 @@ function renderEnquiries(enquiries) {
             <div class="action-buttons">
               ${phoneButtons}
 
-              <button
-                type="button"
-                class="email-btn"
-                onclick="window.open('https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${emailSubject}', '_blank')"
-              >
-                Email
-              </button>
+<a
+  class="email-btn"
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&amp;su=${emailSubject}"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Email
+</a>
 
               ${
                 !contactedDisabled
@@ -725,7 +734,7 @@ function renderEnquiries(enquiries) {
 ========================================================= */
 
 async function updateStatus(id, status) {
-  const token = localStorage.getItem("techglowAdminToken");
+  const token = sessionStorage.getItem("techglowAdminToken");
 
   try {
     const response = await fetch(`${API_BASE_URL}/api/enquiries/${id}/status`, {
@@ -737,7 +746,9 @@ async function updateStatus(id, status) {
       body: JSON.stringify({ status }),
     });
 
-    const data = await response.json();
+   if (handleExpiredSession(response)) return;
+
+const data = await response.json();
 
     if (data.success) {
       showDashboardMessage(`Status updated to ${status}.`, "green");
@@ -818,7 +829,7 @@ function exportRowsToExcel(rows, fileName) {
   const exportData = rows.map((enquiry) => {
     return {
       Name: enquiry.name || "",
-      Phone: `="${enquiry.phone || ""}"`,
+      Phone: String(enquiry.phone || ""),
       Email: enquiry.email || "",
       Message: enquiry.message || "",
       Source: enquiry.source || "TechGlow Solutions Website",
@@ -963,6 +974,16 @@ function formatDateTime(dateValue) {
    PURPOSE:
    Helper functions
 ========================================================= */
+
+function handleExpiredSession(response) {
+  if (response.status === 401 || response.status === 403) {
+    sessionStorage.removeItem("techglowAdminToken");
+    window.location.href = "admin-login.html";
+    return true;
+  }
+
+  return false;
+}
 
 function getStatusClass(status) {
   if (status === "Contacted") return "status-contacted";

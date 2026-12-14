@@ -112,6 +112,35 @@ const ContactSchema = new mongoose.Schema({
     required: true,
     trim: true,
   },
+  businessName: {
+    type: String,
+    trim: true,
+    maxlength: 150,
+    default: "",
+  },
+  enquiryType: {
+    type: String,
+    enum: ["General", "Package"],
+    default: "General",
+  },
+  packageName: {
+    type: String,
+    trim: true,
+    default: "",
+  },
+  preferredDate: {
+    type: String,
+    default: "",
+  },
+  preferredTime: {
+    type: String,
+    default: "",
+  },
+  communicationMethod: {
+    type: String,
+    enum: ["", "phone", "whatsapp", "google-meet"],
+    default: "",
+  },
   message: {
     type: String,
     required: true,
@@ -337,6 +366,12 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
     const email = normalize(body.email);
     const message = normalize(body.message);
     const source = normalize(body.source);
+    const businessName = normalize(body.businessName);
+    const enquiryType = normalize(body.enquiryType) || "General";
+    const packageName = normalize(body.packageName);
+    const preferredDate = normalize(body.preferredDate);
+    const preferredTime = normalize(body.preferredTime);
+    const communicationMethod = normalize(body.communicationMethod);
 
     if (!name || !phone || !email || !message) {
       return res.status(400).json({
@@ -383,10 +418,125 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
       });
     }
 
-    const enquiry = new Contact({
+       if (businessName.length > 150 || /[\r\n]/.test(businessName)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid business name",
+      });
+    }
+
+    if (!["General", "Package"].includes(enquiryType)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid enquiry type",
+      });
+    }
+
+    if (enquiryType === "Package") {
+      if (!packageName || !preferredDate || !preferredTime || !communicationMethod) {
+        return res.status(400).json({
+          success: false,
+          message: "Please complete all package consultation details",
+        });
+      }
+
+      if (!["phone", "whatsapp", "google-meet"].includes(communicationMethod)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid communication method",
+        });
+      }
+    }
+
+    if (
+      enquiryType === "General" &&
+      (packageName || preferredDate || preferredTime || communicationMethod)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid general enquiry details",
+      });
+    }
+
+ if (enquiryType === "Package") {
+  const allowedPackages = [
+    "basic",
+    "business",
+    "premium"
+  ];
+
+  const allowedTimes = [
+    "10:00", "11:00", "12:00", "14:00",
+    "15:00", "16:00", "17:00", "18:00"
+  ];
+
+  const allowedMethods = [
+    "phone",
+    "whatsapp",
+    "google-meet"
+  ];
+
+  if (!allowedPackages.includes(packageName)) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid website package",
+    });
+  }
+
+  if (!allowedTimes.includes(preferredTime)) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid consultation time",
+    });
+  }
+
+  if (!allowedMethods.includes(communicationMethod)) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid communication method",
+    });
+  }
+
+  const tomorrow = new Date(Date.now() + 86400000);
+
+  const dateParts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(tomorrow);
+
+  const getPart = (type) =>
+    dateParts.find((part) => part.type === type).value;
+
+  const minimumDate =
+    `${getPart("year")}-${getPart("month")}-${getPart("day")}`;
+
+  const parsedDate = new Date(`${preferredDate}T00:00:00Z`);
+
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(preferredDate) ||
+    Number.isNaN(parsedDate.getTime()) ||
+    parsedDate.toISOString().slice(0, 10) !== preferredDate ||
+    preferredDate < minimumDate
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Please select a valid future consultation date",
+    });
+  }
+}
+
+const enquiry = new Contact({
       name,
       phone,
       email,
+      businessName,
+      enquiryType,
+      packageName,
+      preferredDate,
+      preferredTime,
+      communicationMethod,
       message,
       source: source || "TechGlow Solutions Website",
     });
@@ -409,8 +559,27 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
           content: `
             <p><b>Name:</b> ${escapeHtml(name)}</p>
             <p><b>Phone:</b> ${escapeHtml(phone)}</p>
-            <p><b>Email:</b> ${escapeHtml(email)}</p>
-            <p><b>Source:</b> ${escapeHtml(enquiry.source)}</p>
+<p><b>Email:</b> ${escapeHtml(email)}</p>
+
+${businessName ? `
+  <p><b>Business Name:</b> ${escapeHtml(businessName)}</p>
+` : ""}
+
+<p><b>Enquiry Type:</b> ${escapeHtml(enquiryType)}</p>
+
+${enquiryType === "Package" ? `
+  <p><b>Selected Package:</b> ${escapeHtml(packageName.charAt(0).toUpperCase() + packageName.slice(1))}</p>
+  <p><b>Preferred Consultation Date:</b> ${escapeHtml(preferredDate)}</p>
+  <p><b>Preferred Consultation Time:</b> ${escapeHtml(preferredTime)} IST</p>
+  <p><b>Preferred Communication Method:</b> ${escapeHtml({
+    phone: "Phone Call",
+    whatsapp: "WhatsApp",
+    "google-meet": "Google Meet"
+  }[communicationMethod])}</p>
+  <p><i>Preferred consultation schedule is subject to confirmation.</i></p>
+` : ""}
+
+<p><b>Source:</b> ${escapeHtml(enquiry.source)}</p>
             <p><b>Date:</b> ${formatEmailDate(enquiry.createdAt)}</p>
             <p><b>Status:</b> New</p>
 
@@ -443,8 +612,31 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
               reviewed shortly.
             </p>
 
-            <p><b>Your Phone Number:</b> ${escapeHtml(phone)}</p>
-            <p><b>Submitted On:</b> ${formatEmailDate(enquiry.createdAt)}</p>
+<p><b>Your Phone Number:</b> ${escapeHtml(phone)}</p>
+
+${businessName ? `
+  <p><b>Business Name:</b> ${escapeHtml(businessName)}</p>
+` : ""}
+
+<p><b>Enquiry Type:</b> ${escapeHtml(enquiryType)}</p>
+
+${enquiryType === "Package" ? `
+  <p><b>Selected Package:</b> ${escapeHtml(packageName.charAt(0).toUpperCase() + packageName.slice(1))}</p>
+  <p><b>Preferred Consultation Date:</b> ${escapeHtml(preferredDate)}</p>
+  <p><b>Preferred Consultation Time:</b> ${escapeHtml(preferredTime)} IST</p>
+  <p><b>Preferred Communication Method:</b> ${escapeHtml({
+    phone: "Phone Call",
+    whatsapp: "WhatsApp",
+    "google-meet": "Google Meet"
+  }[communicationMethod])}</p>
+
+  <p style="background:#F5F3FF;padding:12px;border-radius:6px;">
+    Your preferred consultation schedule is subject to confirmation.
+    I will contact you to confirm the appointment.
+  </p>
+` : ""}
+
+<p><b>Submitted On:</b> ${formatEmailDate(enquiry.createdAt)}</p>
 
             <p><b>Your Project Requirements:</b></p>
 

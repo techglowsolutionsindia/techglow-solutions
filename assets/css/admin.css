@@ -1717,3 +1717,320 @@ Delete button for chatbot leads
     width: 100%;
   }
 }
+
+/* =========================================================
+   V2.0 ADMIN LOGIN — SPLIT HYBRID LAYOUT
+========================================================= */
+
+.admin-login-page {
+  background: radial-gradient(
+    ellipse at top left,
+    var(--accent-soft, #EDE9FE),
+    var(--bg-light) 65%
+  );
+  color: var(--text-primary);
+}
+
+.admin-login-page * {
+  font-family: "Inter", sans-serif;
+}
+
+.admin-login-page .admin-login-wrapper {
+  min-height: 100svh;
+  padding: 32px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-login-page .admin-login-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 960px;
+  padding: 0;
+  height: auto;
+  min-height: 520px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(23, 23, 34, 0.12);
+}
+
+/* LEFT BRANDING PANEL */
+
+.admin-login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 36px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at top,
+    #2E1B50,
+    var(--bg-dark-secondary) 65%
+  );
+  color: var(--text-white);
+  border-radius: 23px;
+}
+
+.admin-login-illustration {
+  width: 100%;
+  max-width: 240px;
+  margin-bottom: 30px;
+}
+
+.admin-login-illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.admin-login-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.admin-login-logo img:first-child {
+  width: 58px;
+  height: auto;
+}
+
+.admin-login-logo img:last-child {
+  width: 185px;
+  max-width: 100%;
+  height: auto;
+}
+
+.admin-login-page .admin-login-brand p {
+  margin: 0 0 16px;
+  color: #C4B5FD;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.admin-brand-description {
+  max-width: 290px;
+  color: var(--text-light);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* RIGHT LOGIN PANEL */
+
+.admin-login-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 48px;
+}
+
+.admin-login-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: #6D28D9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.admin-login-page .admin-login-content h1 {
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  font-family: "Manrope", sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.admin-login-page .admin-login-content > p {
+  margin: 0 0 32px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+/* LOGIN FORM */
+
+.admin-login-page .form-group {
+  margin-bottom: 22px;
+}
+
+.admin-login-page .form-group label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-login-page .form-group input {
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 16px;
+  background: var(--bg-light);
+  color: var(--text-primary);
+  border: 1px solid var(--border-input, #D1D5DB);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.admin-login-page .form-group input::placeholder {
+  color: var(--text-placeholder, #6B7280);
+}
+
+.admin-login-page .form-group input:focus {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+.admin-login-page .admin-login-card button {
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 20px;
+  background: #7C3AED;
+  color: var(--text-white);
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-login-page .admin-login-card button:hover {
+  background: #6D28D9;
+}
+
+.admin-login-page #loginMessage {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.admin-login-page #loginMessage:empty {
+  margin: 0;
+}
+
+.admin-login-page .login-website-link {
+  display: block;
+  margin: 24px 0 0;
+  color: #6D28D9;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.admin-login-page .login-website-link:hover {
+  color: #5B21B6;
+  text-decoration: underline;
+}
+
+.admin-login-page button:focus-visible,
+.admin-login-page a:focus-visible {
+  outline: 3px solid #8B5CF6;
+  outline-offset: 4px;
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 991px) {
+  .admin-login-page .admin-login-card {
+    max-width: 820px;
+    min-height: 480px;
+  }
+
+  .admin-login-brand,
+  .admin-login-content {
+    padding: 36px 28px;
+  }
+
+  .admin-login-page .admin-login-content h1 {
+    font-size: 32px;
+  }
+
+  .admin-login-logo img:last-child {
+    width: 155px;
+  }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 767px) {
+  .admin-login-page .admin-login-wrapper {
+    padding: 24px 16px;
+  }
+
+  .admin-login-page .admin-login-card {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 460px;
+    min-height: auto;
+  }
+
+  .admin-login-brand {
+    padding: 30px 20px;
+    border-radius: 23px 23px 0 0;
+  }
+
+  .admin-login-illustration {
+    max-width: 120px;
+    margin-bottom: 16px;
+  }
+
+  .admin-login-logo {
+    margin-bottom: 16px;
+  }
+
+  .admin-login-logo img:first-child {
+    width: 42px;
+  }
+
+  .admin-login-logo img:last-child {
+    width: 145px;
+  }
+
+  .admin-login-page .admin-login-brand p {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .admin-brand-description {
+    font-size: 12px;
+  }
+
+  .admin-login-content {
+    padding: 32px 24px;
+  }
+
+  .admin-login-page .admin-login-content h1 {
+    font-size: 28px;
+  }
+
+  .admin-login-page .admin-login-content > p {
+    margin-bottom: 24px;
+  }
+
+  .admin-login-page .form-group input {
+    font-size: 16px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-login-page * {
+    transition: none;
+  }
+}

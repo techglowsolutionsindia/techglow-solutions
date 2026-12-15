@@ -5,50 +5,106 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Owner Login | TechGlow Solutions</title>
 
-    <!-- Search Engine Indexing Started -->
     <meta name="robots" content="noindex, nofollow" />
 
-    <!-- Website Favicon Started -->
-    <link rel="icon" href="./assets/images/logo.webp" type="image/webp" />
+    <link rel="icon" href="./assets/images/logo/favicon.svg" type="image/svg+xml" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./assets/css/variables.css" />
     <link rel="stylesheet" href="./assets/css/admin.css" />
   </head>
-  <body>
-    <div class="admin-login-wrapper">
+
+  <body class="admin-login-page">
+    <main class="admin-login-wrapper">
       <div class="admin-login-card">
-        <h1>TechGlow Solutions</h1>
-        <p>Owner Admin Login</p>
 
-        <form id="adminLoginForm">
-          <div class="form-group">
-            <label>Username</label>
-            <input
-              type="text"
-              id="adminUsername"
-              placeholder="Enter username"
-              required
-            />
+        <!-- Left Branding Panel -->
+        <div class="admin-login-brand">
+
+          <div class="admin-login-illustration">
+            <svg viewBox="0 0 240 180" fill="none" aria-hidden="true">
+              <rect x="20" y="20" width="200" height="140" rx="16"
+                fill="#FFFFFF" fill-opacity=".05"
+                stroke="#8B5CF6" stroke-width="2" />
+
+              <path d="M45 130H195" stroke="#A78BFA"
+                stroke-opacity=".3" stroke-width="2" />
+
+              <rect x="48" y="100" width="32" height="30" rx="6"
+                fill="#A78BFA" />
+
+              <rect x="104" y="75" width="32" height="55" rx="6"
+                fill="#A78BFA" />
+
+              <rect x="160" y="45" width="32" height="85" rx="6"
+                fill="#8B5CF6" />
+            </svg>
           </div>
 
-          <div class="form-group">
-            <label>Password</label>
-            <input
-              type="password"
-              id="adminPassword"
-              placeholder="Enter password"
-              required
-            />
+          <div class="admin-login-logo">
+            <img src="./assets/images/logo/favicon.svg" alt="" />
+            <img src="./assets/images/logo/business-logo.svg"
+              alt="TechGlow Solutions" />
           </div>
 
-          <button type="submit">Login</button>
+          <p>Enquiry Management</p>
 
-          <p id="loginMessage"></p>
+          <span class="admin-brand-description">
+            Manage project enquiries and chatbot leads
+            from your dedicated owner workspace.
+          </span>
 
-          <!-- PURPOSE: Allows owner to return to main website from login page -->
-          <a href="./index.html" class="login-website-link"> View Website </a>
-        </form>
+        </div>
+
+        <!-- Right Login Panel -->
+        <div class="admin-login-content">
+
+          <span class="admin-login-eyebrow">OWNER WORKSPACE</span>
+
+          <h1>Welcome Back</h1>
+
+          <p>Sign in to access your admin dashboard.</p>
+
+          <form id="adminLoginForm" autocomplete="off" target="_self">
+
+            <div class="form-group">
+              <label for="adminUsername">Username</label>
+              <input
+                type="text"
+                id="adminUsername"
+                placeholder="Enter username"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="adminPassword">Password</label>
+              <input
+                type="password"
+                id="adminPassword"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <button type="submit">Login</button>
+
+            <p id="loginMessage" role="status" aria-live="polite"></p>
+
+            <a href="./index.html" class="login-website-link">
+              &larr; View Website
+            </a>
+
+          </form>
+        </div>
+
       </div>
-    </div>
+    </main>
 
     <script src="./assets/js/admin.js"></script>
   </body>

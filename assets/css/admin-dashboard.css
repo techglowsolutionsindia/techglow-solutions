@@ -1,0 +1,100 @@
+
+/* V2 dashboard overrides: isolated from the approved login page. */
+.admin-dashboard-page {
+  background: var(--bg-light);
+  color: var(--text-primary);
+  scrollbar-width: auto;
+}
+.admin-dashboard-page * { font-family: var(--font-body), Arial, sans-serif; }
+.admin-dashboard-page .dashboard-wrapper { padding: 24px !important; }
+.admin-dashboard-page .dashboard-header {
+  background: var(--gradient-dark) !important;
+  padding: 22px 26px !important;
+  margin: 0 0 20px !important;
+  border-radius: var(--radius-lg) !important;
+}
+.admin-dashboard-page .dashboard-eyebrow {
+  display: block; color: var(--color-accent-pale);
+  font-size: 11px; letter-spacing: 1.5px; font-weight: 700; margin-bottom: 8px;
+}
+.admin-dashboard-page .dashboard-header h1 {
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-size: clamp(22px, 2.2vw, 30px) !important;
+}
+.admin-dashboard-page .dashboard-tabs { background: var(--bg-card-dark); gap: 6px; }
+.admin-dashboard-page .dashboard-tab:not(.active) { color: var(--text-white) !important; }
+.admin-dashboard-page .dashboard-tab.active,
+.admin-dashboard-page #searchBtn,
+.admin-dashboard-page #chatSearchBtn {
+  background: var(--color-accent-hover) !important; color: var(--text-white) !important;
+  box-shadow: none;
+}
+.admin-dashboard-page .dashboard-tab:not(.active):hover { background: var(--border-dark) !important; }
+.admin-dashboard-page .tab-badge { background: var(--color-accent-strong); }
+.admin-dashboard-page .dashboard-tab.active .tab-badge { color: var(--color-accent-deep); }
+.admin-dashboard-page .website-btn {
+  background: transparent; border: 1px solid var(--color-accent-light); color: var(--text-white);
+}
+.admin-dashboard-page .website-btn:hover { background: var(--color-accent-strong); }
+.admin-dashboard-page .logout-btn { background: var(--bg-card-dark) !important; border: 1px solid var(--border-dark) !important; }
+.admin-dashboard-page .logout-btn:hover { background: var(--color-error-dark) !important; }
+.admin-dashboard-page .stat-card, .admin-dashboard-page .table-section {
+  border: 1px solid var(--border-card) !important;
+  border-radius: var(--radius-lg) !important; box-shadow: var(--shadow-sm);
+}
+.admin-dashboard-page .stat-card { min-height: 108px !important; padding: 18px 24px !important; }
+.admin-dashboard-page .stat-card::before { background: var(--color-accent-hover); }
+.admin-dashboard-page .stat-card:nth-child(2)::before { background: var(--color-warning); }
+.admin-dashboard-page .stat-card:nth-child(3)::before { background: #2563eb; }
+.admin-dashboard-page .stat-card:nth-child(4)::before { background: var(--color-success); }
+.admin-dashboard-page .stat-card h3 { color: var(--text-primary); font-size: 30px; }
+.admin-dashboard-page .stat-card p { color: var(--text-secondary) !important; }
+.admin-dashboard-page .table-section h2 { color: var(--text-primary) !important; margin: 0 !important; font-size: 23px !important; }
+.admin-dashboard-page .table-header { align-items: flex-start; flex-direction: column; gap: 16px; margin-bottom: 18px; }
+.admin-dashboard-page .dashboard-tools { width: 100%; gap: 8px; }
+.admin-dashboard-page .dashboard-tools input,
+.admin-dashboard-page .dashboard-tools select {
+  min-height: 42px; padding: 10px 12px; border: 1px solid var(--border-input) !important;
+  border-radius: 8px !important; background: var(--bg-light) !important; color: var(--text-primary) !important;
+}
+.admin-dashboard-page .dashboard-tools input { width: auto; flex: 1 1 220px; min-width: 0; }
+.admin-dashboard-page .dashboard-tools button { min-height: 42px; border-radius: 8px !important; padding: 10px 14px; font-weight: 600; }
+.admin-dashboard-page #clearSearchBtn, .admin-dashboard-page #clearChatSearchBtn,
+.admin-dashboard-page #refreshBtn, .admin-dashboard-page #refreshChatLeadsBtn {
+  background: var(--bg-dark-secondary) !important; color: var(--text-white);
+}
+.admin-dashboard-page #exportPageExcelBtn, .admin-dashboard-page #exportFilteredExcelBtn,
+.admin-dashboard-page #exportChatLeadsExcelBtn { background: var(--color-success) !important; box-shadow: none; }
+.admin-dashboard-page .dashboard-tools button:hover { filter: brightness(.9); }
+.admin-dashboard-page .table-wrapper { border: 1px solid var(--border-card); border-radius: 10px; }
+.admin-dashboard-page thead tr { background: var(--bg-dark-secondary) !important; }
+.admin-dashboard-page tbody td { color: var(--text-primary) !important; border-color: var(--border-card) !important; }
+.admin-dashboard-page tbody tr:hover { background: var(--color-accent-tint) !important; transform: none; }
+.admin-dashboard-page .status-new { background: #fef3c7 !important; color: #92400e !important; }
+.admin-dashboard-page .status-contacted { background: var(--color-accent-soft) !important; color: var(--color-accent-deep) !important; }
+.admin-dashboard-page .status-closed { background: #dcfce7 !important; color: #166534 !important; }
+.admin-dashboard-page .contacted-btn { background: var(--color-accent-strong) !important; }
+.admin-dashboard-page .closed-btn:not(:disabled) { background: var(--bg-dark-secondary) !important; }
+.admin-dashboard-page .whatsapp-btn:not(:disabled) { background: var(--color-success) !important; }
+.admin-dashboard-page .pagination button:not(:disabled) { background: var(--color-accent-strong) !important; }
+.admin-dashboard-page #pageInfo { color: var(--text-primary) !important; }
+.admin-dashboard-page button:focus-visible, .admin-dashboard-page a:focus-visible,
+.admin-dashboard-page input:focus-visible, .admin-dashboard-page select:focus-visible {
+  outline: 3px solid var(--color-accent) !important; outline-offset: 2px;
+}
+.admin-dashboard-page #chatbotSection table { min-width: 680px; }
+@media (max-width: 1023px) {
+  .admin-dashboard-page .dashboard-header { flex-wrap: wrap; }
+  .admin-dashboard-page .dashboard-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 767px) {
+  .admin-dashboard-page .dashboard-wrapper { padding: 12px !important; }
+  .admin-dashboard-page .dashboard-header, .admin-dashboard-page .table-section { padding: 16px !important; }
+  .admin-dashboard-page .dashboard-tools input { flex: auto; width: 100%; }
+  .admin-dashboard-page .dashboard-tab { padding: 10px 6px !important; white-space: normal; }
+  .admin-dashboard-page .stat-card { min-height: 90px !important; padding: 12px !important; }
+  .admin-dashboard-page .stat-card h3 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-dashboard-page * { transition: none !important; }
+}

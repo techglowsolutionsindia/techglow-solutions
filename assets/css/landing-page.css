@@ -1775,7 +1775,23 @@ body.package-modal-open {
 @media (min-width: 1024px) {
 
   .package-enquiry-modal .package-modal-content {
-    padding: 20px 30px;
+    padding: 16px 30px;
+  }
+
+  .package-enquiry-modal:has(#packageEnquiryMessage:not(:empty))
+  .package-enquiry-grid {
+    row-gap: 4px;
+  }
+
+  .package-enquiry-modal:has(#packageEnquiryMessage:not(:empty))
+  textarea.form-control {
+    height: 54px;
+    min-height: 54px;
+  }
+
+  #packageEnquiryMessage {
+    margin-bottom: 6px;
+    line-height: 1.4;
   }
 
   #package-enquiry-title {

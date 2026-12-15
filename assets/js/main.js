@@ -14,7 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const header = document.querySelector(".site-header");
   const navToggle = document.querySelector(".nav-toggle");
   const navigation = document.querySelector(".primary-navigation");
-  const navLinks = document.querySelectorAll(".nav-link");
+const navLinks = document.querySelectorAll(
+  "a.nav-link, .nav-dropdown-link"
+);
+
+const navDropdowns = document.querySelectorAll(".nav-dropdown");
 
   if (header && navToggle && navigation) {
 
@@ -89,7 +93,92 @@ document.addEventListener("DOMContentLoaded", () => {
       setMenuState(false);
     });
 
-    /* 02. NAVBAR ACTIVE LINKS */
+/* SOLUTIONS DROPDOWN FUNCTIONALITY */
+
+const hoverSupported = window.matchMedia(
+  "(hover: hover) and (pointer: fine)"
+);
+
+navDropdowns.forEach((dropdown) => {
+
+  const toggle = dropdown.querySelector(".nav-dropdown-toggle");
+  const menu = dropdown.querySelector(".nav-dropdown-menu");
+
+  if (!toggle || !menu) return;
+
+  const setDropdownState = (isOpen) => {
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    menu.hidden = !isOpen;
+  };
+
+  /* DESKTOP HOVER */
+
+  dropdown.addEventListener("mouseenter", () => {
+    if (!mobileBreakpoint.matches && hoverSupported.matches) {
+      setDropdownState(true);
+    }
+  });
+
+  dropdown.addEventListener("mouseleave", () => {
+    if (!mobileBreakpoint.matches && hoverSupported.matches) {
+      setDropdownState(false);
+    }
+  });
+
+  /* CLICK AND MOBILE TAP */
+
+  toggle.addEventListener("click", () => {
+    const isOpen =
+      toggle.getAttribute("aria-expanded") === "true";
+
+    setDropdownState(!isOpen);
+  });
+
+  /* CLOSE AFTER SELECTING A CATEGORY */
+
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      setDropdownState(false);
+    });
+  });
+
+  /* CLOSE WHEN CLICKING OUTSIDE */
+
+  document.addEventListener("click", (event) => {
+    if (!dropdown.contains(event.target)) {
+      setDropdownState(false);
+    }
+  });
+
+  /* KEYBOARD ACCESSIBILITY */
+
+  dropdown.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) {
+      event.stopPropagation();
+      setDropdownState(false);
+      toggle.focus();
+    }
+  });
+
+  dropdown.addEventListener("focusout", (event) => {
+    if (!dropdown.contains(event.relatedTarget)) {
+      setDropdownState(false);
+    }
+  });
+
+  /* RESET ON SCREEN SIZE CHANGE */
+
+  mobileBreakpoint.addEventListener("change", () => {
+    setDropdownState(false);
+  });
+
+  navToggle.addEventListener("click", () => {
+    setDropdownState(false);
+  });
+
+});
+
+/* 02. NAVBAR ACTIVE LINKS */
 
     const sections = Array.from(
       document.querySelectorAll("main section[id]")
@@ -125,8 +214,24 @@ document.addEventListener("DOMContentLoaded", () => {
         if (isActive) {
           link.setAttribute("aria-current", "location");
         } else {
-          link.removeAttribute("aria-current");
+link.removeAttribute("aria-current");
         }
+      });
+
+      navDropdowns.forEach((dropdown) => {
+
+        const toggle = dropdown.querySelector(
+          ".nav-dropdown-toggle"
+        );
+
+        const hasActiveLink = Boolean(
+          dropdown.querySelector(".nav-dropdown-link.active")
+        );
+
+        if (toggle) {
+          toggle.classList.toggle("active", hasActiveLink);
+        }
+
       });
     };
 

@@ -612,70 +612,37 @@
 ================================================== */
 
 /* ==================================================
-   04. WEBSITE SOLUTIONS RESPONSIVE STYLES STARTED
+   04–07. WEBSITE SHOWCASE — RESPONSIVE STYLES
 ================================================== */
-
-/* STANDARD DESKTOP */
-
-@media (min-width: 1024px) and (max-width: 1439px) {
-
-  .solutions-section .solutions-container {
-    gap: 32px;
-  }
-
-  .solutions-title {
-    font-size: 3.2rem;
-  }
-
-  .solutions-section .solutions-grid {
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-
-  .solutions-section .solution-card {
-    padding: 14px;
-  }
-
-  .solution-card .icon-box {
-    margin-bottom: 8px;
-  }
-
-}
 
 /* TABLET */
 
-@media (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1023px) {
 
-  .solutions-section .solutions-container {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+  .showcase-section.section-full {
+    min-height: auto;
+    padding-block: 48px;
   }
 
-  .solutions-visual {
-    max-width: 480px;
-    width: calc(100% - 24px);
+  .showcase-carousel {
+    padding-inline: 44px;
   }
 
-  .solutions-content {
-    width: 100%;
+  .showcase-track {
+    gap: 20px;
   }
 
-  .solutions-title {
-    font-size: 3rem;
+  .showcase-card {
+    flex: 0 0 calc((100% - 20px) / 2);
   }
 
-  .solutions-description {
-    font-size: 15px;
-    margin-bottom: 20px;
+  .showcase-title {
+    font-size: 3.2rem;
   }
 
-  .solutions-section .solutions-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .solutions-section .solution-card {
-    padding: 16px;
+  .showcase-arrow {
+    width: 36px;
+    height: 36px;
   }
 
 }
@@ -684,95 +651,81 @@
 
 @media (max-width: 767px) {
 
-  .solutions-section {
-    padding-block: 32px;
+  .showcase-section.section-full {
+    min-height: auto;
+    padding-block: 36px;
   }
 
-  .solutions-section .solutions-container {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+  .showcase-heading {
+    margin-bottom: 24px;
   }
 
-  .solutions-visual {
-    max-width: 340px;
-    width: calc(100% - 24px);
+  .showcase-title {
+    gap: 10px;
+    font-size: clamp(2.2rem, 5vw, 2.8rem);
   }
 
-  .solutions-image-frame {
-    border-radius: 24px;
+  .showcase-title-icon {
+    width: 40px;
+    height: 40px;
   }
 
-  .solutions-image-decoration {
-    border-radius: 28px;
+  .showcase-title-icon svg {
+    width: 22px;
+    height: 22px;
   }
 
-  .solutions-title {
-    font-size: 2.8rem;
+  .showcase-description {
+    font-size: 1.4rem;
   }
 
-  .solutions-section .solutions-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+  .showcase-carousel {
+    padding-inline: 30px;
   }
 
-  .solutions-section .solution-card {
-    padding: 18px;
+  .showcase-track {
+    gap: 16px;
   }
 
-  .solution-card h3 {
-    font-size: 16px;
+  .showcase-card {
+    flex: 0 0 100%;
   }
 
-  .solution-card p {
-    font-size: 14px;
+  .showcase-card-content {
+    padding: 14px 12px 16px;
   }
 
-  .solutions-cta {
+  .showcase-card-content h3 {
+    font-size: 2rem;
+  }
+
+  .showcase-arrow {
+    width: 26px;
+    height: 26px;
+  }
+
+  .showcase-arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .showcase-demo-btn {
     width: 100%;
-    text-align: center;
   }
 
-  .solutions-cta svg {
-    flex-shrink: 0;
+  .showcase-dot {
+    width: 10px;
+    height: 10px;
   }
 
-}
-
-@media (min-width: 1024px) {
-  #solutions.solutions-section {
-    padding-block: 24px;
-  }
-
-  .solutions-section .solutions-title {
-     margin-bottom: 8px;
-  line-height: 1.15;
-  }
-
-  .solutions-section .solutions-description {
-  margin-bottom: 12px;
-  line-height: 1.5;
-  }
-
-  .solutions-section .solution-card {
-    padding: 10px;
-  }
-
-  .solutions-section .solution-card p {
-    font-size: 14px;
-    line-height: 1.5;
-  }
-
-  .solutions-section .solutions-cta {
-      margin-top: 0;
-  }
 }
 
 /* ==================================================
-   04. WEBSITE SOLUTIONS RESPONSIVE STYLES ENDED
+   04–07. WEBSITE SHOWCASE — RESPONSIVE STYLES ENDED
 ================================================== */
 
 /* ==================================================
-   05. WHY CHOOSE US RESPONSIVE STYLES STARTED
+   08. WHY CHOOSE US RESPONSIVE STYLES STARTED
 ================================================== */
 
 /* STANDARD DESKTOP */
@@ -891,11 +844,11 @@
 }
 
 /* ==================================================
-   05. WHY CHOOSE US RESPONSIVE STYLES ENDED
+   08. WHY CHOOSE US RESPONSIVE STYLES ENDED
 ================================================== */
 
 /* ==================================================
-   06. OUR DEVELOPMENT PROCESS — RESPONSIVE
+   09. OUR DEVELOPMENT PROCESS — RESPONSIVE
 ================================================== */
 
 @media (max-width: 1023px) {
@@ -994,11 +947,11 @@
 }
 
 /* ==================================================
-   06. OUR DEVELOPMENT PROCESS — RESPONSIVE ENDED
+   09. OUR DEVELOPMENT PROCESS — RESPONSIVE ENDED
 ================================================== */
 
 /* ==================================================
-   07. WEBSITE PACKAGES RESPONSIVE STARTED
+   10. WEBSITE PACKAGES RESPONSIVE STARTED
 ================================================== */
 
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -1195,11 +1148,11 @@
 }
 
 /* ==================================================
-   07. WEBSITE PACKAGES RESPONSIVE ENDED
+   10. WEBSITE PACKAGES RESPONSIVE ENDED
 ================================================== */
 
 /* ==================================================
-   08. FREQUENTLY ASKED QUESTIONS — RESPONSIVE
+   11. FREQUENTLY ASKED QUESTIONS — RESPONSIVE
 ================================================== */
 
 /* TABLET */
@@ -1277,11 +1230,11 @@
 }
 
 /* ==================================================
-   08. FREQUENTLY ASKED QUESTIONS — RESPONSIVE ENDED
+   11. FREQUENTLY ASKED QUESTIONS — RESPONSIVE ENDED
 ================================================== */
 
 /* ==================================================
-   09. LATEST INSIGHTS & TIPS RESPONSIVE STARTED
+   12. LATEST INSIGHTS & TIPS RESPONSIVE STARTED
 ================================================== */
 
 /* TABLET */
@@ -1387,11 +1340,11 @@
 }
 
 /* ==================================================
-   09. LATEST INSIGHTS & TIPS RESPONSIVE ENDED
+   12. LATEST INSIGHTS & TIPS RESPONSIVE ENDED
 ================================================== */
 
 /* ==================================================
-   10. CONTACT & PROJECT ENQUIRY RESPONSIVE STARTED
+   13. CONTACT & PROJECT ENQUIRY RESPONSIVE STARTED
 ================================================== */
 
 /* TABLET */
@@ -1501,7 +1454,7 @@
 }
 
 /* ==================================================
-   10. CONTACT & PROJECT ENQUIRY RESPONSIVE ENDED
+   13. CONTACT & PROJECT ENQUIRY RESPONSIVE ENDED
 ================================================== */
 
 /* ==================================================

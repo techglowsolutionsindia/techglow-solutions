@@ -104,10 +104,238 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* 01. HERO INTERACTIONS */
 
-  /* 02. WEBSITE SOLUTIONS */
+/* ==================================================
+   04–07. REUSABLE WEBSITE SHOWCASE CAROUSEL STARTED
+================================================== */
+
+document.querySelectorAll("[data-showcase-carousel]")
+  .forEach((carousel) => {
+
+    const track = carousel.querySelector(".showcase-track");
+    const prev = carousel.querySelector(".showcase-prev");
+    const next = carousel.querySelector(".showcase-next");
+    const dots = carousel.querySelector(".showcase-dots");
+
+    if (!track || !prev || !next || !dots) return;
+
+    const cards = Array.from(
+      track.querySelectorAll(".showcase-card")
+    );
+
+    if (!cards.length) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    let currentIndex = 0;
+    let maxIndex = 0;
+    let cardStep = 0;
+    let scrollFrame = null;
+
+    /* UPDATE NAVIGATION CONTROLS */
+
+    const updateControls = () => {
+
+      prev.disabled = currentIndex === 0;
+      next.disabled = currentIndex >= maxIndex;
+
+      dots.querySelectorAll(".showcase-dot")
+        .forEach((dot, index) => {
+
+          const isActive = index === currentIndex;
+
+          dot.classList.toggle("active", isActive);
+
+          if (isActive) {
+            dot.setAttribute("aria-current", "true");
+          } else {
+            dot.removeAttribute("aria-current");
+          }
+
+        });
+
+    };
+
+    /* MOVE TO SELECTED POSITION */
+
+    const goTo = (index, smooth = true) => {
+
+      currentIndex = Math.max(
+        0,
+        Math.min(index, maxIndex)
+      );
+
+      track.scrollTo({
+        left: currentIndex * cardStep,
+        behavior:
+          smooth && !reducedMotion.matches
+            ? "smooth"
+            : "instant"
+      });
+
+      updateControls();
+
+    };
+
+    /* GENERATE PAGINATION DOTS */
+
+    const createDots = () => {
+
+      dots.replaceChildren();
+
+      if (maxIndex === 0) return;
+
+      for (let index = 0; index <= maxIndex; index++) {
+
+        const dot = document.createElement("button");
+
+        dot.type = "button";
+        dot.className = "showcase-dot";
+
+        dot.setAttribute(
+          "aria-label",
+          `Go to carousel position ${index + 1}`
+        );
+
+        dot.setAttribute("aria-controls", track.id);
+
+        dot.addEventListener("click", () => {
+          goTo(index);
+        });
+
+        dots.appendChild(dot);
+
+      }
+
+    };
+
+    /* RESPONSIVE CAROUSEL CALCULATION */
+
+    const refreshCarousel = () => {
+
+      const gap = parseFloat(
+        getComputedStyle(track).columnGap
+      ) || 0;
+
+      const cardWidth =
+        cards[0].getBoundingClientRect().width;
+
+      if (!cardWidth || !track.clientWidth) return;
+
+      cardStep = cardWidth + gap;
+
+      const visibleCards = Math.max(
+        1,
+        Math.round(
+          (track.clientWidth + gap) / cardStep
+        )
+      );
+
+      maxIndex = Math.max(
+        0,
+        cards.length - visibleCards
+      );
+
+      const hasOverflow = maxIndex > 0;
+
+      prev.hidden = !hasOverflow;
+      next.hidden = !hasOverflow;
+      dots.hidden = !hasOverflow;
+
+      createDots();
+      goTo(currentIndex, false);
+
+    };
+
+    /* PREVIOUS AND NEXT BUTTONS */
+
+    prev.addEventListener("click", () => {
+      goTo(currentIndex - 1);
+    });
+
+    next.addEventListener("click", () => {
+      goTo(currentIndex + 1);
+    });
+
+    /* TOUCH SWIPE AND SCROLL SYNCHRONIZATION */
+
+    track.addEventListener("scroll", () => {
+
+      if (scrollFrame !== null) return;
+
+      scrollFrame = requestAnimationFrame(() => {
+
+        if (cardStep > 0) {
+
+          currentIndex = Math.max(
+            0,
+            Math.min(
+              Math.round(track.scrollLeft / cardStep),
+              maxIndex
+            )
+          );
+
+          updateControls();
+
+        }
+
+        scrollFrame = null;
+
+      });
+
+    }, { passive: true });
+
+    /* KEYBOARD NAVIGATION */
+
+    track.addEventListener("keydown", (event) => {
+
+      if (event.target !== track || maxIndex === 0) return;
+
+      switch (event.key) {
+
+        case "ArrowLeft":
+          event.preventDefault();
+          goTo(currentIndex - 1);
+          break;
+
+        case "ArrowRight":
+          event.preventDefault();
+          goTo(currentIndex + 1);
+          break;
+
+        case "Home":
+          event.preventDefault();
+          goTo(0);
+          break;
+
+        case "End":
+          event.preventDefault();
+          goTo(maxIndex);
+          break;
+
+      }
+
+    });
+
+    /* INITIALIZATION AND RESPONSIVE UPDATES */
+
+    refreshCarousel();
+
+    const resizeObserver = new ResizeObserver(() => {
+      refreshCarousel();
+    });
+
+    resizeObserver.observe(track);
+
+  });
 
 /* ==================================================
-   03. WEBSITE PACKAGES & MODALS STARTED
+   04–07. REUSABLE WEBSITE SHOWCASE CAROUSEL ENDED
+================================================== */
+
+/* ==================================================
+   10. WEBSITE PACKAGES & MODALS STARTED
 ================================================== */
 
 const packageData = {
@@ -417,11 +645,11 @@ if (packageModal && packageEnquiryModal && packageEnquiryForm) {
 }
 
 /* ==================================================
-   03. WEBSITE PACKAGES & MODALS ENDED
+   10. WEBSITE PACKAGES & MODALS ENDED
 ================================================== */
 
 /* ==================================================
-   04. FAQ ACCORDION STARTED
+   11. FAQ ACCORDION STARTED
 ================================================== */
 
 const faqItems = document.querySelectorAll(
@@ -473,11 +701,11 @@ faqItems.forEach((item) => {
 });
 
 /* ==================================================
-   04. FAQ ACCORDION ENDED
+   11. FAQ ACCORDION ENDED
 ================================================== */
 
 /* ==================================================
-   09. LATEST INSIGHTS & TIPS SECTION STARTED
+   12. LATEST INSIGHTS & TIPS SECTION STARTED
 ================================================== */
 
 const insightsTrack = document.querySelector("#insights .blog-slider-track");
@@ -578,11 +806,11 @@ if (insightsTrack && insightsPrev && insightsNext && insightsDots) {
 }
 
 /* ==================================================
-   09. LATEST INSIGHTS & TIPS SECTION ENDED
+   12. LATEST INSIGHTS & TIPS SECTION ENDED
 ================================================== */
 
 /* ==================================================
-   10. CONTACT & PROJECT ENQUIRY FORM STARTED
+   13. CONTACT & PROJECT ENQUIRY FORM STARTED
 ================================================== */
 
 const contactForm = document.getElementById("contactForm");
@@ -595,7 +823,7 @@ if (contactForm && contactFormMessage) {
 }
 
 /* ==================================================
-   10. CONTACT & PROJECT ENQUIRY FORM ENDED
+   13. CONTACT & PROJECT ENQUIRY FORM ENDED
 ================================================== */
 
 });

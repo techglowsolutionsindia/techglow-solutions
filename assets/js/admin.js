@@ -686,6 +686,7 @@ function renderEnquiries(enquiries) {
       const email = enquiry.email || "";
       const status = enquiry.status || "New";
       const cleanPhone = phone.replace(/\D/g, "");
+      const internationalPhone = phone.startsWith("+") ? cleanPhone : (cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone);
 
       const date = enquiry.createdAt
         ? new Date(enquiry.createdAt).toLocaleDateString("en-IN")
@@ -700,13 +701,13 @@ function renderEnquiries(enquiries) {
 
       const phoneButtons = cleanPhone
         ? `
-          <a class="call-btn" href="tel:${cleanPhone}">
+          <a class="call-btn" href="tel:+${internationalPhone}">
             Call
           </a>
 
           <a
             class="whatsapp-btn"
-            href="https://wa.me/91${cleanPhone}"
+            href="https://wa.me/${internationalPhone}"
             target="_blank"
 rel="noopener noreferrer"
           >

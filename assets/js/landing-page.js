@@ -7,6 +7,101 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+  /* SHARED HOMEPAGE ENQUIRY API */
+  const enquiryApiUrl = "https://techglow-solutions-api.onrender.com/api/contact";
+
+  function connectEnquiryForm(form, feedback, isPackage = false) {
+    let submitting = false;
+    const phone = form.elements.namedItem("phone");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const normalizePhone = (value) => value.replace(/[\s()-]/g, "");
+    const validPhone = (value) => /^\+[1-9]\d{7,14}$/.test(normalizePhone(value)) && (!normalizePhone(value).startsWith("+91") || /^\+91[6-9]\d{9}$/.test(normalizePhone(value)));
+    const update = () => {
+      phone.setCustomValidity(validPhone(phone.value) ? "" : "Enter a valid phone number including country code.");
+      if (submitButton) submitButton.disabled = submitting || !form.checkValidity();
+    };
+    phone.addEventListener("focus", () => {
+      if (!phone.value.trim()) phone.value = "+91 ";
+      if (phone.value === "+91 ") requestAnimationFrame(() => {
+        if (document.activeElement === phone && phone.value === "+91 ") phone.setSelectionRange(phone.value.length, phone.value.length);
+      });
+    });
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    form.addEventListener("reset", () => queueMicrotask(update));
+    update();
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submitting || !form.reportValidity()) return;
+      const fields = new FormData(form);
+      const value = (key) => String(fields.get(key) || "").trim();
+      const payload = {
+        name: value("fullName"),
+        phone: normalizePhone(value("phone")),
+        email: value("email"),
+        businessName: value("businessName"),
+        enquiryType: isPackage ? "Package" : "General",
+        message: value(isPackage ? "requirements" : "message"),
+        source: "TechGlow Solutions Website"
+      };
+      if (isPackage) Object.assign(payload, {
+        packageName: value("package"),
+        preferredDate: value("preferredDate"),
+        preferredTime: value("preferredTime"),
+        communicationMethod: value("communicationMethod")
+      });
+      const show = (message, state) => {
+        feedback.classList.remove("form-success", "form-error");
+        if (state) feedback.classList.add(state);
+        feedback.textContent = message;
+      };
+      if (!validPhone(payload.phone)) {
+        show("Please enter a valid phone number including country code.", "form-error");
+        return;
+      }
+      if (isPackage && !payload.communicationMethod) {
+        show("Please select your preferred communication method.", "form-error");
+        return;
+      }
+      const button = form.querySelector('button[type="submit"]');
+      const dialog = form.closest("dialog");
+      const preventClose = (event) => event.preventDefault();
+      const closeButtons = dialog ? [...dialog.querySelectorAll("[data-enquiry-close]")] : [];
+      submitting = true;
+      if (button) button.disabled = true;
+      closeButtons.forEach((item) => item.disabled = true);
+      dialog?.addEventListener("cancel", preventClose);
+      form.setAttribute("aria-busy", "true");
+      show("Submitting your enquiry. Please wait...", "");
+      try {
+        const response = await fetch(enquiryApiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json().catch(() => null);
+        if (!response.ok || data?.success !== true) {
+          show(data?.message || "Unable to submit your enquiry. Please try again later.", "form-error");
+          return;
+        }
+        form.reset();
+        if (isPackage) form.elements.namedItem("package").value = payload.packageName;
+        show(isPackage
+          ? "Enquiry received successfully. Your consultation schedule is subject to confirmation."
+          : "Thank you! Your project enquiry has been received successfully.", "form-success");
+      } catch (error) {
+        show("Unable to confirm submission. Please check your connection before trying again.", "form-error");
+      } finally {
+        submitting = false;
+        update();
+        closeButtons.forEach((item) => item.disabled = false);
+        dialog?.removeEventListener("cancel", preventClose);
+        form.removeAttribute("aria-busy");
+      }
+    });
+  }
+
+
   /* 01. HERO INTERACTIONS */
 
   /* 02. WEBSITE SOLUTIONS */
@@ -258,6 +353,7 @@ if (packageModal && packageEnquiryModal && packageEnquiryForm) {
 
     packageEnquiryForm.reset();
     enquiryMessage.textContent = "";
+    enquiryMessage.classList.remove("form-success", "form-error");
 
     enquiryPackage.value = selectedPackage;
 
@@ -316,16 +412,7 @@ if (packageModal && packageEnquiryModal && packageEnquiryForm) {
 
   });
 
-  // Prevent submission until backend integration is complete
-
-  packageEnquiryForm.addEventListener("submit", (event) => {
-
-    event.preventDefault();
-
-    enquiryMessage.textContent =
-      "Enquiry submission is not available yet.";
-
-  });
+  connectEnquiryForm(packageEnquiryForm, enquiryMessage, true);
 
 }
 
@@ -503,16 +590,7 @@ const contactFormMessage = document.getElementById("formMessage");
 
 if (contactForm && contactFormMessage) {
 
-  // Prevent submission until backend integration is complete
-
-  contactForm.addEventListener("submit", (event) => {
-
-    event.preventDefault();
-
-    contactFormMessage.textContent =
-      "Enquiry submission is not available yet.";
-
-  });
+  connectEnquiryForm(contactForm, contactFormMessage, false);
 
 }
 

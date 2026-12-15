@@ -362,7 +362,7 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
     const body = req.body || {};
 
     const name = normalize(body.name);
-    const phone = normalize(body.phone);
+    const phone = normalize(body.phone).replace(/[\s()-]/g, "");
     const email = normalize(body.email);
     const message = normalize(body.message);
     const source = normalize(body.source);
@@ -387,10 +387,10 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
       });
     }
 
-    if (!/^[0-9]{10}$/.test(phone)) {
+    if (!/^[0-9]{10}$/.test(phone) && (!/^\+[1-9]\d{7,14}$/.test(phone) || (phone.startsWith("+91") && !/^\+91[6-9]\d{9}$/.test(phone)))) {
       return res.status(400).json({
         success: false,
-        message: "Please enter a valid 10-digit phone number",
+        message: "Please enter a valid phone number including country code",
       });
     }
 

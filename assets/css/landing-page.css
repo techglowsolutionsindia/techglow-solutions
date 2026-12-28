@@ -761,23 +761,34 @@ overflow: hidden;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+gap: 2px;
   margin-top: 6px;
 }
 
 .showcase-dot {
-  width: 12px;
-  height: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--color-accent-pale);
+  background: transparent;
   cursor: pointer;
+}
+
+.showcase-dot::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent-pale);
   transition: background var(--transition-normal);
 }
 
-.showcase-dot.active,
-.showcase-dot:hover {
+.showcase-dot.active::before,
+.showcase-dot:hover::before {
   background: var(--color-accent-strong);
 }
 
@@ -2568,23 +2579,34 @@ body.package-modal-open {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 2px;
   margin-top: 8px;
 }
 
 #insights .blog-dot {
-  width: 11px;
-  height: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+width: 32px;
+height: 32px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--color-accent-pale);
+  background: transparent;
   cursor: pointer;
+}
+
+#insights .blog-dot::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-accent-pale);
   transition: background var(--transition-normal);
 }
 
-#insights .blog-dot.active,
-#insights .blog-dot:hover {
+#insights .blog-dot.active::before,
+#insights .blog-dot:hover::before {
   background: var(--color-accent-strong);
 }
 
@@ -2919,4 +2941,17 @@ body.package-modal-open {
    13. CONTACT & PROJECT ENQUIRY SECTION ENDED
 ================================================== */
 
+/* Website Showcase Card Actions */
 
+.showcase-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.showcase-card-actions > .showcase-demo-btn {
+  margin: 0;
+  width: auto;
+}

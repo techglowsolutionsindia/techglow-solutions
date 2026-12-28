@@ -713,10 +713,10 @@
     width: 100%;
   }
 
-  .showcase-dot {
-    width: 10px;
-    height: 10px;
-  }
+.showcase-dot::before {
+  width: 10px;
+  height: 10px;
+}
 
 }
 
@@ -1324,14 +1324,14 @@
     padding: 6px 8px;
   }
 
-  #insights .blog-dots {
-    gap: 7px;
-  }
+#insights .blog-dots {
+  gap: 2px;
+}
 
-  #insights .blog-dot {
-    width: 9px;
-    height: 9px;
-  }
+#insights .blog-dot::before {
+  width: 9px;
+  height: 9px;
+}
 
   .insights-cta {
     width: 100%;

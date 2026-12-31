@@ -2945,13 +2945,24 @@ height: 32px;
 
 .showcase-card-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 8px;
   margin-top: auto;
 }
 
 .showcase-card-actions > .showcase-demo-btn {
-  margin: 0;
+  flex: 1 1 0;
+  min-width: 0;
   width: auto;
+  margin: 0;
+  justify-content: center;
+  white-space: nowrap;
+  text-align: center;
+  box-sizing: border-box;
 }

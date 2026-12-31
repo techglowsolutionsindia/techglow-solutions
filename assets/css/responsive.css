@@ -615,13 +615,50 @@
    04–07. WEBSITE SHOWCASE — RESPONSIVE STYLES
 ================================================== */
 
-/* TABLET */
+/* Shared showcase card structure.
+   Keeps paired cards aligned and lets card content grow naturally. */
 
-@media (min-width: 768px) and (max-width: 1023px) {
+.showcase-track {
+  align-items: stretch;
+}
+
+.showcase-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: auto;
+}
+
+.showcase-card-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.showcase-card-content h3,
+.showcase-card-content p {
+  overflow-wrap: break-word;
+}
+
+.showcase-demo-btn {
+  margin-top: auto;
+}
+
+/* Prevent carousel controls from reducing the usable card width. */
+.showcase-carousel {
+  min-width: 0;
+}
+
+/* COMPACT LAPTOP — 1024px TO 1199px
+   Two cards provide comfortable reading width without
+   changing the three-card desktop presentation. */
+
+@media (min-width: 1024px) and (max-width: 1199px) {
 
   .showcase-section.section-full {
     min-height: auto;
-    padding-block: 48px;
+    padding-block: clamp(48px, 5vw, 64px);
   }
 
   .showcase-carousel {
@@ -634,10 +671,64 @@
 
   .showcase-card {
     flex: 0 0 calc((100% - 20px) / 2);
+    min-width: 0;
   }
 
   .showcase-title {
-    font-size: 3.2rem;
+    font-size: clamp(2.8rem, 3.4vw, 3.4rem);
+  }
+
+  .showcase-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+}
+
+/* TABLET — 768px TO 1023px */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  .showcase-section.section-full {
+    min-height: auto;
+    padding-block: 48px;
+  }
+
+  .showcase-heading {
+    margin-bottom: 28px;
+  }
+
+  .showcase-title {
+    gap: 12px;
+    font-size: clamp(2.8rem, 4.2vw, 3.2rem);
+  }
+
+  .showcase-carousel {
+    padding-inline: 44px;
+  }
+
+  .showcase-track {
+    gap: 20px;
+  }
+
+  .showcase-card {
+    flex: 0 0 calc((100% - 20px) / 2);
+    min-width: 0;
+  }
+
+  .showcase-card-content {
+    padding: 18px 16px 20px;
+    gap: 12px;
+  }
+
+  .showcase-card-content h3 {
+    font-size: clamp(1.8rem, 2.2vw, 2.1rem);
+    line-height: 1.3;
+  }
+
+  .showcase-card-content p {
+    font-size: 1.4rem;
+    line-height: 1.6;
   }
 
   .showcase-arrow {
@@ -645,9 +736,13 @@
     height: 36px;
   }
 
+  .showcase-demo-btn {
+    min-height: 44px;
+  }
+
 }
 
-/* MOBILE */
+/* MOBILE — 767px AND BELOW */
 
 @media (max-width: 767px) {
 
@@ -663,11 +758,13 @@
   .showcase-title {
     gap: 10px;
     font-size: clamp(2.2rem, 5vw, 2.8rem);
+    line-height: 1.2;
   }
 
   .showcase-title-icon {
     width: 40px;
     height: 40px;
+    flex: 0 0 40px;
   }
 
   .showcase-title-icon svg {
@@ -677,10 +774,11 @@
 
   .showcase-description {
     font-size: 1.4rem;
+    line-height: 1.65;
   }
 
   .showcase-carousel {
-    padding-inline: 30px;
+    padding-inline: 34px;
   }
 
   .showcase-track {
@@ -689,19 +787,45 @@
 
   .showcase-card {
     flex: 0 0 100%;
+    min-width: 0;
   }
 
   .showcase-card-content {
-    padding: 14px 12px 16px;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px 14px 18px;
+  }
+
+  .showcase-category {
+    align-self: flex-start;
+    max-width: 100%;
+    line-height: 1.4;
   }
 
   .showcase-card-content h3 {
     font-size: 2rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .showcase-card-content p {
+    font-size: 1.4rem;
+    line-height: 1.6;
+  }
+
+  .showcase-demo-btn {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+    margin-top: 12px;
   }
 
   .showcase-arrow {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 32px;
   }
 
   .showcase-arrow svg {
@@ -709,14 +833,122 @@
     height: 16px;
   }
 
-  .showcase-demo-btn {
-    width: 100%;
+  .showcase-dots {
+    gap: 6px;
+    margin-top: 18px;
   }
 
-.showcase-dot::before {
-  width: 10px;
-  height: 10px;
+  .showcase-dot::before {
+    width: 10px;
+    height: 10px;
+  }
+
 }
+
+/* SMALL MOBILE — 480px AND BELOW */
+
+@media (max-width: 480px) {
+
+  .showcase-section.section-full {
+    padding-block: 32px;
+  }
+
+  .showcase-heading {
+    margin-bottom: 22px;
+  }
+
+  .showcase-title {
+    gap: 8px;
+    font-size: clamp(2.1rem, 6.2vw, 2.6rem);
+  }
+
+  .showcase-title-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .showcase-title-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .showcase-carousel {
+    padding-inline: 28px;
+  }
+
+  .showcase-track {
+    gap: 14px;
+  }
+
+  .showcase-card-content {
+    padding: 14px 12px 16px;
+  }
+
+  .showcase-card-content h3 {
+    font-size: 1.85rem;
+  }
+
+  .showcase-card-content p {
+    font-size: 1.35rem;
+  }
+
+  .showcase-arrow {
+    width: 26px;
+    height: 30px;
+  }
+
+}
+
+/* EXTRA SMALL MOBILE — 360px AND BELOW */
+
+@media (max-width: 360px) {
+
+  .showcase-carousel {
+    padding-inline: 24px;
+  }
+
+  .showcase-title {
+    font-size: 2rem;
+  }
+
+  .showcase-card-content {
+    padding-inline: 11px;
+  }
+
+  .showcase-card-content h3 {
+    font-size: 1.75rem;
+  }
+
+  .showcase-category {
+    font-size: 1.15rem;
+  }
+
+  .showcase-arrow {
+    width: 24px;
+    height: 28px;
+  }
+
+}
+
+/* Keep the browser's hidden state effective even if a component
+   stylesheet assigns display to carousel controls. */
+
+.showcase-arrow[hidden],
+.showcase-dots[hidden] {
+  display: none !important;
+}
+
+/* Respect reduced-motion preferences for showcase cards and controls. */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .showcase-card,
+  .showcase-arrow,
+  .showcase-demo-btn {
+    scroll-behavior: auto;
+    transition: none;
+  }
 
 }
 

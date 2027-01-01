@@ -118,13 +118,23 @@
 
   </div>
 
-  <!-- COPYRIGHT AND LEGAL LINKS -->
+
+  <!-- COPYRIGHT, ADMIN LOGIN AND LEGAL LINKS -->
   <div class="container footer-bottom">
 
+    <!-- COPYRIGHT -->
     <p class="footer-copyright">
       &copy; 2026 TechGlow Solutions. All Rights Reserved.
     </p>
 
+    <!-- ADMIN LOGIN -->
+    <div class="footer-admin-login">
+      <a href="admin-login.html" aria-label="Admin Login">
+        Admin Login
+      </a>
+    </div>
+
+    <!-- LEGAL NAVIGATION -->
     <nav aria-label="Legal navigation">
       <ul class="footer-legal-links">
         <li><a href="privacy-policy.html">Privacy Policy</a></li>

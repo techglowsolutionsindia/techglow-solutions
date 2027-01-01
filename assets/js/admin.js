@@ -803,6 +803,12 @@ rel="noopener noreferrer"
               >
                 ${closedDisabled ? "Closed ✓" : "Closed"}
               </button>
+              <button
+  class="delete-chat-btn"
+  onclick="deleteEnquiry('${enquiry._id}')"
+>
+  Delete
+</button>
             </div>
           </td>
         </tr>
@@ -841,6 +847,72 @@ const data = await response.json();
     }
   } catch (error) {
     showDashboardMessage("Server error while updating status.", "red");
+  }
+}
+
+/* =========================================================
+   PURPOSE:
+   Delete a customer project enquiry from MongoDB
+   and report the actual API error when deletion fails
+========================================================= */
+
+async function deleteEnquiry(id) {
+  if (!confirm("Are you sure you want to delete this enquiry?")) {
+    return;
+  }
+
+  const token = sessionStorage.getItem("techglowAdminToken");
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/enquiries/${id}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (handleExpiredSession(response)) return;
+
+    const responseText = await response.text();
+
+    let data;
+
+    try {
+      data = JSON.parse(responseText);
+    } catch (error) {
+      console.error("Delete enquiry: Invalid server response.", {
+        status: response.status,
+        response: responseText,
+      });
+
+      showDashboardMessage(
+        `Server returned an invalid response (HTTP ${response.status}).`,
+        "red"
+      );
+      return;
+    }
+
+    if (response.ok && data.success) {
+      showDashboardMessage("Enquiry deleted successfully.", "green");
+      loadEnquiries();
+    } else {
+      console.error("Delete enquiry failed:", {
+        status: response.status,
+        response: data,
+      });
+
+      showDashboardMessage(
+        data.message || `Deletion failed (HTTP ${response.status}).`,
+        "red"
+      );
+    }
+  } catch (error) {
+    console.error("Delete enquiry request error:", error);
+
+    showDashboardMessage(
+      "Unable to communicate with the backend server.",
+      "red"
+    );
   }
 }
 

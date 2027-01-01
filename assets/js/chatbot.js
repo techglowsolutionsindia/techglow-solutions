@@ -16,7 +16,12 @@
    Later replace with your Render backend URL, example:
    const CHATBOT_API_BASE_URL = "https://techglow-solutions.onrender.com";
 */
-const CHATBOT_API_BASE_URL = "http://localhost:5000";
+/* =========================================================
+   PURPOSE:
+   Connect the chatbot to the deployed TechGlow backend on Render
+========================================================= */
+
+const CHATBOT_API_BASE_URL = "https://techglow-solutions-api.onrender.com";
 
 const chatbotToggle = document.getElementById("chatbotToggle");
 const chatbotBox = document.getElementById("chatbotBox");
@@ -138,81 +143,111 @@ function getTypingDelay(message) {
   );
 }
 
+
 /* =========================================================
    PURPOSE:
    TechGlow FAQ answers
+   IMPORTANT:
+   Keep specific customer-intent FAQs before general FAQs
 ========================================================= */
 
 const chatbotFAQs = [
   {
     keywords: [
-      "hello",
-      "hi",
-      "hey",
-      "good morning",
-      "good afternoon",
-      "good evening",
-      "namaste",
+      "hello", "hi", "hey", "good morning",
+      "good afternoon", "good evening", "namaste",
     ],
     answer:
-      "Hello 👋 Welcome to TechGlow Solutions. I can help you with website design, development, pricing, packages, timeline, and project enquiry.",
+      "Hello 👋 Welcome to TechGlow Solutions! How can I help you today?",
   },
 
   {
     keywords: [
-      "your name",
-      "what is your name",
-      "who are you",
-      "who is this",
-      "assistant",
-      "bot",
+      "your name", "what is your name", "who are you",
+      "who is this", "assistant", "bot",
     ],
     answer:
       "I'm Alex from TechGlow Support. I can guide you about our web development services, packages, project process, and how to start your website project.",
   },
 
+  // NEW WEBSITE PROJECT ENQUIRY
   {
     keywords: [
-      "service",
-      "services",
-      "what do you do",
-      "what you do",
-      "provide",
-      "offer",
+      "need a website", "need website", "start project",
+      "new project", "create website", "build website",
+      "start", "requirement",
     ],
     answer:
-      "TechGlow Solutions provides website design, website development, responsive layouts, landing pages, business websites, portfolio websites, UI design, basic SEO setup, contact forms, and website support.",
+      "Great! We'd be happy to help you create a website. Please share your business type, website requirements, preferred pages, and any features you need. You can also share your WhatsApp number so our team can contact you.",
   },
 
+  // WEBSITE REDESIGN
   {
     keywords: [
-      "website",
-      "web design",
-      "web development",
-      "business website",
-      "company website",
+      "redesign a website", "website redesign", "redesign",
+      "revamp", "old website", "existing website",
+      "improve website",
+    ],
+    answer:
+      "Yes, we can redesign or improve an existing website by updating its layout, colours, typography, mobile responsiveness, loading speed, sections, and conversion flow. Please share your current website URL so we can understand your requirements.",
+  },
+
+  // WEBSITE SPEED OPTIMIZATION
+  {
+    keywords: [
+      "speed optimization", "website speed",
+      "speed up website", "slow website",
+      "loading speed", "page speed",
+      "performance optimization",
+    ],
+    answer:
+      "Yes, we can help improve website performance and loading speed. This may include image optimization, CSS and JavaScript improvements, reducing unnecessary resources, and improving page loading performance. The exact work depends on your existing website.",
+  },
+
+  // WEBSITE MAINTENANCE
+  {
+    keywords: [
+      "website maintenance", "maintenance",
+      "website support", "support",
+      "website update", "website changes",
+      "after support",
+    ],
+    answer:
+      "We provide website maintenance and support based on the project requirements. This can include content updates, minor design changes, bug fixes, technical assistance, and ongoing improvements.",
+  },
+
+  // WEBSITE PRICING
+  {
+    keywords: [
+      "website pricing", "website price",
+      "price", "pricing", "cost", "rate",
+      "charges", "package", "packages",
+      "budget", "quotation", "quote", "estimate",
+    ],
+    answer:
+      "Website pricing depends on the number of pages, design complexity, features, forms, animations, and backend requirements. Share your project details and our team will recommend a suitable package and provide a quotation.",
+  },
+
+  // SERVICES
+  {
+    keywords: [
+      "our services", "service", "services",
+      "what do you do", "what you do",
+      "provide", "offer",
+    ],
+    answer:
+      "TechGlow Solutions provides website design, website development, responsive layouts, landing pages, business websites, portfolio websites, UI design, basic SEO setup, contact forms, website speed optimization, and website maintenance.",
+  },
+
+  // GENERAL WEBSITE INFORMATION
+  {
+    keywords: [
+      "website", "web design", "web development",
+      "business website", "company website",
       "portfolio website",
     ],
     answer:
       "Yes, we build modern, professional, mobile-friendly websites for businesses, startups, service providers, personal brands, and local companies.",
-  },
-
-  {
-    keywords: [
-      "price",
-      "pricing",
-      "cost",
-      "rate",
-      "charges",
-      "package",
-      "packages",
-      "budget",
-      "quotation",
-      "quote",
-      "estimate",
-    ],
-    answer:
-      "Website pricing depends on the number of pages, design complexity, features, forms, animations, and backend requirement. You can share your project details and our team will provide a suitable quotation.",
   },
 
   {
@@ -224,17 +259,13 @@ const chatbotFAQs = [
   {
     keywords: ["premium package", "premium", "professional package"],
     answer:
-      "Our Advanced package is suitable for growing businesses that need more sections, better design, lead forms, project showcase, FAQs, and stronger conversion-focused layout.",
+      "Our Advanced package is suitable for growing businesses that need more sections, better design, lead forms, project showcase, FAQs, and a stronger conversion-focused layout.",
   },
 
   {
     keywords: [
-      "process",
-      "work process",
-      "your process",
-      "how you work",
-      "steps",
-      "website process",
+      "process", "work process", "your process",
+      "how you work", "steps", "website process",
       "development process",
     ],
     answer:
@@ -249,13 +280,8 @@ const chatbotFAQs = [
 
   {
     keywords: [
-      "timeline",
-      "time",
-      "how many days",
-      "how long",
-      "delivery",
-      "complete",
-      "finish",
+      "timeline", "time", "how many days",
+      "how long", "delivery", "complete", "finish",
     ],
     answer:
       "Timeline depends on the project size. A basic website may take a few days, while advanced or premium websites may take longer depending on content, design, features, and revisions.",
@@ -275,12 +301,8 @@ const chatbotFAQs = [
 
   {
     keywords: [
-      "contact form",
-      "form",
-      "lead form",
-      "enquiry form",
-      "email",
-      "mail",
+      "contact form", "form", "lead form",
+      "enquiry form", "email", "mail",
     ],
     answer:
       "Yes, we can add contact forms and enquiry forms. Depending on the project, enquiries can be sent to email and also stored in an admin dashboard.",
@@ -288,13 +310,8 @@ const chatbotFAQs = [
 
   {
     keywords: [
-      "admin",
-      "dashboard",
-      "backend",
-      "database",
-      "mongodb",
-      "node",
-      "express",
+      "admin", "dashboard", "backend", "database",
+      "mongodb", "node", "express",
     ],
     answer:
       "Yes, we can build backend features such as admin dashboard, enquiry management, database storage, status updates, search, filters, and export options based on your requirement.",
@@ -302,13 +319,8 @@ const chatbotFAQs = [
 
   {
     keywords: [
-      "ecommerce",
-      "e-commerce",
-      "online store",
-      "shopping",
-      "cart",
-      "payment",
-      "products",
+      "ecommerce", "e-commerce", "online store",
+      "shopping", "cart", "payment", "products",
     ],
     answer:
       "Yes, e-commerce website features can be discussed. Product listing, cart, payment integration, order flow, and admin management depend on the required setup.",
@@ -322,30 +334,8 @@ const chatbotFAQs = [
 
   {
     keywords: [
-      "redesign",
-      "revamp",
-      "old website",
-      "existing website",
-      "improve website",
-    ],
-    answer:
-      "Yes, we can redesign or improve an existing website by updating layout, colors, typography, mobile responsiveness, speed, sections, and conversion flow.",
-  },
-
-  {
-    keywords: ["maintenance", "support", "update", "changes", "after support"],
-    answer:
-      "Website maintenance and support can be provided based on the project. We can help with small updates, content changes, bug fixes, and improvements.",
-  },
-
-  {
-    keywords: [
-      "hosting",
-      "domain",
-      "netlify",
-      "render",
-      "deployment",
-      "server",
+      "hosting", "domain", "netlify", "render",
+      "deployment", "server",
     ],
     answer:
       "We can guide you with domain, hosting, deployment, frontend hosting, backend hosting, and basic setup depending on your website requirement.",
@@ -353,41 +343,26 @@ const chatbotFAQs = [
 
   {
     keywords: [
-      "start",
-      "start project",
-      "project",
-      "new project",
-      "requirement",
-      "need website",
-      "create website",
-      "build website",
-    ],
-    answer:
-      "Great. Please share your website requirement, business type, number of pages, and preferred features. You can also share your WhatsApp number so our team can contact you.",
-  },
-
-  {
-    keywords: [
-      "contact",
-      "call",
-      "phone",
-      "whatsapp",
-      "message",
-      "talk",
-      "connect",
+      "contact", "call", "phone", "whatsapp",
+      "message", "talk", "connect",
     ],
     answer:
       "You can share your WhatsApp number here, and our team will contact you shortly to discuss your website requirement.",
   },
 ];
 
+/* =========================================================
+   PURPOSE:
+   Display chatbot quick replies in customer journey order
+========================================================= */
+
 const quickReplies = [
-  "Website pricing",
+  "Need a website",
+  "Redesign a website",
+  "Speed optimization",
+  "Website maintenance",
   "Our services",
-  "Project timeline",
-  "Need website",
-  "Admin dashboard",
-  "SEO setup",
+  "Website pricing",
 ];
 
 /* =========================================================
@@ -451,8 +426,21 @@ if (chatbotInput) {
   });
 }
 
-if (chatbotMessages) {
-  restoreChatSession();
+  /* =========================================================
+    PURPOSE:
+    Restore chatbot session or display the initial welcome message
+  ========================================================= */
+
+  if (chatbotMessages) {
+    restoreChatSession();
+
+    // Show welcome message only when no previous conversation exists.
+    if (chatbotMessages.children.length === 0) {
+      addMessage(
+        "Hello 👋 Welcome to TechGlow Solutions! How can I help you today?",
+        "bot-message"
+      );
+    }
 
   if (leadSubmitted && !postSubmitActionsDismissed) {
     showPostSubmitActions();
@@ -506,9 +494,11 @@ function handleUserMessage(customText = "") {
   }, typingDelay);
 }
 
+
 /* =========================================================
    PURPOSE:
-   Match customer question with predefined FAQ answers
+   Match customer questions with predefined FAQ answers
+   and trigger WhatsApp lead capture when appropriate
 ========================================================= */
 
 function getBotReply(userText) {
@@ -530,14 +520,11 @@ function getBotReply(userText) {
   });
 
   if (matchedFAQ) {
+    // Trigger lead capture only for project enquiries
+    // or explicit requests to contact the team.
     const shouldAskWhatsapp =
-      /\bcontact\b/i.test(message) ||
-      /\bcall\b/i.test(message) ||
-      /\bwhatsapp\b/i.test(message) ||
-      message.includes("need website") ||
-      message.includes("start project") ||
-      message.includes("create website") ||
-      message.includes("build website");
+      /\b(need a website|need website|start project|new project|create website|build website)\b/i.test(message) ||
+      /\b(contact|call|whatsapp)\b/i.test(message);
 
     return {
       answer: matchedFAQ.answer,

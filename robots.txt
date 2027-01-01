@@ -1,4 +1,6 @@
+# TechGlow Solutions V2.0 - Search Engine Crawling Rules
+
 User-agent: *
 Allow: /
 
-Sitemap: https://techglowsolutionsindia.github.io/techglow-solutions/sitemap.xml
+Sitemap: https://techglowsolutions.in/sitemap.xml

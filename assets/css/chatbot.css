@@ -128,7 +128,7 @@
   background:
     radial-gradient(
       circle at top right,
-      rgba(249, 115, 22, 0.28),
+      rgba(113, 56, 232, 0.30),
       transparent 34%
     ),
     linear-gradient(135deg, #071a2f 0%, #102a43 55%, #06172e 100%);
@@ -149,7 +149,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 122, 26, 0.7),
+    rgba(147, 51, 234, 0.7),
     transparent
   );
 }
@@ -164,13 +164,55 @@
   margin-bottom: 2px;
 }
 
+/* ==========================================
+   CHATBOT ONLINE STATUS - BRIGHT PULSE
+========================================== */
+
 .chatbot-status::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.16);
+  background: #4ade80;
+  box-shadow:
+    0 0 0 3px rgba(74, 222, 128, 0.22),
+    0 0 10px rgba(74, 222, 128, 0.55);
+  animation: chatbotOnlinePulse 1.8s ease-in-out infinite;
+}
+
+/* Smooth, visible pulse animation */
+@keyframes chatbotOnlinePulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+box-shadow:
+  0 0 0 2px rgba(74, 222, 128, 0.22),
+  0 0 5px rgba(74, 222, 128, 0.45);
+  }
+
+50% {
+  transform: scale(1.12);
+  opacity: 1;
+  box-shadow:
+    0 0 0 3px rgba(134, 239, 172, 0.25),
+    0 0 6px rgba(74, 222, 128, 0.50);
+}
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+box-shadow:
+  0 0 0 2px rgba(74, 222, 128, 0.22),
+  0 0 5px rgba(74, 222, 128, 0.45);
+  }
+}
+
+/* Respect reduced-motion accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .chatbot-status::before {
+    animation: none;
+  }
 }
 
 .chatbot-header h3 {
@@ -197,7 +239,8 @@
 }
 
 .chatbot-close:hover {
-  background: #ff7a1a;
+  background: #7138e8;
+  border-color: #9333ea;
   transform: rotate(90deg);
 }
 
@@ -248,11 +291,11 @@
 }
 
 .user-message {
-  background: linear-gradient(135deg, #1d4ed8, #1455e8);
+  background: linear-gradient(135deg, #7138e8, #9333ea);
   color: #ffffff;
   margin-left: auto;
   border-bottom-right-radius: 5px;
-  box-shadow: 0 12px 26px rgba(29, 78, 216, 0.22);
+  box-shadow: 0 12px 26px rgba(113, 56, 232, 0.22);
 }
 
 /*-----------------------------------*\
@@ -328,9 +371,9 @@
 }
 
 .quick-replies button:hover {
-  background: #ff7a1a;
+  background: #7138e8;
   color: #ffffff;
-  border-color: #ff7a1a;
+  border-color: #7138e8;
   transform: translateY(-2px);
 }
 
@@ -440,4 +483,58 @@
   visibility: hidden;
   transform: scale(0.85);
   pointer-events: none;
+}
+
+
+/* ==========================================
+   TECHGLOW CHATBOT - VISUAL REFINEMENTS
+========================================== */
+
+.chatbot-toggle {
+  background: linear-gradient(135deg, #7138e8, #9333ea);
+  color: #ffffff;
+  width: 60px;
+  height: 60px;
+  box-shadow:
+    0 12px 30px rgba(113, 56, 232, 0.35),
+    0 0 0 7px rgba(113, 56, 232, 0.12);
+}
+
+.chatbot-toggle:hover {
+  box-shadow:
+    0 16px 35px rgba(113, 56, 232, 0.42),
+    0 0 0 9px rgba(113, 56, 232, 0.14);
+}
+
+.chatbot-toggle svg {
+  width: 29px;
+  height: 29px;
+  display: block;
+}
+
+.chatbot-box {
+  width: 350px;
+  max-width: calc(100vw - 32px);
+}
+
+.chatbot-input-area button {
+  background: linear-gradient(135deg, #7138e8, #9333ea);
+  box-shadow: 0 8px 20px rgba(113, 56, 232, 0.25);
+}
+
+.chatbot-input-area button:hover {
+  box-shadow: 0 12px 25px rgba(113, 56, 232, 0.35);
+}
+
+.chatbot-input-area input:focus {
+  border-color: #7138e8;
+  box-shadow: 0 0 0 4px rgba(113, 56, 232, 0.10);
+}
+
+@media (max-width: 480px) {
+  .chatbot-box {
+    width: calc(100vw - 24px);
+    max-width: 350px;
+    right: 12px;
+  }
 }

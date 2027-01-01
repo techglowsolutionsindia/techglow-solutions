@@ -25,9 +25,9 @@ const chatbotMessages = document.getElementById("chatbotMessages");
 const chatbotInput = document.getElementById("chatbotInput");
 const chatbotSend = document.getElementById("chatbotSend");
 
-const MIN_TYPING_DELAY = 900;
-const MAX_TYPING_DELAY = 2400;
-const TYPING_SPEED_PER_CHARACTER = 18;
+const MIN_TYPING_DELAY = 3500;
+const MAX_TYPING_DELAY = 12000;
+const TYPING_SPEED_PER_CHARACTER = 35;
 
 const BOT_REPLY_DELAY = 1200;
 
@@ -35,10 +35,102 @@ let botIsTyping = false;
 let waitingForWhatsapp = false;
 let leadSubmitted = false;
 let lastUnansweredQuestion = "";
+let postSubmitActionsDismissed = false;
+
+
+/* =========================================================
+   PURPOSE:
+   Save and restore chatbot conversation using sessionStorage
+========================================================= */
+
+const CHATBOT_SESSION_KEY = "techglow_chatbot_session";
+
+function saveChatSession() {
+  if (!chatbotMessages) return;
+
+  const messages = Array.from(
+    chatbotMessages.querySelectorAll(".bot-message, .user-message")
+  ).map((message) => ({
+    text: message.textContent,
+    className: message.classList.contains("user-message")
+      ? "user-message"
+      : message.classList.contains("lead-confirmation")
+        ? "bot-message lead-confirmation"
+        : "bot-message"
+  }));
+
+const sessionData = {
+  messages,
+  waitingForWhatsapp,
+  leadSubmitted,
+  lastUnansweredQuestion,
+  postSubmitActionsDismissed
+};
+
+  try {
+    sessionStorage.setItem(
+      CHATBOT_SESSION_KEY,
+      JSON.stringify(sessionData)
+    );
+  } catch (error) {
+    console.warn("Unable to save chatbot session:", error);
+  }
+}
+
+function restoreChatSession() {
+  if (!chatbotMessages) return;
+
+  try {
+    const savedSession = sessionStorage.getItem(CHATBOT_SESSION_KEY);
+
+    if (!savedSession) return;
+
+    const sessionData = JSON.parse(savedSession);
+
+    if (!sessionData || !Array.isArray(sessionData.messages)) return;
+
+waitingForWhatsapp = Boolean(sessionData.waitingForWhatsapp);
+leadSubmitted = Boolean(sessionData.leadSubmitted);
+lastUnansweredQuestion =
+  typeof sessionData.lastUnansweredQuestion === "string"
+    ? sessionData.lastUnansweredQuestion
+    : "";
+
+postSubmitActionsDismissed = Boolean(
+  sessionData.postSubmitActionsDismissed
+);
+
+    chatbotMessages.innerHTML = "";
+
+    sessionData.messages.forEach((message) => {
+      if (
+        !message ||
+        typeof message.text !== "string" ||
+        !["user-message", "bot-message", "bot-message lead-confirmation"]
+          .includes(message.className)
+      ) {
+        return;
+      }
+
+      const messageElement = document.createElement("div");
+      messageElement.className = message.className;
+      messageElement.textContent = message.text;
+
+      chatbotMessages.appendChild(messageElement);
+    });
+
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+  } catch (error) {
+    console.warn("Unable to restore chatbot session:", error);
+  }
+}
 
 function getTypingDelay(message) {
-  const randomExtraDelay = Math.floor(Math.random() * 450);
-  const estimatedDelay = message.length * TYPING_SPEED_PER_CHARACTER;
+  const words = message.trim().split(/\s+/).length;
+  const estimatedDelay = words * 180;
+
+  const randomExtraDelay = Math.floor(Math.random() * 500);
 
   return Math.min(
     MAX_TYPING_DELAY,
@@ -76,7 +168,7 @@ const chatbotFAQs = [
       "bot",
     ],
     answer:
-      "I am the TechGlow Assistant. I can guide you about our web development services, packages, project process, and how to start your website project.",
+      "I'm Alex from TechGlow Support. I can guide you about our web development services, packages, project process, and how to start your website project.",
   },
 
   {
@@ -300,28 +392,46 @@ const quickReplies = [
 
 /* =========================================================
    PURPOSE:
-   Open and close chatbot window
+   Open, close and minimize chatbot window
 ========================================================= */
 
-if (chatbotToggle && chatbotBox) {
-  chatbotToggle.addEventListener("click", () => {
-    chatbotBox.classList.add("active");
-    chatbotToggle.classList.add("chatbot-hidden");
+function openChatbot() {
+  if (!chatbotBox) return;
 
-    if (chatbotInput) {
-      setTimeout(() => {
-        chatbotInput.focus();
-      }, 250);
-    }
-  });
+  chatbotBox.classList.add("active");
+  chatbotToggle?.classList.add("chatbot-hidden");
+
+  if (chatbotInput) {
+    setTimeout(() => chatbotInput.focus(), 250);
+  }
 }
 
-if (chatbotClose && chatbotBox) {
-  chatbotClose.addEventListener("click", () => {
-    chatbotBox.classList.remove("active");
-    chatbotToggle.classList.remove("chatbot-hidden");
-  });
+function minimizeChatbot() {
+  if (!chatbotBox) return;
+
+  chatbotBox.classList.remove("active");
+  chatbotToggle?.classList.remove("chatbot-hidden");
 }
+
+if (chatbotToggle) {
+  chatbotToggle.addEventListener("click", openChatbot);
+}
+
+if (chatbotClose) {
+  chatbotClose.addEventListener("click", minimizeChatbot);
+}
+
+document.addEventListener("click", (event) => {
+  if (!chatbotBox?.classList.contains("active")) return;
+
+  const clickedInsideChatbot = chatbotBox.contains(event.target);
+  const clickedToggle = chatbotToggle?.contains(event.target);
+
+  if (!clickedInsideChatbot && !clickedToggle) {
+    minimizeChatbot();
+  }
+});
+
 /* =========================================================
    PURPOSE:
    Send customer message using button click or Enter key
@@ -342,7 +452,13 @@ if (chatbotInput) {
 }
 
 if (chatbotMessages) {
-  createQuickReplies();
+  restoreChatSession();
+
+  if (leadSubmitted && !postSubmitActionsDismissed) {
+    showPostSubmitActions();
+  } else if (!waitingForWhatsapp) {
+    createQuickReplies();
+  }
 }
 
 /* =========================================================
@@ -565,6 +681,7 @@ function showLeadConfirmation() {
 
   chatbotMessages.appendChild(confirmationCard);
   chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+  saveChatSession();
 }
 
 /* =========================================================
@@ -586,12 +703,14 @@ function showLocalLeadConfirmation() {
 
   chatbotMessages.appendChild(confirmationCard);
   chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+  saveChatSession();
 }
 
 /* =========================================================
    PURPOSE:
    Show Continue Chat and Close Chat buttons after lead capture
 ========================================================= */
+
 
 function showPostSubmitActions() {
   const actionWrapper = document.createElement("div");
@@ -606,19 +725,34 @@ function showPostSubmitActions() {
 
   chatbotMessages.appendChild(actionWrapper);
   chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+  saveChatSession();
 
-  document.getElementById("continueChatBtn").addEventListener("click", () => {
-    actionWrapper.remove();
-    createQuickReplies();
+  const continueChatBtn = actionWrapper.querySelector("#continueChatBtn");
+  const closeChatBtn = actionWrapper.querySelector("#closeChatBtn");
 
-    addMessage(
-      "Sure, you can continue asking website-related questions.",
-      "bot-message",
-    );
-  });
+continueChatBtn.addEventListener("click", (event) => {
+  event.stopPropagation();
 
-  document.getElementById("closeChatBtn").addEventListener("click", () => {
-    chatbotBox.classList.remove("active");
+  postSubmitActionsDismissed = true;
+
+  actionWrapper.remove();
+
+  // Ensure the chatbot remains open.
+  openChatbot();
+
+  // Restore quick replies.
+  createQuickReplies();
+
+  addMessage(
+    "Sure, you can continue asking website-related questions.",
+    "bot-message"
+  );
+});
+
+  closeChatBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+
+    minimizeChatbot();
   });
 }
 
@@ -635,6 +769,9 @@ function addMessage(text, className) {
 
   chatbotMessages.appendChild(messageDiv);
   chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+  // Save the updated conversation.
+  saveChatSession();
 }
 
 /* =========================================================
@@ -649,7 +786,7 @@ function showTypingIndicator() {
 
   typingDiv.className = "bot-message typing-indicator";
   typingDiv.id = "typingIndicator";
-  typingDiv.textContent = "TechGlow Assistant is typing...";
+  typingDiv.textContent = "Alex is typing...";
 
   chatbotMessages.appendChild(typingDiv);
   chatbotMessages.scrollTop = chatbotMessages.scrollHeight;

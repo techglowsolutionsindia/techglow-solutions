@@ -836,6 +836,41 @@ app.put("/api/enquiries/:id/status", verifyAdmin, async (req, res) => {
   }
 });
 
+/* =========================================================
+   PURPOSE:
+   Delete a customer project enquiry from MongoDB
+========================================================= */
+
+app.delete("/api/enquiries/:id", verifyAdmin, async (req, res) => {
+  try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid record ID",
+      });
+    }
+
+    const deleted = await Contact.findByIdAndDelete(req.params.id);
+
+    if (!deleted) {
+      return res.status(404).json({
+        success: false,
+        message: "Record not found",
+      });
+    }
+
+    res.json({
+      success: true,
+      message: "Enquiry deleted successfully",
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to delete enquiry",
+    });
+  }
+});
+
 /* UPDATE CHAT LEAD STATUS */
 
 app.put("/api/chat-leads/:id/status", verifyAdmin, async (req, res) => {

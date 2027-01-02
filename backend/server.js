@@ -51,11 +51,21 @@ const adminLoginLimiter = rateLimit({
     message: "Too many login attempts. Please try again after 15 minutes.",
   },
 });
-
-/* CORS CONFIGURATION */
+/* =========================================================
+   CORS CONFIGURATION
+   PURPOSE:
+   Allow approved production and local frontend origins
+========================================================= */
 
 const allowedOrigins = [
+  // Production custom domain
+  "https://techglowsolutions.in",
+  "https://www.techglowsolutions.in",
+
+  // Existing GitHub Pages origin
   "https://techglowsolutionsindia.github.io",
+
+  // Local development origins
   "http://127.0.0.1:5500",
   "http://localhost:5500",
 ];
